@@ -208,7 +208,7 @@ async function aiSample(snap) {
       });
       clearTimeout(timer);
       const j = await resp.json();
-      if (!resp.ok) { if (resp.status === 404 || /model/i.test(JSON.stringify(j.error || ''))) continue; return null; }
+      if (!resp.ok) { console.error('AI sample failed', model, resp.status, (j.error && j.error.type) || ''); if (resp.status === 404 || /model/i.test(JSON.stringify(j.error || ''))) continue; return null; }
       const text = (j.content || []).map(x => x.text || '').join('');
       const m = text.match(/\{[\s\S]*\}/);
       if (!m) return null;
@@ -220,7 +220,7 @@ async function aiSample(snap) {
         trigger: strip(out.trigger), angles: (Array.isArray(out.angles) ? out.angles : []).slice(0, 3).map(strip), personalized: strip(out.personalized),
         model, site: !!site, at: now()
       };
-    } catch (e) { clearTimeout(timer); continue; }
+    } catch (e) { clearTimeout(timer); console.error('AI sample error', model, e && e.name); continue; }
   }
   return null;
 }
