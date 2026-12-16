@@ -295,8 +295,8 @@ footer{color:var(--dim);font-size:13px;padding:30px 0 40px}
     var weeks=d.weeks||[],m=tdy.slice(0,7);
     var mShown=weeks.filter(function(w){return w.week.slice(0,7)===m}).reduce(function(a,w){return a+(w.showed||0)},0);
     $('mShown').innerHTML=n(mShown)+' <small>shown meetings</small>';
-    if(p){$('mTarget').textContent='Your plan\'s monthly target is '+p.lo+' to '+p.hi+' shown meetings, from month 3. Months 1 and 2 are build, warm-up and ramp.';
-      requestAnimationFrame(function(){$('mBar').style.width=Math.min(100,Math.round(mShown/p.lo*100))+'%'})}
+    var T=d.target;if(p&&T){$('mTarget').textContent='Your monthly target is about '+T.exp+' shown meetings, from month 3. Months 1 and 2 are build, warm-up and ramp.';
+      requestAnimationFrame(function(){$('mBar').style.width=Math.min(100,Math.round(mShown/Math.max(1,T.exp)*100))+'%'})}
     var tot=weeks.reduce(function(a,w){a.s+=w.sent||0;a.i+=w.interested||0;a.h+=w.showed||0;return a},{s:0,i:0,h:0});
     $('tSent').textContent=n(tot.s);$('tInt').textContent=n(tot.i);$('tShow').textContent=n(tot.h);
     $('weeks').innerHTML=weeks.length?'<div style="overflow-x:auto"><table><thead><tr><th>Week of</th><th>Emails sent</th><th>Replies</th><th>Interested</th><th>Booked</th><th>Showed</th></tr></thead><tbody>'+
@@ -311,7 +311,7 @@ footer{color:var(--dim);font-size:13px;padding:30px 0 40px}
     var ph='';
     if(p){ph+='<div class="grid2"><div><div class="big" style="font-size:34px">$'+n(p.price)+' <small>/ month</small></div><p class="fine" style="margin:6px 0 16px">'+esc(p.name)+' plan · billed monthly through Stripe · 3-month minimum, then month to month with 30 days\' notice</p>'+
       '<ul class="incl">'+(p.incl||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div>'+
-      '<dl class="kv" style="font-size:14.5px"><dt>Monthly target</dt><dd>'+p.lo+' to '+p.hi+' shown meetings from month 3</dd><dt>Decision makers</dt><dd>~'+n(p.reach)+' reached a month</dd><dt>Sending network</dt><dd>'+p.inboxes+' warmed inboxes</dd>'+
+      '<dl class="kv" style="font-size:14.5px"><dt>Monthly target</dt><dd>'+(d.target?'about '+d.target.exp+' shown meetings from month 3':'set in your plan')+'</dd><dt>Decision makers</dt><dd>~'+n(p.reach)+' reached a month</dd><dt>Sending network</dt><dd>'+p.inboxes+' warmed inboxes</dd>'+
       (d.meetingTaker?'<dt>Who takes meetings</dt><dd>'+esc(d.meetingTaker)+'</dd>':'')+(d.calendarLink?'<dt>Booking calendar</dt><dd><a href="'+esc(d.calendarLink)+'" target="_blank" rel="noopener">'+esc(d.calendarLink)+'</a></dd>':'')+'</dl>'+
       '<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn sm" data-ask="Upgrade or change plan">Change my plan</button><button class="btn sm" data-ask="Pause">Pause</button><button class="btn sm" data-ask="Billing">Billing question</button></div></div></div>'}
     else ph+='<p class="empty">Your plan details show up here once you are set up.</p>';

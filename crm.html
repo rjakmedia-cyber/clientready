@@ -176,7 +176,7 @@ dialog textarea{min-height:230px;font-size:13.5px}
 <div id="login">
   <img src="logo.png" alt="clientReady" style="height:20px;width:auto;margin-bottom:18px">
   <h1>Client CRM</h1>
-  <p>Use the same admin key as your leads dashboard. It stays saved on this device only.</p>
+  <p>Use the same admin key as your leads dashboard. It's kept only while this tab is open.</p>
   <form id="loginForm"><input type="password" id="key" placeholder="Admin key" autocomplete="current-password" required><button class="btn pri" style="width:100%">Open CRM</button></form>
   <div class="err" id="loginErr" role="alert"></div>
 </div>
@@ -231,13 +231,15 @@ dialog textarea{min-height:230px;font-size:13.5px}
   // ===== basics =====
   var L={lead:'Lead (audit)',reserved:'Reserved',checkout:'At checkout',paid:'Paid',onboarding:'Onboarding received',building:'Building',warmup:'Warming up',live:'Live',fullspeed:'Full speed',paused:'Paused',cancelled:'Cancelled'};
   var STAGES=Object.keys(L), ACTIVE=['paid','onboarding','building','warmup','live','fullspeed'];
-  var PLANS={launch:{name:'Launch',price:1097,lo:5,hi:12,emails:5000},growth:{name:'Growth',price:1977,lo:10,hi:25,emails:10000},scale:{name:'Scale',price:3297,lo:20,hi:50,emails:20000},dominate:{name:'Dominate',price:5497,lo:40,hi:100,emails:40000}};
+  var PLANS={launch:{name:'Launch',price:1097,lo:2,exp:4,hi:12,emails:5000},growth:{name:'Growth',price:1977,lo:4,exp:8,hi:24,emails:10000},scale:{name:'Scale',price:3297,lo:8,exp:16,hi:48,emails:20000},dominate:{name:'Dominate',price:5497,lo:16,exp:32,hi:96,emails:40000}};
   var KINDS=['Target list','Sample emails','Sending setup','Weekly report','Monthly report','Strategy notes','Other'];
-  var KEY=null,clients=[],view='today',filter='active',sel=null,cur=null,curDates=null,tab='overview';
+  var KEY=null,clients=[],view='today',filter='active',sel=null,cur=null,curDates=null,curTarget=null,tab='overview';
   function $(id){return document.getElementById(id)}
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-  function store(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
-  function read(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  // The admin key lives only for this browser tab (sessionStorage), never in localStorage where other pages could read it.
+  function store(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
+  function read(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+  try{localStorage.removeItem('cr_admin')}catch(e){}
   function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2300)}
   function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   function addDays(s,n){var p=s.split('-'),d=new Date(+p[0],p[1]-1,+p[2]+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -281,7 +283,8 @@ dialog textarea{min-height:230px;font-size:13.5px}
       if(c.flagged)out.push({p:1,tag:'red',k:'Meeting',text:c.flagged+' meeting'+(c.flagged>1?'s':'')+' marked not a fit. Review within 48 hours',c:c,tab:'meetings'});
       if(c.billingStatus==='overdue')out.push({p:1,tag:'red',k:'Billing',text:'Payment is overdue',c:c,tab:'info'});
       if(c.stage==='reserved')out.push({p:2,tag:'amber',k:'Payment',text:'Reserved a spot. Send their Stripe payment link',c:c,tab:'info',mail:'paylink'});
-      if(c.stage==='checkout')out.push({p:3,tag:'amber',k:'Checkout',text:'Went to Stripe checkout. Check Stripe for the payment',c:c,tab:'info'});
+      if(c.stage==='checkout')out.push({p:2,tag:'amber',k:'Checkout',text:'Clicked Start on their plan but no payment yet. Follow up',c:c,tab:'quiz',mail:'followup'});
+      if(c.stage==='lead'&&c.quiz&&c.quiz.fit!=='nofit-b2c')out.push({p:3,tag:'blue',k:'Plan',text:'Built a plan'+(c.quiz.recommended?' ('+PLANS[c.quiz.recommended].name+' recommended)':'')+'. Send a personal follow-up',c:c,tab:'quiz',mail:'followup'});
       if(c.stage==='paid')out.push({p:2,tag:'amber',k:'Onboarding',text:'Paid but no onboarding form yet. Nudge them',c:c,tab:'overview'});
       (c.tasksDue||[]).forEach(function(x){var late=x.due<t;out.push({p:late?1:2,tag:late?'red':'blue',k:late?'Overdue':'Due',text:x.title+' ('+(late?'was due ':'due ')+fd(x.due)+')',c:c,tab:'checklist'})});
       if((c.stage==='live'||c.stage==='fullspeed')&&(!c.lastWeek||c.lastWeek<addDays(t,-8)))out.push({p:2,tag:'blue',k:'Numbers',text:'Post this week\'s numbers',c:c,tab:'numbers'});
@@ -348,7 +351,7 @@ dialog textarea{min-height:230px;font-size:13.5px}
 
   // ===== workspace =====
   function openClient(id,quiet,then){sel=id;renderList();if(!quiet)$('ws').innerHTML='<div class="ph">Loading…</div>';
-    api('get',{q:'&id='+encodeURIComponent(id)}).then(function(j){cur=j.client;curDates=j.dates;draw();if(then)then()}).catch(function(e){toast(e.message)})}
+    api('get',{q:'&id='+encodeURIComponent(id)}).then(function(j){cur=j.client;curDates=j.dates;curTarget=j.target||null;draw();if(then)then()}).catch(function(e){toast(e.message)})}
   function mergeSummary(c){var t=today(),soon=addDays(t,2),wk=addDays(t,7),i=clients.findIndex(function(x){return x.id===c.id});
     var s={id:c.id,email:c.email,name:c.name,company:c.company,website:c.website,plan:c.plan,stage:c.stage,stageAt:c.stageAt,createdAt:c.createdAt,updatedAt:c.updatedAt,
       startDate:c.billing.startDate,billingStatus:c.billing.status,minimumEnds:addMonths(c.billing.startDate,3),
@@ -359,11 +362,12 @@ dialog textarea{min-height:230px;font-size:13.5px}
       awaiting:c.deliverables.filter(function(x){return x.status==='shared'&&x.needsApproval}).length,
       meetingsSoon:c.meetings.filter(function(m){return m.status==='booked'&&m.when.slice(0,10)>=t&&m.when.slice(0,10)<=wk}).length,
       flagged:c.meetings.filter(function(m){return m.outcome==='notfit'&&!m.reviewed}).length,
-      lastWeek:c.weeks.length?c.weeks[0].week:'',monthShown:monthShown(c,t.slice(0,7))};
+      lastWeek:c.weeks.length?c.weeks[0].week:'',monthShown:monthShown(c,t.slice(0,7)),target:curTarget,
+      quiz:c.funnel?{at:c.funnel.at,recommended:(c.funnel.results||{}).recommended||'',fit:(c.funnel.results||{}).fit||'',lastEvent:(c.funnel.events||[])[0]||null}:null};
     if(i>=0)clients[i]=s;else clients.unshift(s)}
-  function upd(ops,msg){return api('update',{body:{id:cur.id,ops:ops}}).then(function(j){cur=j.client;curDates=j.dates;mergeSummary(cur);draw();renderAll();if(msg)toast(msg);return j}).catch(function(e){toast(e.message);throw e})}
+  function upd(ops,msg){return api('update',{body:{id:cur.id,ops:ops}}).then(function(j){cur=j.client;curDates=j.dates;curTarget=j.target||null;mergeSummary(cur);draw();renderAll();if(msg)toast(msg);return j}).catch(function(e){toast(e.message);throw e})}
 
-  var TABS=[['overview','Overview'],['checklist','Checklist'],['deliverables','Deliverables'],['meetings','Meetings'],['numbers','Numbers'],['messages','Messages'],['todos','Client to-dos'],['info','Info'],['activity','Activity']];
+  var TABS=[['overview','Overview'],['quiz','Plan & brief'],['checklist','Checklist'],['deliverables','Deliverables'],['meetings','Meetings'],['numbers','Numbers'],['messages','Messages'],['todos','Client to-dos'],['info','Info'],['activity','Activity']];
   function badge(k){var c=cur;
     if(k==='checklist')return c.tasks.length?'<i>'+(c.tasks.length-c.tasks.filter(function(t){return !t.done}).length)+'/'+c.tasks.length+'</i>':'';
     if(k==='deliverables'){var ch=c.deliverables.filter(function(d){return d.status==='changes'}).length;return ch?'<i class="hot">'+ch+'</i>':(c.deliverables.length?'<i>'+c.deliverables.length+'</i>':'')}
@@ -391,7 +395,7 @@ dialog textarea{min-height:230px;font-size:13.5px}
       '<div class="stat"><b>'+(d.start?fd(d.start):'Not set')+'</b><span>start date</span></div>'+
       '<div class="stat"><b>'+(d.sendingStarts?fd(d.sendingStarts):'Not set')+'</b><span>sending starts</span></div>'+
       '<div class="stat"><b>'+(d.minimumEnds?fd(d.minimumEnds):'Not set')+'</b><span>3-month minimum ends</span></div>'+
-      '<div class="stat"><b>'+shown+(p?' <span class="dim" style="font-size:13px">of '+p.lo+' to '+p.hi+'</span>':'')+'</b><span>shown meetings this month</span></div>'+
+      '<div class="stat"><b>'+shown+(curTarget?' <span class="dim" style="font-size:13px">target about '+curTarget.exp+'</span>':'')+'</b><span>shown meetings this month</span></div>'+
       '<div class="stat"><b>'+(lw?n(lw.sent):'None')+'</b><span>'+(lw?'emails sent, week of '+fd(lw.week):'no weekly numbers yet')+'</span></div>'+
       '<div class="stat"><b>'+open+'</b><span>open messages</span></div>'+
       '<div class="stat"><b>'+esc(c.billing.status?c.billing.status.charAt(0).toUpperCase()+c.billing.status.slice(1):'Not set')+'</b><span>billing</span></div></div></div>';
@@ -402,6 +406,24 @@ dialog textarea{min-height:230px;font-size:13.5px}
     h+='<div class="sec"><h3>Private notes <small>only you see these</small></h3><textarea id="fNotes">'+esc(c.notes||'')+'</textarea><div style="text-align:right;margin-top:6px"><button class="btn sm" data-act="saveNotes">Save notes</button></div></div>';
     return h};
 
+
+  var QL={situation:'Starting point',goal:'Goal',timingLabel:'Timing',website:'Website',sellsTo:'Sells to',offer:'What they sell',proof:'Best result',titlesLabel:'Buyer titles',sizesLabel:'Company sizes',industriesLabel:'Industries',regionsLabel:'Regions',marketSizeLabel:'Market size (their estimate)',triggersLabel:'Buying signals',dealValue:'First-year client value',closeLabel:'Close rate (of 10 good calls)',sourceLabel:'Where clients come from',callsLabel:'Sales calls a week',decisionLabel:'Decision'};
+  PANES.quiz=function(c){var f=c.funnel;if(!f)return '<p class="muted">They haven\'t taken the plan builder yet. Leads who finish it show their goal, buyers, numbers and an AI sample email here.</p>';
+    var a=f.answers||{},r=f.results||{},need=r.need||{},em=need.emails||{},rp=PLANS[r.recommended];
+    var link=location.origin+'/plan.html?r='+encodeURIComponent(f.token||'');
+    var val=function(k){if(k==='goal')return a.goalType==='revenue'?money(a.goalRevenue||0)+' new first-year revenue a month':(a.goalClients||'')+' new clients a month';if(k==='situation')return a.situationLabel||a.situation;if(k==='dealValue')return a.dealValue?money(a.dealValue):'';if(k==='sellsTo')return {b2b:'Businesses',both:'Businesses and consumers',b2c:'Consumers only'}[a.sellsTo]||'';return a[k]};
+    var h='<div class="sec"><div class="grid">'+
+      '<div class="stat"><b>'+(rp?rp.name:'None')+'</b><span>recommended plan'+(r.fit&&r.fit!=='fit'?' ('+esc(r.fit)+')':'')+'</span></div>'+
+      '<div class="stat"><b>'+(need.deals?(Math.round(need.deals*10)/10):'')+'</b><span>new clients a month goal</span></div>'+
+      '<div class="stat"><b>'+(em.exp?n(Math.round(em.exp)):'')+'</b><span>emails a month needed (range '+(em.hi?n(Math.round(em.hi)):'')+' to '+(em.lo?n(Math.round(em.lo)):'')+')</span></div>'+
+      '<div class="stat"><b>'+(r.multipliers?Number(r.multipliers.combined).toFixed(2)+'x':'')+'</b><span>targeting score</span></div></div>'+
+      '<p style="margin-top:12px;font-size:13.5px" class="muted">Took the plan builder '+esc(fdt(f.at))+(f.count>1?' ('+f.count+' times)':'')+' · <a href="'+esc(link)+'" target="_blank" rel="noopener">Open their plan</a> · <button class="link" data-act="copyPlan">Copy plan link</button> · <button class="link" data-act="mailTpl" data-tpl="followup">Email a follow-up</button></p></div>';
+    h+='<div class="sec"><h3>Campaign brief <small>use this to personalize their outreach</small></h3><dl class="kv">'+Object.keys(QL).map(function(k){var v=val(k);return v?'<dt>'+QL[k]+'</dt><dd>'+esc(v)+'</dd>':''}).join('')+'</dl></div>';
+    if(r.perPlan)h+='<div class="sec"><h3>Every plan on their numbers</h3><table><thead><tr><th>Plan</th><th>Shown a month</th><th>New clients</th><th>Per client</th><th>Market runway</th></tr></thead><tbody>'+Object.keys(PLANS).map(function(k){var o=r.perPlan[k];if(!o)return '';return '<tr'+(k===r.recommended?' style="background:rgba(79,209,255,.06)"':'')+'><td>'+PLANS[k].name+'</td><td>'+(Math.round(o.shown.exp*10)/10)+' ('+(Math.round(o.shown.lo*10)/10)+' to '+(Math.round(o.shown.hi*10)/10)+')</td><td>'+(Math.round(o.clients.exp*10)/10)+'</td><td>'+money(o.costPerClient||0)+'</td><td>'+(o.runway?Math.round(o.runway)+' mo':'unknown')+'</td></tr>'}).join('')+'</tbody></table></div>';
+    var s2=f.sample;
+    if(s2)h+='<div class="sec"><h3>AI sample email they saw</h3><div class="card"><div class="h"><b>'+esc(s2.subject)+'</b><span class="dim" style="font-size:12px">to '+esc((s2.prospect||{}).name)+', '+esc((s2.prospect||{}).title)+'</span></div><div class="body" style="max-height:none;color:var(--text)">'+esc(s2.body)+'</div>'+(s2.angles&&s2.angles.length?'<p class="muted" style="margin-top:10px;font-size:13px">Follow-up angles: '+s2.angles.map(esc).join(' · ')+'</p>':'')+'</div></div>';
+    h+='<div class="sec"><h3>What they did on their plan</h3><ul class="log">'+(f.events||[]).map(function(e){return '<li><time>'+esc(fdt(e.at))+'</time>'+esc({viewed_results:'Viewed their plan',selected_plan:'Looked at a plan',checkout:'Clicked Start and went to Stripe',shared:'Copied the share link',sample_viewed:'Saw the AI sample email'}[e.type]||e.type)+(e.plan?' ('+esc((PLANS[e.plan]||{}).name||e.plan)+')':'')+'</li>'}).join('')+'</ul></div>';
+    return h};
   PANES.checklist=function(c){var t=today(),groups={};c.tasks.forEach(function(x){(groups[x.group||'Other']=groups[x.group||'Other']||[]).push(x)});
     var h='<div class="form" data-form="task"><div class="r"><label style="grid-column:span 2">New step<input name="title" placeholder="Example: Send the domain list to the client" required></label><label>Due<input type="date" name="due" value="'+t+'"></label><label>Group<select name="group"><option>Setup</option><option>Launch</option><option>Ongoing</option><option>Other</option></select></label></div>'+
       '<div class="acts"><label class="chk"><input type="checkbox" name="visible" checked> Client can see it</label><button class="btn sm pri">Add step</button></div></div>';
@@ -447,7 +469,7 @@ dialog textarea{min-height:230px;font-size:13.5px}
     var months={};c.weeks.forEach(function(w){var k=w.week.slice(0,7);var m=months[k]=months[k]||{sent:0,replies:0,interested:0,booked:0,showed:0};['sent','replies','interested','booked','showed'].forEach(function(f){m[f]+=w[f]||0})});
     var h='<div class="form" data-form="week"><div class="r"><label>Week of (Monday)<input type="date" name="week" value="'+wk+'" required></label><label>Emails sent<input type="number" min="0" name="sent" required></label><label>Replies<input type="number" min="0" name="replies"></label><label>Interested<input type="number" min="0" name="interested"></label><label>Booked<input type="number" min="0" name="booked"></label><label>Showed<input type="number" min="0" name="showed"></label></div>'+
       '<div class="acts"><button type="button" class="link" data-act="fromMeetings">Fill booked and showed from the meetings log</button><button class="btn sm pri">Save week</button></div></div>';
-    h+='<div class="sec"><h3>By month'+(p?' <small>target from month 3: '+p.lo+' to '+p.hi+' shown meetings</small>':'')+'</h3>'+(Object.keys(months).length?'<table><thead><tr><th>Month</th><th>Sent</th><th>Replies</th><th>Interested</th><th>Booked</th><th>Showed</th><th>Reply rate</th></tr></thead><tbody>'+
+    h+='<div class="sec"><h3>By month'+(curTarget?' <small>target from month 3: about '+curTarget.exp+' shown meetings (range '+curTarget.lo+' to '+curTarget.hi+', '+esc(curTarget.source||'')+')</small>':'')+'</h3>'+(Object.keys(months).length?'<table><thead><tr><th>Month</th><th>Sent</th><th>Replies</th><th>Interested</th><th>Booked</th><th>Showed</th><th>Reply rate</th></tr></thead><tbody>'+
       Object.keys(months).sort().reverse().map(function(k){var m=months[k];var p2=k.split('-');return '<tr><td>'+new Date(+p2[0],p2[1]-1,1).toLocaleDateString([],{month:'long',year:'numeric'})+'</td><td>'+n(m.sent)+'</td><td>'+n(m.replies)+'</td><td>'+n(m.interested)+'</td><td>'+n(m.booked)+'</td><td><b>'+n(m.showed)+'</b></td><td>'+(m.sent?(m.replies/m.sent*100).toFixed(1)+'%':'')+'</td></tr>'}).join('')+'</tbody></table>':'<p class="muted">No numbers yet. They start once sending begins.</p>')+'</div>';
     if(c.weeks.length)h+='<div class="sec"><h3>By week <small>clients see these in their portal</small></h3><table><thead><tr><th>Week of</th><th>Sent</th><th>Replies</th><th>Interested</th><th>Booked</th><th>Showed</th><th></th></tr></thead><tbody>'+c.weeks.map(function(w){return '<tr><td>'+esc(fd(w.week))+'</td><td>'+n(w.sent)+'</td><td>'+n(w.replies)+'</td><td>'+n(w.interested)+'</td><td>'+n(w.booked)+'</td><td>'+n(w.showed)+'</td><td style="text-align:right"><button class="btn sm ghost" data-wk="'+esc(w.week)+'">Remove</button></td></tr>'}).join('')+'</tbody></table></div>';
     h+='<p><button class="btn sm" data-act="mailTpl" data-tpl="weekly"'+(c.weeks.length?'':' disabled')+'>Email the weekly numbers</button> <button class="btn sm" data-act="mailTpl" data-tpl="monthly"'+(c.weeks.length?'':' disabled')+'>Email a monthly summary</button></p>';
@@ -499,6 +521,7 @@ dialog textarea{min-height:230px;font-size:13.5px}
     if(a==='mail')return mail();
     if(a==='mailTpl')return mail(b.dataset.tpl);
     if(a==='copyPortal')return copy(portalUrl(c),'Portal link copied');
+    if(a==='copyPlan')return copy(location.origin+'/plan.html?r='+encodeURIComponent((c.funnel||{}).token||''),'Plan link copied');
     if(a==='template')return upd([{op:'template'}],'Checklist created');
     if(a==='saveNotes')return upd([{op:'set',field:'notes',value:$('fNotes').value}],'Notes saved');
     if(a==='newToken'){if(confirm('Replace the portal link? The old link stops working right away.'))upd([{op:'newToken'}],'New portal link made. Send it to them.');return}
@@ -557,14 +580,16 @@ dialog textarea{min-height:230px;font-size:13.5px}
     paylink:['Payment link (reserved spot)',function(c){var p=PLANS[c.plan];return ['Your clientReady payment link','Hi '+first(c)+',\n\nThanks for reserving your spot'+(p?' on the '+p.name+' plan ('+money(p.price)+' a month)':'')+'. Here is your secure Stripe payment link:\n'+(c.billing.paymentLink||'[paste the Stripe payment link]')+'\n\nAs a reminder, plans have a 3-month minimum, then run month to month with 30 days\' notice. Right after you pay, you will get the onboarding form and your private client portal.\n\nRichard\nclientReady']}],
     approval:['Ready for your approval',function(c){var ds=c.deliverables.filter(function(d){return d.status==='shared'&&d.needsApproval});return ['Ready for your approval','Hi '+first(c)+',\n\n'+(ds.length?'These are ready for you to review in your portal:\n'+ds.map(function(d){return '- '+d.title}).join('\n'):'Your target list and sample emails are ready for you to review in your portal.')+'\n\n'+portalUrl(c)+'\n\nClick Approve, or tell us what to change. We keep building as soon as you sign off.\n\nRichard\nclientReady']}],
     sending:['Sending has started',function(c){return ['Your emails are going out','Hi '+first(c)+',\n\nYour campaign is live. Personal emails are now going out to the decision makers on your list, and interested replies will be booked straight onto your calendar.\n\nYou will see every meeting and your weekly numbers in your portal:\n'+portalUrl(c)+'\n\nPlease keep open slots on your calendar and let us know within 48 hours if a meeting is not a fit.\n\nRichard\nclientReady']}],
-    weekly:['Weekly numbers',function(c){var w=c.weeks[0]||{},p=PLANS[c.plan],m=today().slice(0,7);return ['Your clientReady numbers, week of '+fd(w.week),'Hi '+first(c)+',\n\nHere are your numbers for the week of '+fd(w.week)+':\n\nEmails sent: '+n(w.sent)+'\nReplies: '+n(w.replies)+'\nInterested replies: '+n(w.interested)+'\nMeetings booked: '+n(w.booked)+'\nMeetings that showed: '+n(w.showed)+'\n'+(p?'\nThis month so far: '+monthShown(c,m)+' shown meetings. Your plan target from month 3 is '+p.lo+' to '+p.hi+' a month.\n':'')+'\nEverything is in your portal anytime:\n'+portalUrl(c)+'\n\nRichard\nclientReady']}],
+    weekly:['Weekly numbers',function(c){var w=c.weeks[0]||{},p=PLANS[c.plan],m=today().slice(0,7);return ['Your clientReady numbers, week of '+fd(w.week),'Hi '+first(c)+',\n\nHere are your numbers for the week of '+fd(w.week)+':\n\nEmails sent: '+n(w.sent)+'\nReplies: '+n(w.replies)+'\nInterested replies: '+n(w.interested)+'\nMeetings booked: '+n(w.booked)+'\nMeetings that showed: '+n(w.showed)+'\n'+(curTarget?'\nThis month so far: '+monthShown(c,m)+' shown meetings. Your monthly target from month 3 is about '+curTarget.exp+' shown meetings.\n':'')+'\nEverything is in your portal anytime:\n'+portalUrl(c)+'\n\nRichard\nclientReady']}],
     monthly:['Monthly summary',function(c){var m=(c.weeks[0]||{week:today()}).week.slice(0,7),ws2=c.weeks.filter(function(w){return w.week.slice(0,7)===m}),t={sent:0,replies:0,interested:0,booked:0,showed:0};ws2.forEach(function(w){Object.keys(t).forEach(function(k){t[k]+=w[k]||0})});
       var p2=m.split('-'),name=new Date(+p2[0],p2[1]-1,1).toLocaleDateString([],{month:'long',year:'numeric'}),p=PLANS[c.plan];
-      return ['Your clientReady summary for '+name,'Hi '+first(c)+',\n\nHere is how '+name+' went:\n\nEmails sent: '+n(t.sent)+'\nReplies: '+n(t.replies)+(t.sent?' ('+(t.replies/t.sent*100).toFixed(1)+'%)':'')+'\nInterested replies: '+n(t.interested)+'\nMeetings booked: '+n(t.booked)+'\nMeetings that showed: '+n(t.showed)+(p?'\nPlan target from month 3: '+p.lo+' to '+p.hi+' shown meetings':'')+'\n\nWhat we are changing next month:\n- [write 1 to 3 changes: list, emails or volume]\n\nFull details in your portal:\n'+portalUrl(c)+'\n\nRichard\nclientReady']}],
+      return ['Your clientReady summary for '+name,'Hi '+first(c)+',\n\nHere is how '+name+' went:\n\nEmails sent: '+n(t.sent)+'\nReplies: '+n(t.replies)+(t.sent?' ('+(t.replies/t.sent*100).toFixed(1)+'%)':'')+'\nInterested replies: '+n(t.interested)+'\nMeetings booked: '+n(t.booked)+'\nMeetings that showed: '+n(t.showed)+(curTarget?'\nMonthly target from month 3: about '+curTarget.exp+' shown meetings':'')+'\n\nWhat we are changing next month:\n- [write 1 to 3 changes: list, emails or volume]\n\nFull details in your portal:\n'+portalUrl(c)+'\n\nRichard\nclientReady']}],
     meeting:['New meeting booked',function(c){var t=today(),m=c.meetings.filter(function(x){return x.when.slice(0,10)>=t&&x.status==='booked'}).sort(function(a,b){return a.when<b.when?-1:1})[0];
       return ['New meeting booked'+(m?': '+m.prospect+(m.company?', '+m.company:''):''),'Hi '+first(c)+',\n\n'+(m?'You have a new meeting:\n\n'+m.prospect+(m.title?', '+m.title:'')+(m.company?' at '+m.company:'')+'\n'+fdt(m.when)+(m.link?'\n'+m.link:'')+(m.notes?'\n\nWhat to know: '+m.notes:''):'You have a new meeting booked.')+'\n\nAll your meetings are in your portal:\n'+portalUrl(c)+'\n\nAfter the call, tap Showed, No-show or Not a fit so we can keep improving the list.\n\nRichard\nclientReady']}],
     minimum:['3-month results summary',function(c){var d=curDates||{},t={sent:0,interested:0,showed:0};c.weeks.forEach(function(w){t.sent+=w.sent||0;t.interested+=w.interested||0;t.showed+=w.showed||0});
       return ['Your first 3 months with clientReady','Hi '+first(c)+',\n\nYour first 3 months'+(d.minimumEnds?' wrap up on '+fd(d.minimumEnds):'')+'. Here is where things stand:\n\nEmails sent: '+n(t.sent)+'\nInterested replies: '+n(t.interested)+'\nMeetings that showed: '+n(t.showed)+'\n\nFrom here your plan runs month to month with 30 days\' notice. If you want more volume, we can move you up a plan at your next billing date.\n\nHappy to answer anything here or in your portal:\n'+portalUrl(c)+'\n\nRichard\nclientReady']}],
+    followup:['Follow up on their plan',function(c){var f=c.funnel||{},r=f.results||{},rp=PLANS[r.recommended],need=r.need||{},a=f.answers||{};var link=location.origin+'/plan.html?r='+encodeURIComponent(f.token||'');
+      return ['Your outbound plan for '+(c.company||'your team'),'Hi '+first(c)+',\n\nThanks for building your outbound plan. Your goal was '+(a.goalType==='revenue'?money(a.goalRevenue||0)+' in new first-year revenue a month':(a.goalClients||'')+' new clients a month')+(rp?', and the plan that fits is '+rp.name+', about '+n(PLANS[r.recommended].emails)+' personal emails a month':'')+'.\n\nHere it is again, with the math, your first 90 days and the sample email our AI wrote for your buyers:\n'+link+'\n\nIf anything in it looks off for your market, reply and tell me. I can adjust the targeting before you start.\n\nRichard\nclientReady']}],
     custom:['Blank message',function(c){return ['','Hi '+first(c)+',\n\n\n\nYour portal: '+portalUrl(c)+'\n\nRichard\nclientReady']}]
   };
   $('mTpl').innerHTML=Object.keys(TPL).map(function(k){return '<option value="'+k+'">'+TPL[k][0]+'</option>'}).join('');
@@ -580,7 +605,7 @@ dialog textarea{min-height:230px;font-size:13.5px}
   $('addBtn').onclick=function(){$('addForm').reset();$('addDlg').showModal()};
   $('addForm').addEventListener('submit',function(e){if(e.submitter&&e.submitter.value==='cancel')return;e.preventDefault();
     var f={};new FormData(this).forEach(function(v,k){f[k]=String(v).trim()});
-    api('create',{body:f}).then(function(j){$('addDlg').close();cur=j.client;curDates=j.dates;mergeSummary(j.client);tab='overview';openFrom(j.client.id);toast('Client added')})
+    api('create',{body:f}).then(function(j){$('addDlg').close();cur=j.client;curDates=j.dates;curTarget=j.target||null;mergeSummary(j.client);tab='overview';openFrom(j.client.id);toast('Client added')})
       .catch(function(err){if(err.code===409){$('addDlg').close();tab='overview';openFrom(err.data.id);toast('Already in the CRM, opened it')}else toast(err.message)})});
   $('exportBtn').onclick=function(){api('list',{q:'&full=1'}).then(function(j){
     var cols=['Company','Name','Email','Phone','Website','Plan','Monthly price','Stage','Start date','Minimum ends','Billing','Shown meetings this month','Open messages','Portal link'];
