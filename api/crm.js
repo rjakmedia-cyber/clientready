@@ -1,89 +1,28 @@
 // /api/crm.js
 // clientReady CRM. One record per client (keyed by email), stored privately in Vercel Blob (store: clientready-crm).
 //
-// Public   POST ?action=intake                       website forms (audit, checkout, onboarding) save here
-//          GET  ?action=health                       storage check
-// Portal   GET  ?action=portal&t=TOKEN               a client's own view
+// Public   POST ?action=intake                 website forms (audit, checkout, onboarding)
+//          POST ?action=funnel                 the outbound plan quiz: answers + results, returns a plan token
+//          POST ?action=event&r=PLAN           plan page events (viewed results, picked a plan, clicked buy)
+//          GET  ?action=plan&r=PLAN            a saved plan, for the share link
+//          POST ?action=sample&r=PLAN          AI-written sample email for that plan (cached)
+//          GET  ?action=health                 storage check
+// Portal   GET  ?action=portal&t=TOKEN         a client's own view
 //          POST ?action=request|decide|todo|meeting&t=TOKEN
-//          GET  ?action=file&t=TOKEN&f=FILE          download a file shared with them
+//          GET  ?action=file&t=TOKEN&f=FILE     download a file shared with them
 // Admin    header x-admin-key = ADMIN_KEY (same key as the leads dashboard)
 //          GET  ?action=list | get&id= | file&id=&f=
 //          POST ?action=create | update | upload
 
-const { put, get, list, del } = require('@vercel/blob');
-const crypto = require('crypto');
+const C = require('../lib/crm-core.js');
+const { put, del, STAGES, PLANS, INCL, clean, cleanObj, cleanDeep, int, bool, url, date, datetime, now, today, sid, newToken, idFor, EMAIL_RE, TOKEN_RE } = C;
+const dns = require('dns').promises;
+const net = require('net');
 
-// ---------- storage ----------
-const configured = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
-async function readBlob(path) {
-  try {
-    const r = await get(path, { access: 'private', useCache: false });
-    if (!r || r.statusCode !== 200 || !r.stream) return null;
-    return r;
-  } catch (e) {
-    if (e && /not\s*found/i.test(e.name + ' ' + e.message)) return null;
-    throw e;
-  }
-}
-async function readJSON(path) {
-  const r = await readBlob(path);
-  return r ? JSON.parse(await new Response(r.stream).text()) : null;
-}
-function writeJSON(path, obj) {
-  return put(path, JSON.stringify(obj), { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/json', cacheControlMaxAge: 60 });
-}
-
-// ---------- reference data ----------
-const STAGES = ['lead', 'reserved', 'checkout', 'paid', 'onboarding', 'building', 'warmup', 'live', 'fullspeed', 'paused', 'cancelled'];
-const ACTIVE = ['paid', 'onboarding', 'building', 'warmup', 'live', 'fullspeed'];
-const PLANS = {
-  launch:   { name: 'Launch',   emails: 5000,  price: 1097, lo: 5,  hi: 12,  reach: 1650,  inboxes: 10 },
-  growth:   { name: 'Growth',   emails: 10000, price: 1977, lo: 10, hi: 25,  reach: 3300,  inboxes: 20 },
-  scale:    { name: 'Scale',    emails: 20000, price: 3297, lo: 20, hi: 50,  reach: 6700,  inboxes: 40 },
-  dominate: { name: 'Dominate', emails: 40000, price: 5497, lo: 40, hi: 100, reach: 13300, inboxes: 80 }
-};
-const INCL = {
-  launch: ['Find ~1,650 verified decision makers a month who match your ideal client', 'Research every one and write each a personal email', 'Send 5,000 emails a month from your own network of 10 warmed inboxes, never your main domain', 'Answer interested replies and book meetings on your calendar', 'Weekly numbers in this portal'],
-  growth: ['Find ~3,300 verified decision makers a month who match your ideal client', 'Research every one and write each a personal email', 'Send 10,000 emails a month from 20 warmed inboxes, with A/B testing', 'Book meetings and send show-up reminders before each call', 'Weekly numbers plus a monthly strategy review'],
-  scale: ['Find ~6,700 verified decision makers a month who match your ideal client', 'Research every one and write each a personal email', 'Send 20,000 emails a month from 40 warmed inboxes, plus LinkedIn follow-up', 'Book meetings, send reminders and your intro video', 'Client intake when they say yes, and a strategy review every 2 weeks'],
-  dominate: ['Find ~13,300 verified decision makers a month across two offers or markets', 'Research every one and write each a personal email', 'Send 40,000 emails a month from 80 warmed inboxes, plus LinkedIn follow-up', 'Book meetings, send reminders, your intro video and client intake', 'Weekly strategy review with the founder and priority support']
-};
 const REQUEST_TYPES = ['Question', 'Change who we target', 'Change the emails', 'Change my calendar or meeting taker', 'Upgrade or change plan', 'Pause', 'Cancel', 'Billing', 'Other'];
 const KINDS = ['Target list', 'Sample emails', 'Sending setup', 'Weekly report', 'Monthly report', 'Strategy notes', 'Other'];
+const EVENT_TYPES = ['viewed_results', 'selected_plan', 'checkout', 'shared', 'sample_viewed'];
 
-// ---------- helpers ----------
-const now = () => new Date().toISOString();
-const today = () => now().slice(0, 10);
-const idFor = email => 'c_' + crypto.createHash('sha256').update(email).digest('hex').slice(0, 24);
-const newToken = () => crypto.randomBytes(18).toString('base64url');
-const sid = p => p + '_' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-
-function clean(v, max) {
-  if (v === null || v === undefined) return '';
-  return String(v).trim().slice(0, max || 2000);
-}
-function cleanObj(o) {
-  const out = {};
-  if (!o || typeof o !== 'object') return out;
-  Object.keys(o).slice(0, 60).forEach(k => {
-    const key = clean(k, 80);
-    if (!key || key.charAt(0) === '_') return;
-    const v = o[k];
-    out[key] = Array.isArray(v) ? v.map(x => clean(x, 500)).join(', ') : clean(v, 4000);
-  });
-  return out;
-}
-const int = v => { const n = parseInt(v, 10); return isFinite(n) && n >= 0 ? Math.min(n, 10000000) : 0; };
-const bool = v => v === true || v === 'true' || v === 'on' || v === 1 || v === '1';
-const url = v => { const s = clean(v, 1000); return /^https?:\/\/[^\s"'<>]+$/i.test(s) ? s : ''; };
-const date = v => (DATE_RE.test(String(v || '')) ? String(v) : '');
-const datetime = v => { const s = clean(v, 40); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s) ? s : ''; };
-function addDays(d, n) { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
-function addMonths(d, n) { const x = new Date(d + 'T12:00:00Z'); x.setUTCMonth(x.getUTCMonth() + n); return x.toISOString().slice(0, 10); }
-
-// Field rules for each list on a client record.
 const SCHEMA = {
   tasks:        { title: ['s', 200, true], due: ['date'], done: ['bool'], visible: ['bool'], group: ['s', 40] },
   todos:        { title: ['s', 200, true], detail: ['s', 1000], done: ['bool'] },
@@ -111,7 +50,6 @@ function sanitize(coll, item, partial) {
   }
   return out;
 }
-
 const SETTABLE = {
   name: ['s', 300], company: ['s', 300], website: ['s', 300], phone: ['s', 60], notes: ['s', 20000],
   'billing.startDate': ['date'], 'billing.status': ['enum', ['', 'current', 'overdue', 'paused', 'ended']],
@@ -121,6 +59,7 @@ const SETTABLE = {
 };
 
 function isAdmin(req) {
+  const crypto = require('crypto');
   const k = process.env.ADMIN_KEY || '';
   const p = String(req.headers['x-admin-key'] || '');
   if (!k || !p) return false;
@@ -128,130 +67,13 @@ function isAdmin(req) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-// Light per-instance rate limit (Blob has no counters).
-const hits = new Map();
-function limited(req, max) {
-  const ip = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'x').split(',')[0].trim();
-  const t = Date.now(), h = hits.get(ip) || { n: 0, t };
-  if (t - h.t > 3600000) { h.n = 0; h.t = t; }
-  h.n++; hits.set(ip, h);
-  if (hits.size > 5000) hits.clear();
-  return h.n > max;
-}
-
-// ---------- records ----------
-function normalize(c) {
-  ['tasks', 'todos', 'deliverables', 'meetings', 'files', 'weeks', 'updates', 'requests', 'log'].forEach(k => { if (!Array.isArray(c[k])) c[k] = []; });
-  c.billing = c.billing || { startDate: '', status: '', stripeCustomer: '', paymentLink: '' };
-  c.delivery = c.delivery || { domains: '', inboxes: '', warmupStart: '', sendStart: '', toolLink: '', listLink: '', calendarLink: '', meetingTaker: '' };
-  return c;
-}
-async function load(id) {
-  if (!id || !/^c_[a-f0-9]{24}$/.test(id)) return null;
-  const c = await readJSON('crm/c/' + id + '.json');
-  return c ? normalize(c) : null;
-}
-async function save(c) {
-  c.updatedAt = now();
-  const fresh = c._new; delete c._new;
-  await writeJSON('crm/c/' + c.id + '.json', c);
-  if (fresh) await writeJSON('crm/t/' + c.token + '.json', { id: c.id });
-}
-async function loadAll() {
-  const paths = []; let cursor;
-  do {
-    const page = await list({ prefix: 'crm/c/', limit: 1000, cursor });
-    page.blobs.forEach(b => paths.push(b.pathname));
-    cursor = page.hasMore ? page.cursor : null;
-  } while (cursor);
-  const out = [];
-  for (let i = 0; i < paths.length; i += 15) {
-    const chunk = await Promise.all(paths.slice(i, i + 15).map(p => readJSON(p).catch(() => null)));
-    chunk.forEach(c => { if (c) out.push(normalize(c)); });
-  }
-  return out.sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
-}
-function blank(email) {
-  const t = now();
-  return normalize({ _new: true, id: idFor(email), token: newToken(), email, name: '', company: '', website: '', phone: '', plan: '',
-    stage: 'lead', stageAt: t, createdAt: t, updatedAt: t, audit: null, checkout: null, onboarding: null, payment: null, notes: '' });
-}
-function log(c, text) {
-  c.log.unshift({ at: now(), text: clean(text, 500) });
-  c.log = c.log.slice(0, 400);
-}
-function advance(c, stage) {
-  if (c.stage === 'paused' || c.stage === 'cancelled') return;
-  if (STAGES.indexOf(stage) > STAGES.indexOf(c.stage)) { c.stage = stage; c.stageAt = now(); }
-}
-function fill(c, b, overwrite) {
-  ['name', 'company', 'website', 'phone'].forEach(f => {
-    const v = clean(b[f], 300);
-    if (v && (overwrite || !c[f])) c[f] = v;
-  });
-  if (PLANS[b.plan] && (overwrite || !c.plan)) c.plan = b.plan;
-}
-
-// The setup checklist each paying client gets, dated from their start date.
-function applyTemplate(c) {
-  const p = PLANS[c.plan];
-  if (!p) return 0;
-  if (!c.billing.startDate) c.billing.startDate = today();
-  const s = c.billing.startDate, k = Object.keys(PLANS).indexOf(c.plan);
-  const T = [
-    [0, 'Review onboarding answers', false, 'Setup'],
-    [1, 'Buy sending domains', true, 'Setup'],
-    [2, 'Set up ' + p.inboxes + ' inboxes with SPF, DKIM and DMARC', true, 'Setup'],
-    [2, 'Start inbox warm-up', true, 'Setup'],
-    [3, 'Build the verified decision-maker list (~' + p.reach.toLocaleString('en-US') + ' a month)', true, 'Setup'],
-    [3, 'Write sample emails in your voice', true, 'Setup'],
-    [3, 'Share target list and sample emails for approval', true, 'Setup'],
-    [5, 'Targets and emails approved', true, 'Setup']
-  ];
-  if (k >= 1) T.push([18, 'Set up show-up reminders', true, 'Launch']);
-  if (k >= 2) T.push([18, 'Set up LinkedIn follow-up', true, 'Launch'], [18, 'Connect client intake for new deals', true, 'Launch']);
-  if (k >= 3) T.push([18, 'Build the second offer or market campaign', true, 'Launch']);
-  T.push([20, 'Load campaigns and send test emails', false, 'Launch'], [23, 'Check inbox health before launch', false, 'Launch'],
-    [24, 'Sending starts', true, 'Launch'], [31, 'First weekly numbers posted', true, 'Launch'],
-    [60, 'Month 2 review: list, emails and volume', true, 'Ongoing'], [89, '3-month results summary', true, 'Ongoing']);
-  const have = new Set(c.tasks.map(t => t.title));
-  let n = 0;
-  T.forEach(([d, title, visible, group]) => {
-    if (have.has(title)) return;
-    c.tasks.push({ id: sid('t'), title, due: addDays(s, d), done: false, visible, group, at: now() }); n++;
-  });
-  c.tasks.sort((a, b) => (a.due || '9') < (b.due || '9') ? -1 : 1);
-  const todo = [['Keep open slots on your calendar', 'Plan for about ' + p.lo + ' to ' + p.hi + ' meetings a month from month 3. Booking links work best with at least 10 open slots a week.'],
-    ['Make sure someone takes every meeting', 'Tell us in Messages if the person taking meetings changes.']];
-  if (k >= 2) todo.push(['Record a 60-second intro video', 'We send it to prospects before their call. A phone video is fine. Send us the link in Messages.']);
-  const haveTodo = new Set(c.todos.map(t => t.title));
-  todo.forEach(([title, detail]) => { if (!haveTodo.has(title)) c.todos.push({ id: sid('d'), title, detail, done: false, at: now() }); });
-  if (!c.delivery.inboxes) c.delivery.inboxes = String(p.inboxes);
-  if (!c.delivery.sendStart) c.delivery.sendStart = addDays(s, 24);
-  const ob = c.onboarding || {};
-  if (!c.delivery.calendarLink && url(ob['Calendar link'])) c.delivery.calendarLink = url(ob['Calendar link']);
-  if (!c.delivery.meetingTaker && ob['Meeting taker']) c.delivery.meetingTaker = clean(ob['Meeting taker'], 300);
-  if (n) log(c, 'Setup checklist created (' + n + ' steps)');
-  return n;
-}
-function autoTemplate(c) {
-  if (PLANS[c.plan] && ACTIVE.indexOf(c.stage) >= 0 && c.stage !== 'paid' && !c.tasks.length) applyTemplate(c);
-}
-
-function dates(c) {
-  const s = c.billing.startDate;
-  if (!s) return null;
-  return { start: s, sendingStarts: c.delivery.sendStart || addDays(s, 24), fullSpeed: addMonths(s, 2), minimumEnds: addMonths(s, 3) };
-}
-function monthShown(c, m) {
-  return c.weeks.filter(w => w.week.slice(0, 7) === m).reduce((a, w) => a + (w.showed || 0), 0);
-}
 function summary(c) {
-  const t = today(), soon = addDays(t, 2), wk = addDays(t, 7), d = dates(c);
+  const t = today(), soon = C.addDays(t, 2), wk = C.addDays(t, 7), d = C.dates(c), f = c.funnel;
   return {
     id: c.id, email: c.email, name: c.name, company: c.company, website: c.website, plan: c.plan,
     stage: c.stage, stageAt: c.stageAt, createdAt: c.createdAt, updatedAt: c.updatedAt,
     startDate: c.billing.startDate, billingStatus: c.billing.status, minimumEnds: d ? d.minimumEnds : '',
+    target: C.targetFor(c),
     openRequests: c.requests.filter(q => q.status === 'open').length,
     tasksDue: c.tasks.filter(x => !x.done && x.due && x.due <= soon).map(x => ({ id: x.id, title: x.title, due: x.due })).slice(0, 8),
     tasksOpen: c.tasks.filter(x => !x.done).length, tasksTotal: c.tasks.length,
@@ -260,7 +82,8 @@ function summary(c) {
     meetingsSoon: c.meetings.filter(m => m.status === 'booked' && m.when.slice(0, 10) >= t && m.when.slice(0, 10) <= wk).length,
     flagged: c.meetings.filter(m => m.outcome === 'notfit' && !m.reviewed).length,
     lastWeek: c.weeks.length ? c.weeks[0].week : '',
-    monthShown: monthShown(c, t.slice(0, 7))
+    monthShown: C.monthShown(c, t.slice(0, 7)),
+    quiz: f ? { at: f.at, recommended: (f.results || {}).recommended || '', fit: (f.results || {}).fit || '', lastEvent: (f.events || [])[0] || null } : null
   };
 }
 function portalView(c) {
@@ -270,7 +93,8 @@ function portalView(c) {
   return {
     name: c.name, company: c.company, email: c.email, website: c.website,
     plan: p ? Object.assign({ key: c.plan, incl: INCL[c.plan] }, p) : null,
-    stage: c.stage, stageAt: c.stageAt, dates: dates(c),
+    target: C.targetFor(c),
+    stage: c.stage, stageAt: c.stageAt, dates: C.dates(c),
     calendarLink: c.delivery.calendarLink, meetingTaker: c.delivery.meetingTaker,
     tasks: c.tasks.filter(t => t.visible).map(t => ({ title: t.title, due: t.due, done: t.done, group: t.group })),
     todos: c.todos.map(t => ({ id: t.id, title: t.title, detail: t.detail, done: t.done })),
@@ -283,9 +107,10 @@ function portalView(c) {
     onboarding: c.onboarding, requestTypes: REQUEST_TYPES
   };
 }
+const targetFromResults = C.targetFromResults;
 
 async function sendFile(res, path, meta) {
-  const r = await readBlob(path);
+  const r = await C.readBlob(path);
   if (!r) return res.status(404).json({ error: 'File not found' });
   const buf = Buffer.from(await new Response(r.stream).arrayBuffer());
   res.setHeader('Content-Type', meta.type || 'application/octet-stream');
@@ -295,12 +120,116 @@ async function sendFile(res, path, meta) {
   return res.end(buf);
 }
 
-// ---------- handler ----------
+// ---------- website reader for the AI sample (blocks private and internal addresses) ----------
+function privateIp(ip) {
+  if (net.isIPv4(ip)) {
+    const [a, b] = ip.split('.').map(Number);
+    return a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || a >= 224;
+  }
+  const s = ip.toLowerCase();
+  return s === '::1' || s === '::' || s.startsWith('fc') || s.startsWith('fd') || s.startsWith('fe80') || s.startsWith('::ffff:');
+}
+function getPinned(u, address, family) {
+  return new Promise(resolve => {
+    const mod = u.protocol === 'https:' ? require('https') : require('http');
+    const req = mod.request({
+      protocol: u.protocol, hostname: u.hostname, servername: u.hostname, port: u.port || (u.protocol === 'https:' ? 443 : 80),
+      path: u.pathname + u.search, method: 'GET', timeout: 4500,
+      headers: { 'User-Agent': 'clientReady-plan-builder/1.0', 'Accept': 'text/html' },
+      lookup: (host, opts, cb) => (opts && opts.all) ? cb(null, [{ address, family }]) : cb(null, address, family)
+    }, res => {
+      const out = { status: res.statusCode, location: res.headers.location || '', type: res.headers['content-type'] || '', body: '' };
+      if (res.statusCode >= 300 && res.statusCode < 400) { res.resume(); return resolve(out); }
+      const parts = []; let got = 0;
+      res.on('data', d => { got += d.length; if (got <= 300000) parts.push(d); else res.destroy(); });
+      res.on('end', () => { out.body = Buffer.concat(parts).toString('utf8'); resolve(out); });
+      res.on('close', () => { out.body = out.body || Buffer.concat(parts).toString('utf8'); resolve(out); });
+      res.on('error', () => resolve(out));
+    });
+    req.on('timeout', () => { req.destroy(); resolve(null); });
+    req.on('error', () => resolve(null));
+    req.end();
+  });
+}
+async function safeFetchText(raw) {
+  let u;
+  try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); } catch (e) { return ''; }
+  for (let hop = 0; hop < 3; hop++) {
+    if (!/^https?:$/.test(u.protocol) || u.username || u.password) return '';
+    if (u.port && u.port !== '80' && u.port !== '443') return '';
+    const host = u.hostname;
+    if (!host || host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal')) return '';
+    let addrs = [];
+    try { addrs = net.isIP(host) ? [{ address: host, family: net.isIP(host) }] : await dns.lookup(host, { all: true }); } catch (e) { return ''; }
+    if (!addrs.length || addrs.some(a => privateIp(a.address))) return '';
+    const r = await getPinned(u, addrs[0].address, addrs[0].family);
+    if (!r) return '';
+    if (r.status >= 300 && r.status < 400 && r.location) { try { u = new URL(r.location, u); } catch (e) { return ''; } continue; }
+    if (r.status !== 200 || !/html/i.test(r.type)) return '';
+    return r.body;
+  }
+  return '';
+}
+function siteSummary(html) {
+  if (!html) return '';
+  const pick = re => { const m = html.match(re); return m ? m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : ''; };
+  const title = pick(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const desc = pick(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) || pick(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
+  const h1 = pick(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<nav[\s\S]*?<\/nav>|<footer[\s\S]*?<\/footer>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim().slice(0, 1500);
+  return ['Title: ' + title, 'Description: ' + desc, 'Headline: ' + h1, 'Page text: ' + body].join('\n').slice(0, 2200);
+}
+
+// ---------- AI sample email ----------
+const MODELS = ['claude-sonnet-5-5', 'claude-sonnet-4-5', 'claude-3-5-sonnet-latest'];
+async function aiSample(snap) {
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) return null;
+  const a = snap.answers || {}, r = snap.results || {};
+  let site = '';
+  try { site = siteSummary(await safeFetchText(snap.website || a.website || '')); } catch (e) { site = ''; }
+  const brief = {
+    company: snap.company, website: snap.website || a.website, offer: a.offer, bestResult: a.proof,
+    buyerTitles: a.titlesLabel, companySizes: a.sizesLabel, industries: a.industriesLabel, regions: a.regionsLabel,
+    buyingTriggers: a.triggersLabel, dealValue: a.dealValue
+  };
+  const system = 'You write B2B cold emails for clientReady, an outbound agency. You write like a sharp business owner talking to a peer: plain words, short sentences, specific, never salesy. Hard rules: never use em dashes or en dashes; no exclamation marks; no buzzwords like synergy, revolutionize, leverage, unlock, game-changer; body under 90 words; one soft question as the call to action; never invent results, client names or numbers that are not in the brief; if the brief has no proof, do not claim any. Return only JSON.';
+  const user = 'Write one sample first-touch cold email that this company could send to one of its ideal buyers. Invent one realistic but clearly illustrative prospect (first name, title, company type and city) that matches the buyer titles, sizes, industries and regions, and pick one buying trigger from the list as the reason for reaching out now. The first line must reference that trigger in a specific, believable way.\n\nBRIEF (from the company\'s quiz answers):\n' + JSON.stringify(brief) + '\n\nWEBSITE TEXT:\n' + (site || '(could not read the website)') +
+    '\n\nReturn JSON with keys: subject (under 7 words, lowercase is fine), body (the email, with line breaks as \\n, signed with the first name of the sender as {{your name}}), prospect {name, title, company, city}, trigger (the trigger used, one short phrase), angles (array of 3 short follow-up angles, each under 14 words, that later emails in the sequence could use), personalized (one sentence on what was personalized and why).';
+  for (const model of MODELS) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    try {
+      const resp = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST', signal: ctrl.signal,
+        headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+        body: JSON.stringify({ model, max_tokens: 900, system, messages: [{ role: 'user', content: user }] })
+      });
+      clearTimeout(timer);
+      const j = await resp.json();
+      if (!resp.ok) { if (resp.status === 404 || /model/i.test(JSON.stringify(j.error || ''))) continue; return null; }
+      const text = (j.content || []).map(x => x.text || '').join('');
+      const m = text.match(/\{[\s\S]*\}/);
+      if (!m) return null;
+      const out = JSON.parse(m[0]);
+      const strip = s => clean(s, 2000).replace(/[—–]/g, ',');
+      return {
+        subject: strip(out.subject), body: strip(out.body),
+        prospect: { name: clean((out.prospect || {}).name, 80), title: clean((out.prospect || {}).title, 80), company: clean((out.prospect || {}).company, 120), city: clean((out.prospect || {}).city, 80) },
+        trigger: strip(out.trigger), angles: (Array.isArray(out.angles) ? out.angles : []).slice(0, 3).map(strip), personalized: strip(out.personalized),
+        model, site: !!site, at: now()
+      };
+    } catch (e) { clearTimeout(timer); continue; }
+  }
+  return null;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') return res.status(204).end();
   const action = String((req.query && req.query.action) || '');
-  if (!configured()) return res.status(503).json({ error: 'CRM storage not connected' });
+  if (!C.configured()) return res.status(503).json({ error: 'CRM storage not connected' });
 
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }
@@ -308,58 +237,139 @@ module.exports = async function handler(req, res) {
 
   try {
     if (action === 'health') {
-      if (limited(req, 10)) return res.status(429).json({ error: 'Too many requests' });
+      if (C.limited(req, 10, 'health')) return res.status(429).json({ error: 'Too many requests' });
       const at = now();
-      await writeJSON('crm/health.json', { at });
-      const back = await readJSON('crm/health.json');
+      await C.writeJSON('crm/health.json', { at });
+      const back = await C.readJSON('crm/health.json');
       return res.status(200).json({ ok: !!back && back.at === at });
     }
 
     // ---------- website forms ----------
     if (action === 'intake') {
       if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-      if (limited(req, 40)) return res.status(429).json({ error: 'Too many requests' });
+      if (C.limited(req, 40, 'intake')) return res.status(429).json({ error: 'Too many requests' });
       const email = clean(b.email, 200).toLowerCase();
       if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Valid email required' });
       const type = clean(b.type, 20);
       if (['audit', 'checkout', 'onboarding'].indexOf(type) < 0) return res.status(400).json({ error: 'Unknown form type' });
-      let c = await load(idFor(email));
-      const isNew = !c;
-      if (!c) c = blank(email);
+      const { c, isNew } = await C.loadOrCreate(email);
       const data = Object.assign({ at: now() }, cleanObj(b.data));
       if (type === 'audit') {
-        fill(c, b, false);
+        C.fill(c, b, false);
         c.audit = data;
-        log(c, 'Completed the audit' + (data.Verdict ? ': ' + data.Verdict : ''));
+        C.log(c, 'Completed the audit' + (data.Verdict ? ': ' + data.Verdict : ''));
       } else if (type === 'checkout') {
-        fill(c, b, false);
+        C.fill(c, b, false);
         if (PLANS[b.plan] && STAGES.indexOf(c.stage) < STAGES.indexOf('paid')) c.plan = b.plan;
         data.live = b.live ? 'yes' : 'no';
         c.checkout = data;
-        advance(c, b.live ? 'checkout' : 'reserved');
-        log(c, (b.live ? 'Went to Stripe checkout for ' : 'Reserved a spot on ') + ((PLANS[c.plan] || {}).name || 'a plan'));
+        C.advance(c, b.live ? 'checkout' : 'reserved');
+        C.log(c, (b.live ? 'Went to Stripe checkout for ' : 'Reserved a spot on ') + ((PLANS[c.plan] || {}).name || 'a plan'));
       } else {
-        fill(c, b, STAGES.indexOf(c.stage) < STAGES.indexOf('building'));
+        const paidPlan = c.payment && c.payment.confirmed && PLANS[c.plan];
+        C.fill(c, Object.assign({}, b, paidPlan ? { plan: '' } : {}), false);
+        if (!paidPlan && PLANS[b.plan] && c.funnel) { const t2 = targetFromResults(c.funnel.results, b.plan); if (t2) c.target = t2; }
         c.onboarding = data;
         const session = clean(b.session, 200);
-        if (session) c.payment = { at: now(), session, note: 'Came back from Stripe checkout. Confirm the payment in Stripe.' };
-        advance(c, 'onboarding');
+        if (session && !(c.payment && c.payment.confirmed)) c.payment = Object.assign({}, c.payment || {}, { at: now(), session, note: 'Came back from Stripe checkout. Confirm the payment in Stripe.' });
+        C.advance(c, 'onboarding');
         if (!c.billing.startDate) c.billing.startDate = today();
-        if (!c.billing.status) c.billing.status = 'current';
-        log(c, 'Sent the onboarding form');
-        autoTemplate(c);
+        if (!c.billing.status && c.payment && c.payment.confirmed) c.billing.status = 'current';
+        C.log(c, 'Sent the onboarding form');
+        C.autoTemplate(c);
       }
-      if (isNew) log(c, 'New contact from the website');
-      await save(c);
+      if (isNew) C.log(c, 'New contact from the website');
+      await C.save(c);
+      return res.status(200).json({ ok: true });
+    }
+
+    // ---------- the outbound plan quiz ----------
+    if (action === 'funnel') {
+      if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+      if (C.limited(req, 20, 'funnel')) return res.status(429).json({ error: 'Too many requests' });
+      const email = clean(b.email, 200).toLowerCase();
+      if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Valid email required' });
+      const answers = cleanDeep(b.answers) || {};
+      const results = cleanDeep(b.results) || {};
+      const { c, isNew } = await C.loadOrCreate(email);
+      const early = STAGES.indexOf(c.stage) < STAGES.indexOf('paid');
+      C.fill(c, { name: b.name, company: b.company, website: b.website || answers.website, phone: b.phone }, false);
+      const rec = PLANS[results.recommended] ? results.recommended : '';
+      if (early && rec) { c.plan = rec; c.target = targetFromResults(results, rec); }
+      const token = newToken();
+      const snap = { at: now(), clientId: c.id, name: clean(b.name, 200), company: clean(b.company, 200), website: clean(b.website || answers.website, 300), answers, results, sample: null };
+      await C.writeJSON('crm/p/' + token + '.json', snap);
+      const prev = c.funnel || {};
+      c.funnel = { at: now(), token, answers, results, events: [], count: (prev.count || 0) + 1, sample: prev.sample || null };
+      const need = results.need || {}, emails = need.emails || {};
+      if (isNew) C.log(c, 'New contact from the website');
+      C.log(c, 'Finished the outbound plan quiz' + (rec ? ': recommended ' + PLANS[rec].name : '') + (need.deals ? ', goal ' + Math.round(need.deals * 10) / 10 + ' new clients a month' : '') + (emails.exp ? ', needs about ' + Math.round(emails.exp).toLocaleString('en-US') + ' emails a month' : ''));
+      await C.save(c);
+      return res.status(200).json({ ok: true, token, ref: c.id });
+    }
+
+    if (action === 'plan' || action === 'event' || action === 'sample') {
+      const r = clean(req.query.r || b.r, 60);
+      if (!TOKEN_RE.test(r)) return res.status(404).json({ error: 'Plan not found' });
+      const snap = await C.readJSON('crm/p/' + r + '.json');
+      if (!snap) return res.status(404).json({ error: 'Plan not found' });
+      if (action === 'plan') {
+        return res.status(200).json({ at: snap.at, name: snap.name, company: snap.company, website: snap.website, answers: snap.answers, results: snap.results, sample: snap.sample, ref: snap.clientId });
+      }
+      if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+      if (action === 'sample') {
+        if (snap.sample) return res.status(200).json({ sample: snap.sample });
+        if (C.limited(req, 6, 'sample')) return res.status(429).json({ error: 'Too many requests' });
+        const owner = await C.load(snap.clientId);
+        const day = today();
+        if (owner && owner.funnel) {
+          const used = owner.funnel.samplesDay === day ? (owner.funnel.samplesUsed || 0) : 0;
+          if (used >= 3) return res.status(200).json({ sample: null, capped: true });
+          owner.funnel.samplesDay = day; owner.funnel.samplesUsed = used + 1;
+          await C.save(owner);
+        }
+        const meterPath = 'crm/meta/ai-' + day + '.json';
+        const meter = (await C.readJSON(meterPath)) || { n: 0 };
+        if (meter.n >= 300) return res.status(200).json({ sample: null, capped: true });
+        await C.writeJSON(meterPath, { n: meter.n + 1 });
+        const sample = await aiSample(snap);
+        if (!sample) return res.status(200).json({ sample: null });
+        snap.sample = sample;
+        await C.writeJSON('crm/p/' + r + '.json', snap);
+        const c = await C.load(snap.clientId);
+        if (c && c.funnel && c.funnel.token === r) { c.funnel.sample = sample; C.log(c, 'AI sample email written for their plan'); await C.save(c); }
+        return res.status(200).json({ sample });
+      }
+      // event
+      if (C.limited(req, 60, 'event')) return res.status(429).json({ error: 'Too many requests' });
+      const type = EVENT_TYPES.indexOf(b.type) >= 0 ? b.type : '';
+      if (!type) return res.status(400).json({ error: 'Unknown event' });
+      const c = await C.load(snap.clientId);
+      if (!c) return res.status(404).json({ error: 'Plan not found' });
+      const plan = PLANS[b.plan] ? b.plan : '';
+      if (c.funnel && c.funnel.token === r) {
+        c.funnel.events = [{ at: now(), type, plan }].concat(c.funnel.events || []).slice(0, 60);
+      }
+      const early = STAGES.indexOf(c.stage) < STAGES.indexOf('paid');
+      if (type === 'checkout') {
+        if (early && plan) { c.plan = plan; c.target = targetFromResults(snap.results, plan) || c.target; }
+        C.advance(c, 'checkout');
+        C.log(c, 'Clicked Start on the ' + (plan ? PLANS[plan].name + ' plan ($' + PLANS[plan].price.toLocaleString('en-US') + '/mo)' : 'plan') + ' and went to Stripe');
+      } else if (type === 'selected_plan' && plan) {
+        C.log(c, 'Looked at the ' + PLANS[plan].name + ' plan');
+      } else if (type === 'shared') {
+        C.log(c, 'Copied the share link to their plan');
+      }
+      await C.save(c);
       return res.status(200).json({ ok: true });
     }
 
     // ---------- client portal (private link) ----------
     if (['portal', 'request', 'decide', 'todo', 'meeting'].indexOf(action) >= 0 || (action === 'file' && req.query.t)) {
       const t = clean(req.query.t, 60);
-      if (!/^[A-Za-z0-9_-]{20,40}$/.test(t)) return res.status(404).json({ error: 'Portal not found' });
-      const link = await readJSON('crm/t/' + t + '.json');
-      const c = link && await load(link.id);
+      if (!TOKEN_RE.test(t)) return res.status(404).json({ error: 'Portal not found' });
+      const link = await C.readJSON('crm/t/' + t + '.json');
+      const c = link && await C.load(link.id);
       if (!c) return res.status(404).json({ error: 'Portal not found' });
       if (action === 'portal') return res.status(200).json(portalView(c));
       if (action === 'file') {
@@ -370,15 +380,14 @@ module.exports = async function handler(req, res) {
         return sendFile(res, 'crm/f/' + c.id + '/' + f.id, f);
       }
       if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-      if (limited(req, 60)) return res.status(429).json({ error: 'Too many requests' });
-
+      if (C.limited(req, 60, 'portal')) return res.status(429).json({ error: 'Too many requests' });
       if (action === 'request') {
         const type = REQUEST_TYPES.indexOf(b.type) >= 0 ? b.type : 'Other';
         const message = clean(b.message, 2000);
         if (!message) return res.status(400).json({ error: 'Please write a message' });
         c.requests.unshift({ id: sid('r'), at: now(), type, message, status: 'open', reply: '' });
         c.requests = c.requests.slice(0, LIMITS.requests);
-        log(c, 'Client message: ' + type);
+        C.log(c, 'Client message: ' + type);
       } else if (action === 'decide') {
         const x = c.deliverables.find(d => d.id === b.id && d.status !== 'draft');
         if (!x) return res.status(404).json({ error: 'Not found' });
@@ -386,12 +395,12 @@ module.exports = async function handler(req, res) {
         const note = clean(b.note, 2000);
         if (decision === 'changes' && !note) return res.status(400).json({ error: 'Tell us what to change' });
         x.status = decision; x.clientNote = note; x.decidedAt = now();
-        log(c, (decision === 'approved' ? 'Client approved: ' : 'Client asked for changes: ') + x.title);
+        C.log(c, (decision === 'approved' ? 'Client approved: ' : 'Client asked for changes: ') + x.title);
       } else if (action === 'todo') {
         const x = c.todos.find(d => d.id === b.id);
         if (!x) return res.status(404).json({ error: 'Not found' });
         x.done = bool(b.done); x.doneAt = x.done ? now() : '';
-        log(c, 'Client ' + (x.done ? 'finished: ' : 'reopened: ') + x.title);
+        C.log(c, 'Client ' + (x.done ? 'finished: ' : 'reopened: ') + x.title);
       } else if (action === 'meeting') {
         const m = c.meetings.find(d => d.id === b.id);
         if (!m) return res.status(404).json({ error: 'Not found' });
@@ -399,9 +408,9 @@ module.exports = async function handler(req, res) {
         m.outcome = o; m.clientNote = clean(b.note, 1000); m.outcomeAt = now(); m.reviewed = false;
         if (o === 'showed' || o === 'won') m.status = 'showed';
         if (o === 'noshow') m.status = 'noshow';
-        log(c, 'Client marked meeting with ' + m.prospect + ': ' + (o || 'cleared'));
+        C.log(c, 'Client marked meeting with ' + m.prospect + ': ' + (o || 'cleared'));
       }
-      await save(c);
+      await C.save(c);
       return res.status(200).json(portalView(c));
     }
 
@@ -410,41 +419,37 @@ module.exports = async function handler(req, res) {
     const ref = { stages: STAGES, plans: PLANS, requestTypes: REQUEST_TYPES, kinds: KINDS };
 
     if (action === 'list') {
-      const all = await loadAll();
+      const all = await C.loadAll();
       if (req.query.full === '1') return res.status(200).json(Object.assign({ clients: all }, ref));
       return res.status(200).json(Object.assign({ clients: all.map(summary) }, ref));
     }
-
     if (action === 'get') {
-      const c = await load(clean(req.query.id, 60));
+      const c = await C.load(clean(req.query.id, 60));
       if (!c) return res.status(404).json({ error: 'Not found' });
-      return res.status(200).json(Object.assign({ client: c, dates: dates(c) }, ref));
+      return res.status(200).json(Object.assign({ client: c, dates: C.dates(c), target: C.targetFor(c) }, ref));
     }
-
     if (action === 'file') {
-      const c = await load(clean(req.query.id, 60));
+      const c = await C.load(clean(req.query.id, 60));
       const f = c && c.files.find(x => x.id === clean(req.query.f, 40));
       if (!f) return res.status(404).json({ error: 'File not found' });
       return sendFile(res, 'crm/f/' + c.id + '/' + f.id, f);
     }
-
     if (action === 'create') {
       if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
       const email = clean(b.email, 200).toLowerCase();
       if (!EMAIL_RE.test(email)) return res.status(400).json({ error: 'Valid email required' });
-      const existing = await load(idFor(email));
+      const existing = await C.load(idFor(email));
       if (existing) return res.status(409).json({ error: 'Already in the CRM', id: existing.id });
-      const c = blank(email);
-      fill(c, b, true);
+      const c = C.blank(email);
+      C.fill(c, b, true);
       if (STAGES.indexOf(b.stage) >= 0) c.stage = b.stage;
-      log(c, 'Added by hand');
-      await save(c);
-      return res.status(200).json(Object.assign({ client: c, dates: dates(c) }, ref));
+      C.log(c, 'Added by hand');
+      await C.save(c);
+      return res.status(200).json(Object.assign({ client: c, dates: C.dates(c), target: C.targetFor(c) }, ref));
     }
-
     if (action === 'upload') {
       if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-      const c = await load(clean(b.id, 60));
+      const c = await C.load(clean(b.id, 60));
       if (!c) return res.status(404).json({ error: 'Not found' });
       const name = clean(b.name, 200) || 'file';
       const buf = Buffer.from(String(b.data || ''), 'base64');
@@ -453,24 +458,30 @@ module.exports = async function handler(req, res) {
       const f = { id: sid('f'), name, size: buf.length, type: clean(b.type, 100) || 'application/octet-stream', at: now() };
       await put('crm/f/' + c.id + '/' + f.id, buf, { access: 'private', addRandomSuffix: false, contentType: f.type });
       c.files.unshift(f);
-      log(c, 'Uploaded file ' + name);
-      await save(c);
-      return res.status(200).json(Object.assign({ client: c, dates: dates(c), file: f }, ref));
+      C.log(c, 'Uploaded file ' + name);
+      await C.save(c);
+      return res.status(200).json(Object.assign({ client: c, dates: C.dates(c), target: C.targetFor(c), file: f }, ref));
     }
-
     if (action === 'update') {
       if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-      const c = await load(clean(b.id, 60));
+      const c = await C.load(clean(b.id, 60));
       if (!c) return res.status(404).json({ error: 'Not found' });
       const ops = Array.isArray(b.ops) ? b.ops.slice(0, 50) : [];
       for (const o of ops) {
         if (o.op === 'stage') {
           if (STAGES.indexOf(o.value) < 0) return res.status(400).json({ error: 'Unknown stage' });
-          if (o.value !== c.stage) { c.stage = o.value; c.stageAt = now(); log(c, 'Stage set to ' + o.value); }
+          if (o.value !== c.stage) { c.stage = o.value; c.stageAt = now(); C.log(c, 'Stage set to ' + o.value); }
           if ((o.value === 'onboarding' || o.value === 'building') && !c.billing.startDate) c.billing.startDate = today();
-          autoTemplate(c);
+          C.autoTemplate(c);
         } else if (o.op === 'plan') {
-          if (o.value === '' || PLANS[o.value]) { c.plan = o.value; log(c, 'Plan set to ' + (o.value || 'none')); }
+          if (o.value === '' || PLANS[o.value]) {
+            c.plan = o.value;
+            const fromQuiz = c.funnel && targetFromResults(c.funnel.results, o.value);
+            if (fromQuiz) c.target = fromQuiz;
+            C.log(c, 'Plan set to ' + (o.value || 'none'));
+          }
+        } else if (o.op === 'target') {
+          if (PLANS[c.plan]) { c.target = { plan: c.plan, lo: int(o.lo), exp: int(o.exp), hi: int(o.hi), source: 'set by hand' }; C.log(c, 'Monthly target set to about ' + int(o.exp) + ' shown meetings'); }
         } else if (o.op === 'set') {
           const rule = SETTABLE[o.field];
           if (!rule) continue;
@@ -490,16 +501,16 @@ module.exports = async function handler(req, res) {
           c[o.coll].unshift(item);
           c[o.coll] = c[o.coll].slice(0, LIMITS[o.coll]);
           if (o.coll === 'tasks') c.tasks.sort((x, y) => (x.due || '9') < (y.due || '9') ? -1 : 1);
-          log(c, 'Added to ' + o.coll + ': ' + (item.title || item.prospect || (item.text || '').slice(0, 60)));
+          C.log(c, 'Added to ' + o.coll + ': ' + (item.title || item.prospect || (item.text || '').slice(0, 60)));
         } else if (o.op === 'edit' && SCHEMA[o.coll]) {
           const x = c[o.coll].find(i => i.id === o.id);
           if (!x) continue;
           const patch = sanitize(o.coll, o.item, true) || {};
           if (o.coll === 'deliverables' && patch.status && patch.status !== x.status) {
-            if (patch.status === 'shared') { x.sharedAt = now(); x.decidedAt = ''; x.clientNote = x.clientNote || ''; }
-            log(c, 'Deliverable "' + x.title + '" set to ' + patch.status);
+            if (patch.status === 'shared') { x.sharedAt = now(); x.decidedAt = ''; }
+            C.log(c, 'Deliverable "' + x.title + '" set to ' + patch.status);
           }
-          if (o.coll === 'tasks' && 'done' in patch && patch.done !== x.done) { x.doneAt = patch.done ? now() : ''; log(c, (patch.done ? 'Done: ' : 'Reopened: ') + x.title); }
+          if (o.coll === 'tasks' && 'done' in patch && patch.done !== x.done) { x.doneAt = patch.done ? now() : ''; C.log(c, (patch.done ? 'Done: ' : 'Reopened: ') + x.title); }
           if (o.coll === 'requests' && 'reply' in patch && patch.reply !== x.reply) x.repliedAt = now();
           if (o.coll === 'meetings' && o.reviewed) x.reviewed = true;
           Object.assign(x, patch);
@@ -509,10 +520,10 @@ module.exports = async function handler(req, res) {
           const gone = c[o.coll].find(i => i.id === o.id);
           c[o.coll] = c[o.coll].filter(i => i.id !== o.id);
           if (o.coll === 'files' && gone) {
-            try { await del(gone.url || ('crm/f/' + c.id + '/' + gone.id)); } catch (e) { /* file may already be gone */ }
+            try { await del('crm/f/' + c.id + '/' + gone.id); } catch (e) { /* file may already be gone */ }
             c.deliverables.forEach(d => { if (d.fileId === gone.id) d.fileId = ''; });
           }
-          if (c[o.coll].length < before) log(c, 'Removed from ' + o.coll);
+          if (c[o.coll].length < before) C.log(c, 'Removed from ' + o.coll);
         } else if (o.op === 'week') {
           const w = o.item || {};
           const week = date(w.week) || today();
@@ -520,20 +531,20 @@ module.exports = async function handler(req, res) {
           c.weeks.push({ week, sent: int(w.sent), replies: int(w.replies), interested: int(w.interested), booked: int(w.booked), showed: int(w.showed) });
           c.weeks.sort((x, y) => (x.week < y.week ? 1 : -1));
           c.weeks = c.weeks.slice(0, 260);
-          log(c, 'Weekly numbers saved for ' + week);
+          C.log(c, 'Weekly numbers saved for ' + week);
         } else if (o.op === 'removeWeek') {
           c.weeks = c.weeks.filter(x => x.week !== o.week);
         } else if (o.op === 'template') {
-          applyTemplate(c);
+          C.applyTemplate(c);
         } else if (o.op === 'newToken') {
           const old = c.token; c.token = newToken();
-          await writeJSON('crm/t/' + c.token + '.json', { id: c.id });
+          await C.writeJSON('crm/t/' + c.token + '.json', { id: c.id });
           try { await del('crm/t/' + old + '.json'); } catch (e) { /* ignore */ }
-          log(c, 'Portal link replaced (old link stops working)');
+          C.log(c, 'Portal link replaced (old link stops working)');
         }
       }
-      await save(c);
-      return res.status(200).json(Object.assign({ client: c, dates: dates(c) }, ref));
+      await C.save(c);
+      return res.status(200).json(Object.assign({ client: c, dates: C.dates(c), target: C.targetFor(c) }, ref));
     }
 
     return res.status(400).json({ error: 'Unknown action' });
