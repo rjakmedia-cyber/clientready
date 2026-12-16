@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#05070B">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your outbound plan | clientReady</title>
+<meta name="description" content="Answer a few questions about your goal, your buyers and your numbers. Get a realistic estimate of the email volume your goal takes, a sample email written for your buyers, and the plan that fits.">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05070B;--bg2:#080B12;--panel:#0C111B;--panel2:#111827;
+--ink:#EAF0F8;--ink-2:#A3AEC2;--ink-3:#7E8AA0;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);--surface:rgba(255,255,255,.03);
+--primary:#5271FF;--a1:#4FD1FF;--primary-soft:rgba(82,113,255,.12);--brand:#5271FF;--grad:linear-gradient(90deg,#4FD1FF,#5271FF);
+--good:#3EE6A8;--good-soft:rgba(62,230,168,.1);--warn:#FFB547;--warn-soft:rgba(255,181,71,.1);--bad:#FF7A7A;--bad-soft:rgba(255,122,122,.1);
+--sans:"Geist",ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ease:cubic-bezier(.16,1,.3,1);--shadow:0 30px 80px -40px rgba(79,209,255,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+::selection{background:rgba(82,113,255,.45);color:#fff}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 85% -10%,rgba(82,113,255,.16),transparent 70%),radial-gradient(700px 520px at -5% 110%,rgba(79,209,255,.08),transparent 70%);pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 10%,transparent 70%);pointer-events:none}
+a{color:var(--a1);text-underline-offset:3px}
+a:hover{color:#8FE3FF}
+:focus-visible{outline:2px solid var(--a1);outline-offset:2px;border-radius:8px}
+[tabindex="-1"]:focus{outline:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+input,textarea,select{font:inherit;color:var(--ink)}
+.mono{font-family:var(--mono);font-feature-settings:"tnum"}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(5,7,11,.78);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.top-in{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:20px}
+.top img{height:19px;width:auto;display:block}
+.steps{display:flex;gap:6px;flex:1;justify-content:center;list-style:none}
+.steps li{font-size:12.5px;font-weight:500;color:var(--ink-3);display:flex;align-items:center;gap:8px;font-family:var(--mono);letter-spacing:.02em}
+.steps li i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-style:normal;font-size:11px;transition:all .3s}
+.steps li.on{color:var(--ink)}.steps li.on i{border-color:var(--a1);color:var(--a1);box-shadow:0 0 12px rgba(79,209,255,.45)}
+.steps li.done{color:var(--ink-2)}.steps li.done i{background:var(--grad);border-color:transparent;color:#04060A}
+.steps li+li::before{content:"";width:28px;height:1px;background:var(--line-2);margin-right:6px}
+.top .exit{font-size:14px;color:var(--ink-3);text-decoration:none}
+.top .exit:hover{color:#fff}
+.bar{height:2px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--grad);box-shadow:0 0 12px rgba(79,209,255,.7);transition:width .5s var(--ease)}
+
+/* quiz layout */
+.quiz{max-width:1200px;margin:0 auto;padding:64px 24px 96px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:start}
+.qwrap{max-width:680px;animation:qin .5s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateY(12px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.qmeta{font-size:12.5px;font-weight:500;color:var(--a1);margin-bottom:14px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.qtitle{font-size:38px;line-height:1.12;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.qwhy{margin-top:14px;color:var(--ink-2);font-size:16px;max-width:60ch;display:flex;gap:8px}
+.qwhy svg{flex:none;margin-top:4px;color:var(--a1)}
+.qbody{margin-top:32px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;display:flex;align-items:center;gap:14px;text-align:left;min-height:60px;padding:14px 16px;border:1px solid var(--line-2);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015));transition:border-color .2s,background .2s,box-shadow .2s,transform .2s var(--ease)}
+.opt:hover{border-color:rgba(79,209,255,.4);background:rgba(79,209,255,.05);transform:translateY(-1px)}
+.opt[aria-checked=true],.opt[aria-pressed=true]{border-color:rgba(79,209,255,.7);background:linear-gradient(90deg,rgba(79,209,255,.1),rgba(82,113,255,.1));box-shadow:0 0 0 1px rgba(79,209,255,.35),0 12px 30px -16px rgba(79,209,255,.6)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--ink-3);background:rgba(255,255,255,.03)}
+.opt[aria-checked=true] .k,.opt[aria-pressed=true] .k{background:var(--grad);border-color:transparent;color:#04060A}
+.opt b{font-weight:600;display:block}
+.opt small{display:block;color:var(--ink-3);font-size:14px;line-height:1.4;margin-top:2px}
+.field{display:grid;gap:6px;margin-top:14px}
+.field label,.flabel{font-size:14px;font-weight:600;color:var(--ink)}
+.field .hint{font-size:13.5px;color:var(--ink-3)}
+.inp{width:100%;height:52px;padding:0 15px;border:1px solid var(--line-2);border-radius:12px;background:rgba(255,255,255,.03);font-size:17px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.inp::placeholder{color:#5D6880}
+textarea.inp{height:auto;min-height:116px;padding:13px 15px;line-height:1.5;resize:vertical}
+.inp:focus{border-color:var(--a1);background:rgba(79,209,255,.04);box-shadow:0 0 0 3px rgba(79,209,255,.18)}
+.inp.err{border-color:var(--bad)}
+.errmsg{color:var(--bad);font-size:14px;margin-top:6px;min-height:20px}
+.money{position:relative}.money span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink-3)}.money .inp{padding-left:30px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nav{display:flex;align-items:center;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s}
+.btn-primary{background:var(--grad);color:#04060A;box-shadow:0 10px 30px -10px rgba(79,209,255,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(82,113,255,.75),inset 0 1px 0 rgba(255,255,255,.35);color:#04060A}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-ghost{border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.07);color:#fff}
+.btn-lg{height:58px;padding:0 30px;font-size:17px}
+.link{color:var(--a1);font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.kbd{font-size:13px;color:var(--ink-3)}
+.kbd kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:rgba(255,255,255,.04);color:var(--ink-2)}
+
+/* brief */
+.brief{position:sticky;top:104px;border:1px solid var(--line-2);border-radius:18px;padding:22px;background:linear-gradient(180deg,rgba(17,24,39,.9),rgba(9,13,21,.9));box-shadow:0 30px 80px -50px rgba(79,209,255,.4)}
+.brief h2{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.brief h2 .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,230,168,.5)}70%{box-shadow:0 0 0 8px rgba(62,230,168,0)}100%{box-shadow:0 0 0 0 rgba(62,230,168,0)}}
+.brief p.sub{font-size:13px;color:var(--ink-3);margin:6px 0 16px}
+.brief dl{display:grid;gap:12px;font-size:14px}
+.brief dt{font-size:11px;font-weight:500;color:var(--ink-3);text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono)}
+.brief dd{color:var(--ink);margin-top:2px}
+.brief dd.empty{color:#56617A}
+.brief .new{animation:flash 1.4s var(--ease)}
+@keyframes flash{from{background:rgba(79,209,255,.18);box-shadow:0 0 0 4px rgba(79,209,255,.18)}to{background:transparent;box-shadow:0 0 0 4px transparent}}
+
+/* building */
+.build{max-width:600px;margin:110px auto;padding:0 24px}
+.build h1{font-size:32px;letter-spacing:-.025em;font-weight:700}
+.build ul{list-style:none;margin-top:30px;display:grid;gap:12px}
+.build li{display:flex;gap:14px;align-items:center;color:var(--ink-3);font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);transition:all .3s}
+.build li i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line-2);flex:none}
+.build li.doing{color:var(--ink);border-color:rgba(79,209,255,.35);background:rgba(79,209,255,.05)}.build li.doing i{border-color:var(--a1);border-right-color:transparent;animation:spin .8s linear infinite}
+.build li.ok{color:var(--ink)}.build li.ok i{border-color:var(--good);background:var(--good);box-shadow:0 0 10px rgba(62,230,168,.6)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* stop */
+.stop{max-width:640px;margin:110px auto;padding:0 24px}
+.stop h1{font-size:34px;letter-spacing:-.025em;line-height:1.2;font-weight:700}
+.stop p{color:var(--ink-2);margin-top:14px}
+
+/* results */
+.res{max-width:1100px;margin:0 auto;padding:56px 24px 120px;animation:qin .6s var(--ease)}
+.res-h{max-width:780px}
+.res-h .for{font-family:var(--mono);font-size:12.5px;color:var(--a1);letter-spacing:.08em;text-transform:uppercase}
+.res-h h1{font-size:50px;line-height:1.05;letter-spacing:-.035em;font-weight:800;margin-top:12px;text-wrap:balance}
+.res-h p{font-size:19px;color:var(--ink-2);margin-top:18px;max-width:62ch}
+.sec{margin-top:88px}
+.sec>h2{font-size:32px;letter-spacing:-.028em;font-weight:700;line-height:1.15}
+.sec>p.lead{color:var(--ink-2);margin-top:10px;max-width:64ch}
+.funnel{margin-top:28px;border:1px solid var(--line-2);border-radius:18px;overflow:hidden;background:var(--panel)}
+.fstep{display:grid;grid-template-columns:200px 1fr 230px;gap:22px;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.fstep:last-child{border-bottom:0}
+.fstep .lab{font-weight:600;font-size:15px}
+.fstep .lab small{display:block;font-weight:400;color:var(--ink-3);font-size:13px}
+.fstep .num{font-family:var(--mono);font-size:28px;font-weight:600;letter-spacing:-.03em}
+.fstep .why{font-size:13.5px;color:var(--ink-3);line-height:1.45}
+.fstep .barw{height:6px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin-top:10px}
+.fstep .barw i{display:block;height:100%;background:var(--grad);border-radius:4px;width:0;transition:width 1.1s var(--ease);box-shadow:0 0 12px rgba(79,209,255,.5)}
+.fstep.goal{background:rgba(255,255,255,.02)}
+.fstep.emails{background:linear-gradient(90deg,rgba(79,209,255,.1),rgba(82,113,255,.14));color:#fff}
+.fstep.emails .num{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:32px}
+.fstep.emails .lab small,.fstep.emails .why{color:var(--ink-2)}
+.fstep.emails .barw{background:rgba(255,255,255,.08)}
+.mult{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mult span{font-size:13px;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.03);color:var(--ink-2)}
+.mult span b{font-family:var(--mono);font-weight:600;color:var(--a1)}
+.rec{position:relative;margin-top:28px;display:grid;grid-template-columns:1.2fr 1fr;border:1px solid rgba(79,209,255,.3);border-radius:22px;overflow:hidden;background:radial-gradient(600px 320px at 0% 0%,rgba(82,113,255,.16),transparent 70%),var(--panel);box-shadow:0 40px 120px -50px rgba(79,209,255,.5)}
+.rec-l{padding:34px}
+.rec-r{padding:34px;background:rgba(255,255,255,.02);border-left:1px solid var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:4px 11px;border-radius:999px;background:rgba(79,209,255,.1);color:var(--a1);border:1px solid rgba(79,209,255,.25);font-family:var(--mono)}
+.tag.warn{background:var(--warn-soft);color:var(--warn);border-color:rgba(255,181,71,.3)}.tag.bad{background:var(--bad-soft);color:var(--bad);border-color:rgba(255,122,122,.3)}.tag.good{background:var(--good-soft);color:var(--good);border-color:rgba(62,230,168,.3)}
+.rec h3{font-size:34px;letter-spacing:-.03em;margin-top:14px;font-weight:700}
+.rec .vol{color:var(--ink-2);margin-top:4px}
+.price{margin-top:22px;display:flex;align-items:baseline;gap:8px}
+.price b{font-family:var(--mono);font-size:50px;letter-spacing:-.04em;font-weight:600}
+.price span{color:var(--ink-3)}
+.terms{font-size:14px;color:var(--ink-3);margin-top:4px}
+.why-list{list-style:none;margin-top:20px;display:grid;gap:9px;font-size:15.5px;color:var(--ink-2)}
+.why-list li{display:grid;grid-template-columns:20px 1fr;gap:9px}
+.why-list svg{margin-top:4px;color:var(--good)}
+.cta{margin-top:26px;display:grid;gap:12px}
+.cta .btn{width:100%}
+.fine{font-size:13.5px;color:var(--ink-3);text-align:center}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:rgba(5,7,11,.55);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.kpi b{display:block;font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.03em}
+.kpi span{font-size:13px;color:var(--ink-3);line-height:1.35;display:block;margin-top:2px}
+.kpi em{font-style:normal;font-size:12px;color:var(--a1);font-family:var(--mono)}
+.checks{list-style:none;margin-top:16px;display:grid;gap:10px;font-size:14.5px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:9px;color:var(--ink-2)}
+.checks li b{color:var(--ink)}
+.checks .ic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;margin-top:2px;font-size:12px;font-weight:700}
+.checks .ok .ic{background:var(--good-soft);color:var(--good)}
+.checks .warnx .ic{background:var(--warn-soft);color:var(--warn)}
+.timeline{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-2);border-radius:18px;overflow:hidden;background:var(--panel)}
+.tl{position:relative;padding:22px;border-right:1px solid var(--line)}
+.tl:last-child{border-right:0}
+.tl::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:.35}
+.tl:last-child::before{opacity:1;box-shadow:0 0 12px rgba(79,209,255,.6)}
+.tl .when{font-family:var(--mono);font-size:12.5px;color:var(--a1);font-weight:500}
+.tl b{display:block;margin-top:8px;font-size:16px}
+.tl p{font-size:14px;color:var(--ink-2);margin-top:6px;line-height:1.5}
+.tl .m{margin-top:12px;font-family:var(--mono);font-size:14px;color:var(--ink)}
+.email{margin-top:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+.mail{border:1px solid rgba(79,209,255,.28);border-radius:18px;background:#0A0F18;box-shadow:var(--shadow);overflow:hidden}
+.mail-h{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;display:grid;gap:4px}
+.mail-h span{color:var(--ink-3)}
+.mail-b{padding:20px;white-space:pre-wrap;font-size:15.5px;line-height:1.65;min-height:180px;color:#DCE4F0}
+.mail .sk{height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(79,209,255,.14),rgba(255,255,255,.04));background-size:200% 100%;animation:sh 1.4s linear infinite;margin:10px 0}
+@keyframes sh{to{background-position:-200% 0}}
+.angles h3{font-size:16px;font-weight:600}
+.angles ol{margin:10px 0 0 18px;display:grid;gap:8px;color:var(--ink-2);font-size:15px}
+.angles p{font-size:14px;color:var(--ink-3);margin-top:16px}
+.stack{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.stack ul{list-style:none;display:grid;gap:14px}
+.stack li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:15.5px}
+.stack li b{display:block;color:var(--ink)}
+.stack li span{color:var(--ink-3);font-size:14px}
+.stack li svg{margin-top:4px;color:var(--a1)}
+.diy{border:1px solid var(--line-2);border-radius:18px;padding:24px;background:var(--panel)}
+.diy h3{font-size:16px;font-weight:600}
+.diy table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
+.diy td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.diy td:last-child{text-align:right;font-family:var(--mono);white-space:nowrap;padding-left:12px;color:var(--ink)}
+.diy tr.tot td{border-bottom:0;font-weight:600;padding-top:14px;color:var(--ink)}
+.diy tr.tot td:last-child{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.diy p{font-size:12.5px;color:var(--ink-3);margin-top:10px}
+.cmp{margin-top:28px;width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line-2);border-radius:18px;overflow:hidden;font-size:15px;background:var(--panel)}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.cmp tbody tr:last-child td{border-bottom:0}
+.cmp th{font-size:11.5px;color:var(--ink-3);font-weight:500;background:rgba(255,255,255,.02);text-transform:uppercase;letter-spacing:.08em;font-family:var(--mono)}
+.cmp td.n{font-family:var(--mono)}
+.cmp tr.is-rec td{background:linear-gradient(90deg,rgba(79,209,255,.08),rgba(82,113,255,.08))}
+.cmp .btn{height:38px;padding:0 16px;font-size:14px}
+.cmpwrap{overflow-x:auto}
+details.how{margin-top:18px;border-top:1px solid var(--line)}
+details.how summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::after{content:"+";width:26px;height:26px;border-radius:8px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--a1);font-weight:400;transition:transform .3s var(--ease)}
+details.how[open] summary::after{transform:rotate(45deg)}
+details.how .body{padding-bottom:16px;color:var(--ink-2);font-size:15px;display:grid;gap:10px}
+details.how table{border-collapse:collapse;font-size:14px;width:100%}
+details.how td{padding:7px 8px;border-bottom:1px solid var(--line)}
+details.how td:first-child{padding-left:0}
+.share{margin-top:88px;padding:30px;border:1px solid var(--line-2);border-radius:18px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--panel)}
+.share h3{font-size:18px;font-weight:600}
+.share p{color:var(--ink-2);font-size:15px;margin-top:4px}
+.note{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:15px;border:1px solid}
+.note.warn{background:var(--warn-soft);color:#FFD9A0;border-color:rgba(255,181,71,.25)}
+.note.bad{background:var(--bad-soft);color:#FFC2C2;border-color:rgba(255,122,122,.25)}
+.note.good{background:var(--good-soft);color:#B5F5DB;border-color:rgba(62,230,168,.25)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:#111827;border:1px solid var(--line-2);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;font-size:13.5px;color:var(--ink-3)}
+footer a{color:var(--ink-3)}
+
+@media(max-width:980px){.quiz{grid-template-columns:1fr;gap:36px}.brief{position:static}.rec,.email,.stack{grid-template-columns:1fr}.rec-r{border-left:0;border-top:1px solid var(--line)}.timeline{grid-template-columns:1fr 1fr}.tl:nth-child(2){border-right:0}.tl:nth-child(-n+2){border-bottom:1px solid var(--line)}.steps li span{display:none}.steps li+li::before{width:14px}}
+@media(max-width:640px){.quiz{padding:36px 18px 80px}.qtitle{font-size:28px}.opts.two,.row2{grid-template-columns:1fr}.res{padding:36px 18px 96px}.res-h h1{font-size:34px}.fstep{grid-template-columns:1fr;gap:6px}.fstep .why{order:3}.kpis{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr}.tl{border-right:0;border-bottom:1px solid var(--line)}.top .exit{display:none}.rec-l,.rec-r{padding:24px}.price b{font-size:40px}.sec>h2{font-size:26px}.sec{margin-top:64px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a href="/" aria-label="clientReady home"><img src="logo.png" alt="clientReady" width="195" height="19"></a>
+    <ol class="steps" id="steps" aria-label="Progress"></ol>
+    <a class="exit" href="/">Back to site</a>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main id="app">
+  <noscript><div class="stop"><h1>This plan builder needs JavaScript.</h1><p>Turn it on, or email <a href="mailto:richard@clientready.agency">richard@clientready.agency</a> and we'll build your plan by hand.</p></div></noscript>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer>© 2026 clientReady · <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:richard@clientready.agency">richard@clientready.agency</a></footer>
+
+<script>
+(function(){
+'use strict';
+// ================= data shape =================
+// answers: situation, goalType ('clients'|'revenue'), goalClients, goalRevenue, timing, website, sellsTo, offer, proof,
+//          titles[], titlesOther, sizes[], industries[], industriesOther, regions[], regionsNote, marketSize, triggers[],
+//          dealValue, close ('1'..'6'|'unsure'), source, calls, decision
+// contact: name, email, company, phone
+// results: see calc() return value
+
+var STORE='cr_plan_v1';
+var CHECKOUT={
+  launch:"https://buy.stripe.com/6oUbIUgvx2Lv0hB0fafjG00",
+  growth:"https://buy.stripe.com/5kQcMYcfhgCl0hBge8fjG01",
+  scale:"https://buy.stripe.com/14A9AMgvxcm5c0jd1WfjG02",
+  dominate:"https://buy.stripe.com/7sY5kwbbd4TD0hB6DyfjG03"
+};
+var PLANS=[
+  {key:'launch',name:'Launch',emails:5000,price:1097,extras:['10 to 12 warmed inboxes','Weekly numbers in your client portal']},
+  {key:'growth',name:'Growth',emails:10000,price:1977,extras:['About 24 warmed inboxes','Show-up reminders and A/B testing','Monthly strategy review']},
+  {key:'scale',name:'Scale',emails:20000,price:3297,extras:['About 45 warmed inboxes','LinkedIn follow-up and your intro video','Client intake and a review every 2 weeks']},
+  {key:'dominate',name:'Dominate',emails:40000,price:5497,extras:['About 90 warmed inboxes','Two offers or markets at once','Weekly review with the founder, priority support']}
+];
+var PLAN=PLANS.reduce(function(o,p){o[p.key]=p;return o},{});
+
+// ================= benchmarks (see "How we calculate" on the results page) =================
+var IPK={lo:1.0,exp:2.0,hi:6.0};                 // interested replies per 1,000 emails, before targeting
+var BOOK=0.5;                                    // interested reply -> booked meeting
+var SIZE_M={'1-10':1.5,'11-50':1.1,'51-200':0.9,'201-1000':0.7,'1001-10000':0.5,'10000+':0.4};
+var SEN_M={owner:1.25,ceo:1.0,csuite:1.0,vp:0.7,director:0.9,manager:0.6};
+var REG_M={us:1.0,ca:1.2,uk:0.95,eu:1.0,other:1.0};
+var IND_M={legal:1.2,accounting:1.2,construction:1.2,healthcare:1.2,software:0.8};
+var MARKET={'lt1k':700,'1-5k':3000,'5-20k':12000,'20-100k':50000,'100k+':150000};
+var CALLS={'1-3':2,'4-6':5,'7-10':8.5,'11-20':15,'20+':25};
+var HAIRCUT={referral:0.7,inbound:0.7,mix:0.85,outbound:1.0,unsure:0.85};
+
+// ================= questions =================
+var I={
+  info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+};
+var STEPS=['Goal','Offer','Buyers','Numbers','Your plan'];
+var Q=[
+  {id:'situation',step:0,type:'single',title:'Which of these sounds most like you today?',why:'So your plan fixes what is actually broken and never repeats what already failed.',
+   options:[{v:'none',l:'We don\'t do outbound yet',s:'Most clients come from referrals or word of mouth.'},{v:'fizzled',l:'We tried cold email and it fizzled',s:'Low replies, spam folders, or it hurt our domain.'},{v:'running',l:'We run outbound and need more meetings',s:'It works, but not at the volume we need.'},{v:'team',l:'We pay SDRs or an agency',s:'We want better results for the money.'}]},
+  {id:'goal',step:0,type:'goal',title:'How many new clients do you want from outbound each month?',why:'Everything in your plan works backwards from this number: meetings, replies, then emails.'},
+  {id:'timing',step:0,type:'single',title:'When do you need new meetings on your calendar?',why:'Sending starts about three weeks after you start, once your network is warmed. We\'ll show you real dates.',
+   options:[{v:'now',l:'As soon as possible'},{v:'quarter',l:'This quarter'},{v:'later',l:'In the next 3 to 6 months'},{v:'exploring',l:'Just exploring for now'}]},
+  {id:'website',step:1,type:'text',title:'What\'s your website?',why:'Our AI reads your site to learn how you describe what you do, then writes a sample email for one of your buyers.',placeholder:'yourcompany.com',inputmode:'url'},
+  {id:'sellsTo',step:1,type:'single',title:'Who do you sell to?',why:'clientReady is built only for companies that sell to other businesses.',
+   options:[{v:'b2b',l:'Other businesses'},{v:'both',l:'Both businesses and consumers'},{v:'b2c',l:'Consumers only'}]},
+  {id:'offer',step:1,type:'textarea',title:'In one sentence, what do you do for clients, and what do they get?',why:'This becomes the core of every email we write. Plain words win more replies than polished ones.',placeholder:'We handle bookkeeping and tax for dental practices so owners get their weekends back.',max:400},
+  {id:'proof',step:1,type:'textarea',optional:true,title:'What\'s the best result you\'ve gotten for a client?',why:'Specific, dated proof is the strongest line in a cold email. We only ever use true results. Skip it if nothing comes to mind.',placeholder:'Cut month-end close from 12 days to 4 for a 30-person dental group, in 60 days.',max:400},
+  {id:'titles',step:2,type:'multi',title:'Who signs off on buying what you sell?',why:'Owners and founders reply two to three times more often than managers. This decides who we write to.',other:'titlesOther',otherLabel:'Other titles (optional)',
+   options:[{v:'owner',l:'Owner or founder'},{v:'ceo',l:'CEO or president'},{v:'csuite',l:'Other C-suite',s:'CFO, COO, CTO, CMO'},{v:'vp',l:'VP'},{v:'director',l:'Director'},{v:'manager',l:'Manager'}]},
+  {id:'sizes',step:2,type:'multi',title:'How big are the companies you sell to?',why:'Smaller, owner-led companies reply more. Bigger ones buy bigger. Your mix changes the math.',cols:2,
+   options:[{v:'1-10',l:'1 to 10'},{v:'11-50',l:'11 to 50'},{v:'51-200',l:'51 to 200'},{v:'201-1000',l:'201 to 1,000'},{v:'1001-10000',l:'1,001 to 10,000'},{v:'10000+',l:'10,000+'}]},
+  {id:'industries',step:2,type:'multi',title:'Which industries are they in?',why:'Every industry gets its own emails, in its own words. One message for everyone is why most cold email fails.',cols:2,other:'industriesOther',otherLabel:'Anything more specific? (optional)',
+   options:[{v:'professional',l:'Professional services'},{v:'healthcare',l:'Healthcare and dental'},{v:'legal',l:'Legal'},{v:'accounting',l:'Accounting and finance'},{v:'construction',l:'Construction and trades'},{v:'realestate',l:'Real estate'},{v:'manufacturing',l:'Manufacturing'},{v:'logistics',l:'Logistics and transport'},{v:'software',l:'Software and SaaS'},{v:'it',l:'IT and managed services'},{v:'agencies',l:'Marketing and agencies'},{v:'ecommerce',l:'E-commerce and retail brands'},{v:'hospitality',l:'Hospitality'},{v:'other',l:'Something else'}]},
+  {id:'regions',step:2,type:'multi',title:'Where are they?',why:'Each country has its own email rules. We check them before we send anything.',other:'regionsNote',otherLabel:'Specific states, cities or regions? (optional)',
+   options:[{v:'us',l:'United States'},{v:'ca',l:'Canada'},{v:'uk',l:'United Kingdom'},{v:'eu',l:'European Union'},{v:'other',l:'Somewhere else'}]},
+  {id:'marketSize',step:2,type:'single',title:'Roughly how many companies fit everything you just picked?',why:'Small markets run out of new people fast. We size your plan so your list lasts.',cols:2,
+   options:[{v:'lt1k',l:'Under 1,000'},{v:'1-5k',l:'1,000 to 5,000'},{v:'5-20k',l:'5,000 to 20,000'},{v:'20-100k',l:'20,000 to 100,000'},{v:'100k+',l:'More than 100,000'},{v:'unsure',l:'Not sure',s:'We\'ll size it for you in week one.'}]},
+  {id:'triggers',step:2,type:'multi',title:'What usually makes a company need you right now?',why:'These are the buying signals our AI looks for. When it finds one, the first line of the email mentions it.',cols:2,
+   options:[{v:'hiring',l:'They\'re hiring'},{v:'funding',l:'They just raised money'},{v:'leader',l:'A new leader joined'},{v:'expansion',l:'Opening a location or expanding'},{v:'tech',l:'Switching software or systems'},{v:'deadline',l:'A deadline or new rule'},{v:'growth',l:'Fast growth'},{v:'vendor',l:'Unhappy with a current vendor'},{v:'none',l:'None of these'}]},
+  {id:'deal',step:3,type:'deal',title:'What\'s a new client worth to you in their first year?',why:'This decides which plan pays for itself. For a retainer, use 12 months of fees. For a project, use the project fee.'},
+  {id:'close',step:3,type:'single',title:'Out of 10 first calls with a good-fit prospect, how many become clients?',why:'Your own close rate makes the plan yours. If you\'re not sure, we use benchmarks for your deal size.',cols:2,
+   options:[{v:'1',l:'1 out of 10'},{v:'2',l:'2 out of 10'},{v:'3',l:'3 out of 10'},{v:'4',l:'4 out of 10'},{v:'5',l:'5 out of 10'},{v:'6',l:'6 or more'},{v:'unsure',l:'Not sure'}]},
+  {id:'source',step:3,type:'single',title:'Where do most of your clients come from today?',why:'Referrals close more easily than cold prospects. We adjust for that so your plan stays honest.',
+   options:[{v:'referral',l:'Referrals and word of mouth'},{v:'inbound',l:'Inbound',s:'Website, ads, content'},{v:'outbound',l:'Outbound',s:'Cold email, calls, LinkedIn'},{v:'mix',l:'A mix'},{v:'unsure',l:'Not sure'}]},
+  {id:'calls',step:3,type:'single',title:'How many new sales calls can you take each week?',why:'We never book more meetings than you can take. A booked call nobody can take hurts your name.',cols:2,
+   options:[{v:'1-3',l:'1 to 3'},{v:'4-6',l:'4 to 6'},{v:'7-10',l:'7 to 10'},{v:'11-20',l:'11 to 20'},{v:'20+',l:'More than 20'}]},
+  {id:'decision',step:3,type:'single',title:'Who else has a say in a decision like this?',why:'If someone else decides with you, you\'ll get a link to share this plan with them.',
+   options:[{v:'me',l:'Just me'},{v:'partner',l:'Me and a partner'},{v:'team',l:'A team or committee'}]},
+  {id:'contact',step:4,type:'contact',title:'Where should we send your plan?',why:'Your answers are saved as the brief for your campaign, so you never fill this in twice. No newsletters, no spam.'}
+];
+
+// ================= state =================
+var S=load()||{answers:{},contact:{},i:0,token:'',ref:''};
+var A=S.answers, CT=S.contact;
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+function load(){try{var j=JSON.parse(localStorage.getItem(STORE)||'null');return j&&j.answers?j:null}catch(e){return null}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function n0(x){return Math.round(x).toLocaleString('en-US')}
+function money(x){return '$'+Math.round(x).toLocaleString('en-US')}
+function r1(x){return x>=10?n0(x):(Math.round(x*10)/10).toLocaleString('en-US')}
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
+function labelOf(qid,v){var q=Q.find(function(x){return x.id===qid});var o=q&&q.options&&q.options.find(function(x){return x.v===v});return o?o.l:v}
+function labels(qid,arr){return (arr||[]).map(function(v){return labelOf(qid,v)})}
+function listText(a){a=a.filter(Boolean);if(a.length<2)return a.join('');return a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function avg(arr,map,def){var v=(arr||[]).map(function(k){return map[k]}).filter(function(x){return typeof x==='number'});return v.length?v.reduce(function(a,b){return a+b},0)/v.length:def}
+function api(action,body,q){return fetch('/api/crm?action='+action+(q||''),{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,keepalive:!!(body&&body.type==='checkout')}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
+
+// ================= the math =================
+function calc(a){
+  var deal=Math.max(500,Number(a.dealValue)||17500);
+  var band=deal<5000?0:deal<25000?1:deal<100000?2:3;
+  var BENCH=[0.18,0.14,0.10,0.07], CYCLE=[30,67,105,180];
+  var closeBasis='benchmark', close=BENCH[band];
+  if(a.close&&a.close!=='unsure'){close=Number(a.close)/10*(HAIRCUT[a.source]||0.85);closeBasis='yours'}
+  close=Math.min(0.30,Math.max(0.03,close));
+  var sizes=a.sizes&&a.sizes.length?a.sizes:['11-50'];
+  var bigOnly=sizes.every(function(s){return s==='1001-10000'||s==='10000+'});
+  var show=bigOnly?0.875:0.80;
+  var m={size:avg(sizes,SIZE_M,1),seniority:avg(a.titles,SEN_M,1),region:avg(a.regions,REG_M,1),industry:avg(a.industries,IND_M,1)};
+  // industries without a known lift count as 1.0
+  if(a.industries&&a.industries.length){m.industry=a.industries.map(function(k){return IND_M[k]||1}).reduce(function(x,y){return x+y},0)/a.industries.length}
+  var start=new Date(), full=new Date(start.getFullYear(),start.getMonth()+2,1), mo=full.getMonth();
+  m.season=mo<=5?1.0:mo<=10?0.9:0.8;
+  m.combined=Math.min(1.6,Math.max(0.3,m.size*m.seniority*m.region*m.industry))*m.season;
+  var ipk={lo:IPK.lo*m.combined,exp:IPK.exp*m.combined,hi:IPK.hi*m.combined};
+  var monthlyFee=deal/12;
+  var deals=a.goalType==='revenue'?Math.max(0.1,(Number(a.goalRevenue)||0)/((a.revenueKind||'mrr')==='mrr'?monthlyFee:deal)):Math.max(0.1,Number(a.goalClients)||2);
+  var need={deals:deals,shown:deals/close};
+  need.booked=need.shown/show;need.interested=need.booked/BOOK;
+  need.emails={lo:need.interested/ipk.lo*1000,exp:need.interested/ipk.exp*1000,hi:need.interested/ipk.hi*1000};
+  var perPlan={};
+  PLANS.forEach(function(p){var o={emails:p.emails,price:p.price,interested:{},booked:{},shown:{},clients:{}};
+    ['lo','exp','hi'].forEach(function(t){o.interested[t]=p.emails/1000*ipk[t];o.booked[t]=o.interested[t]*BOOK;o.shown[t]=o.booked[t]*show;o.clients[t]=o.shown[t]*close});
+    o.costPerShown=p.price/Math.max(0.01,o.shown.exp);o.costPerClient=p.price/Math.max(0.01,o.clients.exp);o.valueWon=o.clients.exp*deal;o.roi=o.valueWon/p.price;
+    o.contactsPerMonth=p.emails/2.85;
+    perPlan[p.key]=o});
+  var tam=MARKET[a.marketSize]?MARKET[a.marketSize]*1.5*0.65:null;
+  var cap=CALLS[a.calls]?CALLS[a.calls]*4.3:null;
+  PLANS.forEach(function(p){perPlan[p.key].runway=tam?tam/perPlan[p.key].contactsPerMonth:null});
+  var idx=PLANS.findIndex(function(p){return p.emails>=need.emails.exp});
+  if(idx<0)idx=PLANS.length-1;
+  var goalIdx=idx, notes=[], fit='fit', reasons=[];
+  // step down for market runway and calendar capacity
+  while(idx>0&&tam&&perPlan[PLANS[idx].key].runway<6){idx--;notes.push('market')}
+  while(idx>0&&cap&&perPlan[PLANS[idx].key].booked.exp>cap){idx--;notes.push('capacity')}
+  var rec=PLANS[idx].key, R=perPlan[rec];
+  var shortfall=Math.max(0,1-R.clients.exp/deals);
+  if(fit==='fit'&&R.costPerClient>deal*2)fit='nofit-value';
+  else if(fit==='fit'&&R.costPerClient>deal)fit='tight';
+  if(tam&&R.runway<3)fit='nofit-market';
+  if((a.regions||[]).some(function(r){return r==='eu'||r==='other'}))fit='review';
+  if(a.sellsTo==='b2c')fit='nofit-b2c';
+  return {v:2,deal:deal,band:band,close:close,closeBasis:closeBasis,show:show,book:BOOK,multipliers:m,ipk:ipk,need:need,perPlan:perPlan,
+    recommended:rec,goalPlan:PLANS[goalIdx].key,stepDowns:notes,shortfall:shortfall,fit:fit,tam:tam,capacity:cap,cycleDays:CYCLE[band],
+    budget:idx>0?PLANS[idx-1].key:null,at:new Date().toISOString()};
+}
+
+// ================= quiz rendering =================
+var app=$('app');
+function stepsBar(i,doneAll){var cur=i>=Q.length?4:Q[i].step;
+  $('steps').innerHTML=STEPS.map(function(s,k){var cls=doneAll||k<cur?'done':(k===cur?'on':'');return '<li class="'+cls+'"'+(k===cur&&!doneAll?' aria-current="step"':'')+'><i>'+(doneAll||k<cur?'&#10003;':k+1)+'</i><span>'+s+'</span></li>'}).join('');
+  $('bar').style.width=(doneAll?100:Math.round(i/Q.length*100))+'%'}
+function briefHTML(){var a=A;var rows=[
+  ['Goal',a.goalType==='revenue'&&a.goalRevenue?money(a.goalRevenue)+((a.revenueKind||'mrr')==='mrr'?' in new monthly recurring revenue':' in new contract value a month'):(a.goalClients?a.goalClients+' new client'+(a.goalClients==1?'':'s')+' a month':'')],
+  ['Starting point',a.situation?labelOf('situation',a.situation):''],
+  ['What you sell',a.offer||''],
+  ['Proof',a.proof||''],
+  ['Who we write to',listText(labels('titles',a.titles).concat(a.titlesOther?[a.titlesOther]:[]))],
+  ['Company size',a.sizes&&a.sizes.length?listText(labels('sizes',a.sizes))+' people':''],
+  ['Industries',listText(labels('industries',a.industries).filter(function(x){return x!=='Something else'}).concat(a.industriesOther?[a.industriesOther]:[]))],
+  ['Where',listText(labels('regions',a.regions))+(a.regionsNote?' ('+a.regionsNote+')':'')],
+  ['Buying signals',listText(labels('triggers',(a.triggers||[]).filter(function(t){return t!=='none'})))],
+  ['First-year client value',a.dealValue?money(a.dealValue):'']];
+  return '<h2><span class="dot" aria-hidden="true"></span>Your campaign brief</h2><p class="sub">Building as you answer. This is what our AI and our team work from.</p><dl>'+
+    rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd class="'+(r[1]?'':'empty')+'">'+(r[1]?esc(r[1]):'Not yet')+'</dd></div>'}).join('')+'</dl>'}
+
+function render(i,focus){
+  S.i=i;save();window.scrollTo(0,0);
+  if(i>=Q.length){return finish()}
+  var q=Q[i];stepsBar(i);
+  var h='<div class="quiz"><div class="qwrap"><div class="qmeta">'+STEPS[q.step]+' · question '+(i+1)+' of '+Q.length+(q.optional?' · optional':'')+'</div>'+
+    '<h1 class="qtitle" id="qt" tabindex="-1">'+q.title+'</h1><p class="qwhy">'+I.info+'<span>'+q.why+'</span></p><div class="qbody">'+body(q)+'</div><div class="errmsg" id="err" role="alert"></div>'+
+    '<div class="nav">'+(i>0?'<button class="btn btn-ghost" id="back" type="button">Back</button>':'')+'<button class="btn btn-primary" id="next" type="button">'+(q.type==='contact'?'Build my plan':'Continue')+'</button>'+
+    (q.optional?'<button class="link" id="skip" type="button">Skip</button>':'')+'<span class="kbd" aria-hidden="true">'+(q.options?'Press <kbd>1</kbd> to <kbd>'+Math.min(9,q.options.length)+'</kbd> to pick, ':'')+'<kbd>Enter</kbd> to continue</span></div></div>'+
+    '<aside class="brief" id="brief" aria-label="Your campaign brief">'+briefHTML()+'</aside></div>';
+  app.innerHTML=h;wire(q);
+  if(focus!==false){var t=$('qt');if(t)t.focus({preventScroll:true})}
+}
+function body(q){var v=A[q.id];
+  if(q.type==='single'||q.type==='multi'){var multi=q.type==='multi';
+    return '<div class="opts'+(q.cols===2?' two':'')+'" role="'+(multi?'group':'radiogroup')+'" aria-labelledby="qt">'+q.options.map(function(o,k){var on=multi?(v||[]).indexOf(o.v)>=0:v===o.v;
+      return '<button type="button" class="opt" '+(multi?'aria-pressed="'+on+'"':'role="radio" aria-checked="'+on+'"')+' data-v="'+o.v+'" tabindex="'+(multi||on||(!v&&k===0)?0:-1)+'"><span class="k" aria-hidden="true">'+(k<9?k+1:'')+'</span><span><b>'+esc(o.l)+'</b>'+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</span></button>'}).join('')+'</div>'+
+      (q.other?'<div class="field"><label for="oth">'+q.otherLabel+'</label><input class="inp" id="oth" value="'+esc(A[q.other]||'')+'" maxlength="200"></div>':'')}
+  if(q.type==='text')return '<div class="field"><label for="txt" class="flabel">Website</label><input class="inp" id="txt" aria-describedby="err" inputmode="'+(q.inputmode||'text')+'" autocomplete="url" placeholder="'+esc(q.placeholder)+'" value="'+esc(v||'')+'"></div>';
+  if(q.type==='textarea')return '<div class="field"><label for="txt" class="flabel">Your answer</label><textarea class="inp" id="txt" aria-describedby="err" maxlength="'+q.max+'" placeholder="'+esc(q.placeholder)+'">'+esc(v||'')+'</textarea><span class="hint">One or two sentences is plenty.</span></div>';
+  if(q.type==='goal'){var rev=A.goalType==='revenue';
+    var chips=[1,2,3,5,8,10];
+    return '<div id="gClients"'+(rev?' hidden':'')+'><div class="opts two" role="radiogroup" aria-labelledby="qt">'+chips.map(function(c,k){var on=Number(A.goalClients)===c&&!rev;return '<button type="button" class="opt" role="radio" aria-checked="'+on+'" data-v="'+c+'" tabindex="'+(on||k===0?0:-1)+'"><span class="k" aria-hidden="true">'+(k+1)+'</span><span><b>'+c+(c===10?'+':'')+' new client'+(c===1?'':'s')+' a month</b></span></button>'}).join('')+'</div>'+
+      '<div class="field"><label for="gnum">Or type a number</label><input class="inp" id="gnum" aria-describedby="err" inputmode="decimal" placeholder="e.g. 4" value="'+(A.goalClients&&chips.indexOf(Number(A.goalClients))<0?esc(A.goalClients):'')+'"></div>'+
+      '<p style="margin-top:14px"><button class="link" type="button" id="toRev">I think in revenue instead</button></p></div>'+
+      '<div id="gRevenue"'+(rev?'':' hidden')+'><div class="field"><label for="grev">New revenue you want to add each month</label><div class="money"><span>$</span><input class="inp" id="grev" inputmode="numeric" placeholder="6,000" aria-describedby="err" value="'+(A.goalRevenue?esc(n0(A.goalRevenue)):'')+'"></div></div>'+
+      '<div class="opts two" role="radiogroup" aria-label="What kind of revenue" style="margin-top:12px">'+[['mrr','New monthly recurring revenue','Like $6,000 a month in new retainers'],['contract','New contract value signed','Like $30,000 of new deals signed']].map(function(o){var on=(A.revenueKind||'mrr')===o[0];return '<button type="button" class="opt rk" role="radio" aria-checked="'+on+'" data-rk="'+o[0]+'" tabindex="'+(on?0:-1)+'"><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></button>'}).join('')+'</div>'+
+      '<p style="margin-top:14px"><button class="link" type="button" id="toCli">I\'d rather pick a number of clients</button></p></div>'}
+  if(q.type==='deal'){var bands=[[2000,'Under $3,000'],[6500,'$3,000 to $10,000'],[17500,'$10,000 to $25,000'],[37500,'$25,000 to $50,000'],[75000,'$50,000 to $100,000'],[150000,'More than $100,000']];
+    return '<div class="opts two" role="radiogroup" aria-labelledby="qt">'+bands.map(function(b,k){var on=Number(A.dealValue)===b[0]&&!A.dealExact;return '<button type="button" class="opt" role="radio" aria-checked="'+on+'" data-v="'+b[0]+'" tabindex="'+(on||k===0?0:-1)+'"><span class="k" aria-hidden="true">'+(k+1)+'</span><span><b>'+b[1]+'</b></span></button>'}).join('')+'</div>'+
+      '<div class="field"><label for="dnum">Or type your number</label><div class="money"><span>$</span><input class="inp" id="dnum" aria-describedby="err" inputmode="numeric" placeholder="18,000" value="'+(A.dealExact?esc(n0(A.dealValue)):'')+'"></div></div>'}
+  if(q.type==='contact')return '<div class="row2"><div class="field"><label for="cn">Your name</label><input class="inp" id="cn" aria-describedby="err" autocomplete="name" value="'+esc(CT.name||'')+'"></div><div class="field"><label for="ce">Work email</label><input class="inp" id="ce" aria-describedby="err" type="email" autocomplete="email" value="'+esc(CT.email||'')+'"></div></div>'+
+    '<div class="row2"><div class="field"><label for="cc">Company</label><input class="inp" id="cc" aria-describedby="err" autocomplete="organization" value="'+esc(CT.company||'')+'"></div><div class="field"><label for="cp">Phone <span style="color:var(--ink-3);font-weight:400">(optional)</span></label><input class="inp" id="cp" type="tel" autocomplete="tel" value="'+esc(CT.phone||'')+'"></div></div>'+
+    '<p class="hint" style="margin-top:14px;font-size:14px;color:var(--ink-3)">By continuing you agree we can store your answers to build and send your plan. See our <a href="/privacy.html">privacy policy</a>.</p>';
+  return ''}
+
+function refreshBrief(){var b=$('brief');if(b)b.innerHTML=briefHTML()}
+function err(t){var e=$('err');if(e)e.textContent=t||''}
+function wire(q){
+  app.removeEventListener('keydown',onKey);
+  var opts=[].slice.call(app.querySelectorAll('.opt'));
+  opts.forEach(function(o){if(o.classList.contains('rk'))o.addEventListener('click',function(){A.revenueKind=o.dataset.rk;app.querySelectorAll('.rk').forEach(function(b){var on=b===o;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});save();refreshBrief()});else o.addEventListener('click',function(){pick(q,o)})});
+  app.addEventListener('keydown',onKey);
+  var back=$('back');if(back)back.onclick=function(){go(-1)};
+  $('next').onclick=function(){next(q)};
+  var skip=$('skip');if(skip)skip.onclick=function(){A[q.id]='';save();go(1)};
+  var oth=$('oth');if(oth)oth.oninput=function(){A[q.other]=oth.value.trim();save();refreshBrief()};
+  var txt=$('txt');if(txt)txt.oninput=function(){A[q.id]=txt.value.trim();save();refreshBrief();err()};
+  if(q.type==='goal'){
+    $('toRev').onclick=function(){A.goalType='revenue';save();render(S.i,false);$('grev').focus()};
+    $('toCli').onclick=function(){A.goalType='clients';save();render(S.i,false)};
+    $('gnum').oninput=function(e){var v=parseFloat(e.target.value);if(v>0){A.goalType='clients';A.goalClients=v;opts.forEach(function(o){o.setAttribute('aria-checked','false')});save();refreshBrief()}};
+    $('grev').oninput=function(e){var v=Number(e.target.value.replace(/[^0-9.]/g,''));A.goalType='revenue';A.goalRevenue=v>0?v:'';save();refreshBrief()};
+  }
+  if(q.type==='deal')$('dnum').oninput=function(e){var v=Number(e.target.value.replace(/[^0-9.]/g,''));if(v>0){A.dealValue=v;A.dealExact=true;opts.forEach(function(o){o.setAttribute('aria-checked','false')})}save();refreshBrief()};
+}
+function pick(q,o){var v=o.dataset.v;err();
+  if(q.type==='multi'){var arr=(A[q.id]||[]).slice();var k=arr.indexOf(v);
+    if(v==='none'){arr=k>=0?[]:['none']}else{arr=arr.filter(function(x){return x!=='none'});if(k>=0)arr.splice(arr.indexOf(v),1);else arr.push(v)}
+    A[q.id]=arr;app.querySelectorAll('.opt').forEach(function(b){b.setAttribute('aria-pressed',arr.indexOf(b.dataset.v)>=0)});save();refreshBrief();return}
+  app.querySelectorAll('.opt:not(.rk)').forEach(function(b){var on=b===o;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  if(q.type==='goal'){A.goalType='clients';A.goalClients=Number(v);$('gnum').value=''}
+  else if(q.type==='deal'){A.dealValue=Number(v);A.dealExact=false;$('dnum').value=''}
+  else A[q.id]=v;
+  save();refreshBrief();
+  clearTimeout(pick.t);pick.t=setTimeout(function(){next(q)},260)}
+function onKey(e){var q=Q[S.i];if(!q)return;var t=e.target||{};var tag=t.tagName||'';
+  var typing=tag==='TEXTAREA'||tag==='INPUT';
+  if(e.key==='Enter'&&!e.shiftKey){if(tag==='TEXTAREA'||tag==='BUTTON'||tag==='A')return;e.preventDefault();next(q);return}
+  if(!typing&&/^[1-9]$/.test(e.key)){var vis=[].slice.call(app.querySelectorAll('.opt:not(.rk)')).filter(function(x){return !x.closest('[hidden]')});var o=vis[Number(e.key)-1];if(o){e.preventDefault();o.click();o.focus()}return}
+  if(t.classList&&t.classList.contains('opt')&&t.getAttribute('role')==='radio'&&/Arrow(Down|Up|Left|Right)/.test(e.key)){e.preventDefault();var all=[].slice.call(app.querySelectorAll('.opt'));var k=all.indexOf(t);var nx=all[(k+(/Down|Right/.test(e.key)?1:all.length-1))%all.length];nx.focus()}}
+function go(d){app.removeEventListener('keydown',onKey);clearTimeout(pick.t);render(Math.max(0,S.i+d))}
+function next(q){err();
+  if(q.type==='single'&&!A[q.id])return err('Pick one to continue.');
+  if(q.type==='multi'&&!(A[q.id]||[]).length&&!q.optional)return err('Pick at least one.');
+  if(q.type==='goal'){if(A.goalType==='revenue'){if(!(A.goalRevenue>0))return err('Enter the revenue you want each month.')}else if(!(Number(A.goalClients)>0))return err('Pick or type a number of clients.')}
+  if(q.type==='text'){var w=(A.website||'').trim();if(!/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(w))return err('Enter your website, like yourcompany.com.')}
+  if(q.type==='textarea'&&!q.optional&&!(A[q.id]||'').trim())return err('A sentence is enough.');
+  if(q.type==='deal'&&!(Number(A.dealValue)>0))return err('Pick a range or type a number.');
+  if(q.id==='sellsTo'&&A.sellsTo==='b2c')return stopB2C();
+  if(q.type==='contact'){CT.name=$('cn').value.trim();CT.email=$('ce').value.trim();CT.company=$('cc').value.trim();CT.phone=$('cp').value.trim();save();
+    if(!CT.name)return err('Add your name.');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CT.email))return err('Add a valid work email.');if(!CT.company)return err('Add your company name.')}
+  go(1)}
+function stopB2C(){stepsBar(S.i);app.removeEventListener('keydown',onKey);
+  app.innerHTML='<div class="stop"><h1>clientReady is built only for companies that sell to other businesses.</h1><p>Cold email to consumers is a different game with different laws, and we would rather tell you now than take your money. If you also sell to businesses, go back and pick that.</p><div class="nav"><button class="btn btn-ghost" id="sb" type="button">Go back</button><a class="btn btn-primary" href="/">Back to the site</a></div></div>';
+  $('sb').onclick=function(){A.sellsTo='';save();render(S.i)}}
+
+// ================= build and save =================
+function finish(){
+  stepsBar(Q.length,true);app.removeEventListener('keydown',onKey);
+  var res=calc(A);
+  var lines=['Saving your brief','Reading '+(A.website||'your website'),'Sizing your market and calendar','Running your numbers'];
+  app.innerHTML='<div class="build"><h1>Building your plan</h1><ul id="bl">'+lines.map(function(l,k){return '<li class="'+(k===0?'doing':'')+'"><i aria-hidden="true"></i>'+esc(l)+'</li>'}).join('')+'</ul></div>';
+  var li=[].slice.call(document.querySelectorAll('#bl li'));var k=0;
+  function tick(){if(k<li.length){li[k].className='ok';k++;if(li[k])li[k].className='doing'}}
+  var payload={email:CT.email,name:CT.name,company:CT.company,phone:CT.phone,website:A.website,answers:enrich(A),results:res};
+  var saved=api('funnel',payload).catch(function(){return new Promise(function(r){setTimeout(r,1500)}).then(function(){return api('funnel',payload)})})
+    .then(function(j){S.token=j.token;S.ref=j.ref;S.saveFailed=false;save();return j}).catch(function(){S.saveFailed=true;return null});
+  var timer=setInterval(tick,550);
+  Promise.all([saved,new Promise(function(r){setTimeout(r,2300)})]).then(function(){clearInterval(timer);li.forEach(function(x){x.className='ok'});
+    setTimeout(function(){showResults({answers:A,contact:CT,results:res,token:S.token,ref:S.ref,live:true,saveFailed:!!S.saveFailed})},250)})}
+// Labels travel with the answers so the CRM and the AI can read them without this file.
+function enrich(a){var o=JSON.parse(JSON.stringify(a));
+  o.situationLabel=labelOf('situation',a.situation);o.titlesLabel=listText(labels('titles',a.titles).concat(a.titlesOther?[a.titlesOther]:[]));
+  o.sizesLabel=listText(labels('sizes',a.sizes));o.industriesLabel=listText(labels('industries',a.industries).filter(function(x){return x!=='Something else'}).concat(a.industriesOther?[a.industriesOther]:[]));
+  o.regionsLabel=listText(labels('regions',a.regions))+(a.regionsNote?' ('+a.regionsNote+')':'');o.triggersLabel=listText(labels('triggers',(a.triggers||[]).filter(function(t){return t!=='none'})));
+  o.marketSizeLabel=labelOf('marketSize',a.marketSize);o.closeLabel=labelOf('close',a.close);o.sourceLabel=labelOf('source',a.source);o.callsLabel=labelOf('calls',a.calls);
+  o.decisionLabel=labelOf('decision',a.decision);o.timingLabel=labelOf('timing',a.timing);return o}
+
+// ================= results =================
+var DIAG={
+  none:['Referrals got you here. A steady outbound channel gets you past them.','Referrals are great clients, but you can\'t turn them up when you need more. Here is what a predictable outbound channel looks like for you.'],
+  fizzled:['Generic emails sent from one domain are what failed.','One message to everyone, sent from one inbox, lands in spam and gets ignored. Here is the version built for your buyers, sent from a network that protects your domain.'],
+  running:['You have the motion. Now you need volume that still reads one to one.','More volume usually means worse emails. Our AI keeps every email specific while the volume goes up. Here is what it takes to hit your number.'],
+  team:['This plan is built around shown meetings, the number that actually pays.','Dials and sends are not the goal. Here is the math from emails all the way to signed clients, so you can judge us on what matters.']
+};
+var VIEW=null;
+function showResults(v){VIEW=v;var a=v.answers,c=v.contact||{},r=v.results;stepsBar(Q.length,true);
+  var first=(c.name||'').split(' ')[0];var co=c.company||'your company';
+  var d=DIAG[a.situation]||DIAG.none;var rec=PLAN[r.recommended],R=r.perPlan[r.recommended],need=r.need;
+  var goalLine=a.goalType==='revenue'?money(a.goalRevenue)+' in new first-year revenue a month (about '+r1(need.deals)+' clients)':r1(need.deals)+' new client'+(need.deals==1?'':'s')+' a month';
+  var aud=audience(a);
+  var h='<div class="res"><div class="res-h"><div class="for">Outbound plan for '+esc(co)+(v.live?'':' · shared view')+'</div><h1>'+esc(d[0])+'</h1>'+
+    '<p>'+(first?esc(first)+', you':'You')+' want '+esc(goalLine)+' from '+esc(aud)+'. '+esc(d[1])+'</p></div>';
+
+  if(v.saveFailed)h+='<div class="note warn"><b>We couldn\'t save your plan just now.</b> Your numbers are below. To keep your answers as your campaign brief, email <a href="mailto:richard@clientready.agency?subject='+encodeURIComponent('My outbound plan')+'">richard@clientready.agency</a> or refresh in a minute.</div>';
+  // ---- not a fit / review notes
+  if(r.fit==='review')h+='<div class="note warn"><b>We need to review your markets first.</b> Cold email rules in the EU and some other countries depend on the country and the type of company. Email <a href="mailto:richard@clientready.agency?subject=Market%20review%20for%20'+encodeURIComponent(co)+'">richard@clientready.agency</a> and we\'ll tell you within a day whether we can run it.</div>';
+  if(r.fit==='nofit-market')h+='<div class="note bad"><b>Your market is too small for cold email right now.</b> Even our smallest plan would reach everyone who fits in under three months. Widen the industries, sizes or regions you picked and run the plan again, or email us and we\'ll help you find adjacent buyers.</div>';
+  if(r.fit==='tight')h+='<div class="note warn"><b>The math is tight at your deal size.</b> At about '+money(R.costPerClient)+' per new client on the plan below, a client needs to be worth more than that in year one for this to pay. It can still work if your clients stay longer than a year.</div>';
+  if(r.fit==='nofit-value')h+='<div class="note bad"><b>Cold email probably won\'t pay for itself at your deal size yet.</b> We estimate about '+money(R.costPerClient)+' per new client, against a first-year value of '+money(r.deal)+'. If you can package a bigger first engagement, run the plan again, or email us and we\'ll tell you honestly what would work.</div>';
+
+  // ---- the math
+  var maxE=need.emails.exp;
+  function step(cls,lab,sub,num,why,frac){return '<div class="fstep '+cls+'"><div class="lab">'+lab+'<small>'+sub+'</small></div><div><div class="num">'+num+'</div><div class="barw" aria-hidden="true"><i data-w="'+Math.max(2,Math.min(100,frac*100))+'"></i></div></div><div class="why">'+why+'</div></div>'}
+  h+='<section class="sec" aria-labelledby="s1"><h2 id="s1">The math, backwards from your goal</h2><p class="lead">Every number here comes from your answers and public B2B benchmarks. We show the expected case, with a conservative and a strong case for the email count.</p><div class="funnel">'+
+    step('goal','New clients','a month',r1(need.deals),'Your goal.',0.06)+
+    step('','Shown meetings','a month',r1(need.shown),'Of good-fit first calls, about '+Math.round(r.close*100)+'% become clients ('+(r.closeBasis==='yours'?'your close rate, adjusted for cold prospects':'benchmark for your deal size')+').',0.12)+
+    step('','Booked meetings','a month',r1(need.booked),'About '+Math.round(r.show*100)+'% of booked meetings show up, with reminders.',0.16)+
+    step('','Interested replies','a month',r1(need.interested),'About half of interested replies book a call when answered fast.',0.3)+
+    step('emails','Personal emails','a month',n0(need.emails.exp),'Conservative case '+n0(need.emails.lo)+', strong case '+n0(need.emails.hi)+'. Every one researched and written for one person.',1)+
+  '</div><div class="mult" aria-label="Your targeting score">'+
+    '<span>Targeting score <b>'+r.multipliers.combined.toFixed(2)+'x</b></span><span>Company size <b>'+r.multipliers.size.toFixed(2)+'x</b></span><span>Who we write to <b>'+r.multipliers.seniority.toFixed(2)+'x</b></span><span>Industry <b>'+r.multipliers.industry.toFixed(2)+'x</b></span><span>Region <b>'+r.multipliers.region.toFixed(2)+'x</b></span>'+(r.multipliers.season<1?'<span>Season <b>'+r.multipliers.season.toFixed(2)+'x</b></span>':'')+
+  '</div></section>';
+
+  // ---- recommendation (the price reveal)
+  var canBuy=r.fit==='fit'||r.fit==='tight';
+  var t=R.shown;
+  if(!canBuy){h+='<section class="sec" aria-labelledby="s2" id="rec"><h2 id="s2">What we\'d do instead</h2><p class="lead">We\'d rather tell you now than sell you a plan that doesn\'t fit. These are the levers that change your math the most.</p><ul class="why-list" style="max-width:62ch"><li>'+I.check+'<span>Target smaller, owner-led companies. Owners reply two to three times more than managers.</span></li><li>'+I.check+'<span>Widen your market with more regions or neighboring industries, so your list lasts.</span></li><li>'+I.check+'<span>Raise what a new client is worth in year one, with a bigger first engagement.</span></li></ul><div class="cta" style="max-width:360px"><a class="btn btn-primary" href="mailto:richard@clientready.agency?subject='+encodeURIComponent('My outbound plan')+'">Email us about your market</a><button class="btn btn-ghost" type="button" id="redo2">Change my answers</button></div></section>';}
+  else{
+  var reasons=recReasons(a,r);
+  h+='<section class="sec" aria-labelledby="s2" id="rec"><h2 id="s2">Your plan</h2><p class="lead">'+(r.shortfall>0.05?'The closest fit to your goal once we check your market and your calendar, and what it gets you.':'The smallest plan that gets you to your goal in the expected case, after checking your market and your calendar.')+'</p>'+
+    '<div class="rec"><div class="rec-l"><span class="tag'+(r.fit==='tight'?' warn':'')+'">Recommended for '+esc(co)+'</span><h3>'+rec.name+'</h3><div class="vol">'+n0(rec.emails)+' personal emails a month to about '+n0(rec.emails/2.85)+' AI-researched prospects</div>'+
+    '<div class="price"><b>'+money(rec.price)+'</b><span>/ month</span></div><div class="terms">3-month minimum ('+money(rec.price*3)+' total), then month to month with 30 days\' notice.</div>'+
+    '<ul class="why-list">'+reasons.map(function(x){return '<li>'+I.check+'<span>'+x+'</span></li>'}).join('')+'</ul>'+
+    '<div class="cta">'+(canBuy?'<a class="btn btn-primary btn-lg" href="'+buyUrl(rec.key)+'" data-buy="'+rec.key+'">Start '+rec.name+' now</a><p class="fine">Secure checkout by Stripe. Nothing sends until you approve your list and your emails.</p>':'<a class="btn btn-primary btn-lg" href="mailto:richard@clientready.agency?subject='+encodeURIComponent('My outbound plan')+'">Talk to us about your market</a>')+'</div></div>'+
+    '<div class="rec-r"><div class="kpis">'+
+      '<div class="kpi"><b>'+r1(t.exp)+'</b><span>shown meetings a month at full speed</span><em>range '+r1(t.lo)+' to '+r1(t.hi)+'</em></div>'+
+      '<div class="kpi"><b>'+r1(R.clients.exp)+'</b><span>new clients a month, expected</span><em>goal '+r1(need.deals)+'</em></div>'+
+      '<div class="kpi"><b>'+money(R.costPerShown)+'</b><span>per shown meeting</span><em>agencies charge $150 to $800</em></div>'+
+      '<div class="kpi"><b>'+money(R.costPerClient)+'</b><span>per new client</span><em>client worth '+money(r.deal)+'</em></div>'+
+    '</div><ul class="checks">'+checks(a,r).join('')+'</ul></div></div></section>';
+  }
+
+  // ---- 90 days
+  var sd=new Date(),fs=new Date(sd.getTime()+21*864e5),m2=new Date(sd.getFullYear(),sd.getMonth()+1,sd.getDate()),m3=new Date(sd.getFullYear(),sd.getMonth()+2,sd.getDate());
+  var fmt=function(x){return x.toLocaleDateString([], {month:'short',day:'numeric'})};
+  var firstClientDays=21+7+r.cycleDays;var fcm=Math.max(2,Math.ceil(firstClientDays/30));
+  h+='<section class="sec" aria-labelledby="s3"><h2 id="s3">Your first 90 days</h2><p class="lead">Start today and these are your dates. Warm-up can\'t be skipped. It\'s what keeps your emails out of spam and your main domain untouched.</p><div class="timeline">'+
+    '<div class="tl"><div class="when">Week 1 · from '+fmt(sd)+'</div><b>Build</b><p>Your brief from this plan, sending domains, inboxes, verified lists. You approve the targets and sample emails.</p></div>'+
+    '<div class="tl"><div class="when">Weeks 1 to 3</div><b>Warm up</b><p>New inboxes earn trust with mailbox providers before any cold email goes out.</p></div>'+
+    '<div class="tl"><div class="when">Around '+fmt(fs)+'</div><b>First sends</b><p>Month 1 sends about 30% of your volume while we test angles.</p><div class="m">~'+r1(t.exp*0.3*0.8)+' shown meetings</div></div>'+
+    '<div class="tl"><div class="when">'+fmt(m2)+' to '+fmt(m3)+'</div><b>Full speed</b><p>Month 2 runs at about 90%. Month 3 is your full plan and your monthly target.</p><div class="m">~'+r1(t.exp*0.9*0.9)+' then ~'+r1(t.exp)+' a month</div></div>'+
+    '</div><p class="lead" style="margin-top:14px;font-size:15px">At your deal size, a first meeting usually takes about '+n0(Number(r.cycleDays)||60)+' days to sign, so expect your first outbound client around month '+fcm+'. Judge the first 90 days on shown meetings and pipeline.</p></section>';
+
+  // ---- sample email
+  h+='<section class="sec" aria-labelledby="s4"><h2 id="s4">An email our AI wrote for one of your buyers</h2><p class="lead">From your answers'+(a.website?' and your website':'')+'. In your campaign, every email is written for a real, verified person, using real signals, and you approve the style before anything sends.</p>'+
+    '<div class="email"><div class="mail" id="mail"><div class="mail-h"><span>Writing a first email for your buyer…</span></div><div class="mail-b"><div class="sk" style="width:72%"></div><div class="sk" style="width:94%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:60%"></div></div></div>'+
+    '<div class="angles" id="angles"></div></div></section>';
+
+  // ---- value stack
+  var diy=diyCost(rec.key);
+  if(canBuy)h+='<section class="sec" aria-labelledby="s5"><h2 id="s5">What '+money(rec.price)+' a month gets you</h2><p class="lead">Done for you, end to end. You approve, you take the calls, we do the rest.</p><div class="stack"><ul>'+
+    stackItems(rec).map(function(x){return '<li>'+I.check+'<span><b>'+x[0]+'</b><span>'+x[1]+'</span></span></li>'}).join('')+'</ul>'+
+    '<div class="diy"><h3>Building this in-house instead</h3><table><tbody>'+
+    '<tr><td>One SDR (on-target pay, before benefits)</td><td>~$6,700/mo</td></tr><tr><td>Time for a new SDR to ramp</td><td>~3 months</td></tr>'+
+    '<tr><td>Sending tools, data and verification at '+n0(rec.emails)+' emails</td><td>'+diy+'/mo</td></tr><tr><td>Domains, inboxes and warm-up, set up and monitored</td><td>your time</td></tr><tr><td>Copy for every segment, replies, booking, reporting</td><td>your time</td></tr>'+
+    '<tr class="tot"><td>clientReady '+rec.name+'</td><td>'+money(rec.price)+'/mo</td></tr></tbody></table><p>SDR pay is the 2025 median from The Bridge Group\'s SDR report, as reported. Tool costs are our estimate from public pricing.</p></div></div></section>';
+
+  // ---- compare
+  if(canBuy)h+='<section class="sec" aria-labelledby="s6"><h2 id="s6">Every plan, run on your numbers</h2><p class="lead">Same targeting, same close rate. Only the volume changes.</p><div class="cmpwrap"><table class="cmp"><thead><tr><th>Plan</th><th>Emails a month</th><th>Shown meetings</th><th>New clients</th><th>Per new client</th><th>Price</th><th></th></tr></thead><tbody>'+
+    PLANS.map(function(p){var o=r.perPlan[p.key];var isRec=p.key===r.recommended;var flag=(r.tam&&o.runway<6)?' <span class="tag warn">market too small</span>':(r.capacity&&o.booked.exp>r.capacity)?' <span class="tag warn">more than your calendar</span>':'';
+      return '<tr class="'+(isRec?'is-rec':'')+'"><td><b>'+p.name+'</b>'+(isRec?' <span class="tag">recommended</span>':'')+flag+'</td><td class="n">'+n0(p.emails)+'</td><td class="n">'+r1(o.shown.exp)+' <span style="color:var(--ink-3)">('+r1(o.shown.lo)+' to '+r1(o.shown.hi)+')</span></td><td class="n">'+r1(o.clients.exp)+'</td><td class="n">'+money(o.costPerClient)+'</td><td class="n">'+money(p.price)+'</td><td>'+(flag?'<span style="color:var(--ink-3);font-size:13px">Not advised</span>':'<a class="btn '+(isRec?'btn-primary':'btn-ghost')+'" href="'+buyUrl(p.key)+'" data-buy="'+p.key+'">Start</a>')+'</td></tr>'}).join('')+
+    '</tbody></table></div>'+
+    '<details class="how"><summary>How we calculate this</summary><div class="body">'+howHTML(r)+'</div></details></section>';
+
+  // ---- share
+  var shareUrl=v.token?location.origin+'/plan.html?r='+encodeURIComponent(v.token):'';
+  h+='<div class="share"><div><h3>'+(a.decision==='partner'||a.decision==='team'?'Share this plan with whoever decides with you':'Keep this plan')+'</h3><p>Your plan has its own link. It shows these numbers, never your email or phone.</p></div>'+(shareUrl?'<button class="btn btn-ghost" id="share" type="button">Copy plan link</button>':'')+'</div>';
+  h+='<p class="lead" style="margin-top:32px;font-size:15px;color:var(--ink-3)">Questions before you start? Email <a href="mailto:richard@clientready.agency">richard@clientready.agency</a>. '+(v.live?'<button class="link" id="redo" type="button">Change my answers</button>':'')+'</p></div>';
+
+  app.innerHTML=h;
+  requestAnimationFrame(function(){app.querySelectorAll('.barw i').forEach(function(b){b.style.width=b.dataset.w+'%'})});
+  app.querySelectorAll('[data-buy]').forEach(function(b){b.addEventListener('click',function(e){
+    if(v.token){try{api('event',{type:'checkout',plan:b.dataset.buy},'&r='+encodeURIComponent(v.token)).catch(function(){})}catch(x){}}})});
+  var sh=$('share');if(sh)sh.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(shareUrl):Promise.reject()).then(function(){toast('Plan link copied')},function(){prompt('Copy your plan link:',shareUrl)});if(v.token)api('event',{type:'shared'},'&r='+encodeURIComponent(v.token)).catch(function(){})};
+  var rd=$('redo');if(rd)rd.onclick=function(){render(0)};
+  var rd2=$('redo2');if(rd2)rd2.onclick=function(){if(v.live)render(0);else location.href='/plan.html'};
+  if(v.token&&v.live)api('event',{type:'viewed_results'},'&r='+encodeURIComponent(v.token)).catch(function(){});
+  loadSample(v);
+  var t1=app.querySelector('h1');if(t1){t1.setAttribute('tabindex','-1');t1.focus({preventScroll:true})}
+}
+function audience(a){
+  var T={owner:'owners and founders',ceo:'CEOs',csuite:'C-suite leaders',vp:'VPs',director:'directors',manager:'managers'};
+  var IN={professional:'professional services',healthcare:'healthcare and dental',legal:'legal',accounting:'accounting and finance',construction:'construction and trades',realestate:'real estate',manufacturing:'manufacturing',logistics:'logistics',software:'software and SaaS',it:'IT and managed services',agencies:'marketing and agency',ecommerce:'e-commerce and retail',hospitality:'hospitality'};
+  var RG={us:'the United States',ca:'Canada',uk:'the UK',eu:'the EU',other:'other countries'};
+  var LO={'1-10':1,'11-50':11,'51-200':51,'201-1000':201,'1001-10000':1001,'10000+':10000},HI={'1-10':10,'11-50':50,'51-200':200,'201-1000':1000,'1001-10000':10000,'10000+':Infinity};
+  var who=listText((a.titles||[]).map(function(t){return T[t]}).filter(Boolean))||'decision makers';
+  if(a.titlesOther)who+=' (plus '+a.titlesOther+')';
+  var ind=listText((a.industries||[]).map(function(k){return IN[k]}).filter(Boolean));
+  var sz=(a.sizes||[]),size='';
+  if(sz.length){var lo=Math.min.apply(null,sz.map(function(k){return LO[k]})),hi=Math.max.apply(null,sz.map(function(k){return HI[k]}));size=hi===Infinity?' with '+n0(lo)+'+ people':' with '+n0(lo)+' to '+n0(hi)+' people'}
+  var where=listText((a.regions||[]).map(function(r){return RG[r]}).filter(Boolean));
+  return who+' at '+(ind?ind+' companies':'B2B companies')+(a.industriesOther?' ('+a.industriesOther+')':'')+size+(where?' in '+where:'')+(a.regionsNote?' ('+a.regionsNote+')':'');
+}
+function buyUrl(key){var u=CHECKOUT[key];var c=(VIEW&&VIEW.contact)||{};var q=[];
+  if(c.email)q.push('prefilled_email='+encodeURIComponent(c.email));
+  var ref=(VIEW&&VIEW.ref)||'';if(/^c_[a-f0-9]{24}$/.test(ref))q.push('client_reference_id='+ref);
+  return u+(q.length?'?'+q.join('&'):'')}
+function recReasons(a,r){var R=r.perPlan[r.recommended],out=[];var need=r.need;
+  out.push('Your goal needs about '+n0(need.emails.exp)+' personal emails a month in the expected case.');
+  if(r.stepDowns.indexOf('market')>=0)out.push('We stepped down a plan so you don\'t run out of new prospects in your market.');
+  if(r.stepDowns.indexOf('capacity')>=0)out.push('We stepped down a plan so we never book more calls than the '+esc(String(labelOf('calls',a.calls)).toLowerCase())+' you can take a week.');
+  if(r.shortfall>0.05)out.push('This gets you about '+Math.round((1-r.shortfall)*100)+'% of your goal in the expected case. Tighter targets, a higher-value offer or more calendar time close the gap.');
+  out.push('Expected first-year value from one month of new clients: about '+money(R.valueWon)+', or '+(R.roi>=1?r1(R.roi)+'x':'less than 1x')+' the monthly price.');
+  return out}
+function checks(a,r){var R=r.perPlan[r.recommended],out=[];
+  if(r.tam){var ok=R.runway>=12;out.push('<li class="'+(ok?'ok':'warnx')+'"><span class="ic" aria-hidden="true">'+(ok?'&#10003;':'!')+'</span><span><b>Market runway: about '+Math.round(R.runway)+' months</b> of new prospects at this volume'+(ok?'.':'. We\'ll plan which buyers to add next, in week one.')+'</span></li>')}
+  else out.push('<li class="warnx"><span class="ic" aria-hidden="true">!</span><span><b>Market size: we\'ll measure it in week one</b> with verified counts, before full volume.</span></li>');
+  if(r.capacity){var ok2=R.booked.exp<=r.capacity;out.push('<li class="'+(ok2?'ok':'warnx')+'"><span class="ic" aria-hidden="true">'+(ok2?'&#10003;':'!')+'</span><span><b>Your calendar: about '+r1(R.booked.exp)+' booked calls a month</b> against room for about '+Math.round(r.capacity)+'.</span></li>')}
+  if((a.regions||[]).some(function(x){return x==='ca'||x==='uk'}))out.push('<li class="warnx"><span class="ic" aria-hidden="true">!</span><span><b>Canada and the UK have stricter rules.</b> We confirm which prospects we can email there in week one, before anything sends.</span></li>');
+  out.push('<li class="ok"><span class="ic" aria-hidden="true">&#10003;</span><span><b>Your main domain stays untouched.</b> Everything sends from a separate, warmed network we manage.</span></li>');
+  return out}
+function stackItems(rec){return [
+  ['Your ideal-client list, built and verified','About '+n0(rec.emails/2.85)+' new decision makers a month who match your brief, checked before we send.'],
+  ['AI research on every single prospect','Our research agents read their company, role and buying signals before a word is written.'],
+  ['A personal email for every one','Written to one person about their business, in your voice, approved by you.'],
+  ['Your own sending network','Separate domains and warmed inboxes, monitored daily, so your main domain is never at risk.'],
+  ['Replies handled, meetings booked','Interested replies get answered fast and booked straight onto your calendar.'],
+  ['Your client portal and weekly numbers','Every meeting, every number and every approval in one place.']
+].concat(rec.extras.map(function(x){return [x,'Included in '+rec.name+'.']}))}
+function diyCost(key){return {launch:'$150 to $400',growth:'$250 to $600',scale:'$400 to $1,000',dominate:'$650 to $1,600'}[key]}
+function howHTML(r){return '<p>We work backwards: new clients ÷ close rate = shown meetings; ÷ show rate = booked; ÷ booking rate = interested replies; ÷ interested replies per 1,000 emails = emails.</p>'+
+  '<table><tbody><tr><td>Interested replies per 1,000 emails (average market)</td><td class="mono">1 / 2 / 6</td><td>conservative / expected / strong, from strict counts of human replies (Belkins, Sales.co, Smartlead, SmartReach)</td></tr>'+
+  '<tr><td>Your targeting score</td><td class="mono">'+r.multipliers.combined.toFixed(2)+'x</td><td>owner-led and smaller companies reply more; large companies and managers less (Belkins, Sales.co)</td></tr>'+
+  '<tr><td>Interested reply to booked call</td><td class="mono">50%</td><td>SmartReach 2026 State of Cold Email</td></tr>'+
+  '<tr><td>Booked to shown</td><td class="mono">'+Math.round(r.show*100)+'%</td><td>Operatix, 500+ companies</td></tr>'+
+  '<tr><td>Shown to new client</td><td class="mono">'+Math.round(r.close*100)+'%</td><td>'+(r.closeBasis==='yours'?'your answer, adjusted because cold prospects close at about 0.6 to 0.85x referrals (HockeyStack)':'benchmark for your deal size, derived from win-rate data (Ebsta, HockeyStack, Optifai)')+', capped at 30%</td></tr>'+
+  '<tr><td>Emails per new prospect</td><td class="mono">2.85</td><td>a short 3-step sequence; we never email more than 2 people per company</td></tr>'+
+  '<tr><td>Ramp</td><td class="mono">30% / 90% / 100%</td><td>of volume in months 1 / 2 / 3, because new inboxes must warm up</td></tr></tbody></table>'+
+  '<p>These are planning numbers, not promises. Your monthly target is the expected case for your plan. When a month comes in under it, we show you why and what we are changing.</p>'}
+
+// ================= AI sample email =================
+function loadSample(v){var box=$('mail'),ang=$('angles');if(!box)return;
+  function fallback(){var a=v.answers;var trig=labels('triggers',(a.triggers||[]).filter(function(t){return t!=='none'}))[0];
+    box.innerHTML='<div class="mail-h"><b>How every email in your campaign is built</b></div><div class="mail-b">'+esc(
+      'First line: a specific, true reference to the prospect'+(trig?', like the fact that they are '+trig.toLowerCase().replace(/^they\'re /,'').replace(/^they /,''):'\'s company and role')+'. Found by our AI research.\n\n'+
+      'Then: '+(a.offer||'what you do and the result clients get')+'\n\n'+
+      (a.proof?'Proof: '+a.proof+'\n\n':'')+
+      'Ask: one easy question, like "Worth a quick look?"\n\nUnder 90 words. No buzzwords. Written to one person.')+'</div>';
+    var h=$('s4');if(h)h.textContent='How our AI writes to your buyers';
+    ang.innerHTML='<h3>What our AI does before it writes</h3><ol><li>Reads each prospect\'s company site, news and job posts</li><li>Picks the one signal that makes now the right time</li><li>Writes the first line about that signal, then your offer and proof</li><li>A person on our team checks it before it sends</li></ol><p>You see real sample emails for your buyers in week one, before anything sends.</p>'}
+  if(v.sample)return draw(v.sample);
+  if(!v.token)return fallback();
+  api('sample',{},'&r='+encodeURIComponent(v.token)).then(function(j){if(j&&j.sample)draw(j.sample);else fallback()}).catch(fallback);
+  function draw(s){var p=s.prospect||{};
+    box.innerHTML='<div class="mail-h"><div><span>To:</span> '+esc(p.name||'Prospect')+(p.title?', '+esc(p.title):'')+(p.company?' at '+esc(p.company):'')+(p.city?' · '+esc(p.city):'')+'</div><div><span>Subject:</span> '+esc(s.subject)+'</div></div><div class="mail-b">'+esc(s.body).replace(/\{\{your name\}\}/g,esc(((v.contact||{}).name||'').split(' ')[0]||'You'))+'</div>';
+    ang.innerHTML='<h3>Why it\'s written this way</h3><p style="margin-top:8px;color:var(--ink-2);font-size:15px">'+esc(s.personalized||'')+'</p>'+(s.trigger?'<p>Buying signal used: <b>'+esc(s.trigger)+'</b></p>':'')+
+      (s.angles&&s.angles.length?'<h3 style="margin-top:20px">Follow-up angles for the sequence</h3><ol>'+s.angles.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>':'')+
+      '<p>The prospect above is illustrative. Real campaigns use verified people and signals we can show you.</p>';
+    if(v.token&&v.live)api('event',{type:'sample_viewed'},'&r='+encodeURIComponent(v.token)).catch(function(){})}
+}
+
+// ================= start =================
+// Shared plans come from the server; keep only known answers with the right types before using them.
+function clean(a){var o={};function pickOne(id){var q=Q.find(function(x){return x.id===id});var v=a[id];return q&&q.options&&q.options.some(function(x){return x.v===v})?v:''}
+  function pickMany(id){var q=Q.find(function(x){return x.id===id});return Array.isArray(a[id])?a[id].filter(function(v){return q.options.some(function(x){return x.v===v})}).slice(0,20):[]}
+  function str(k,n){return typeof a[k]==='string'?a[k].slice(0,n||300):''}
+  ['situation','timing','sellsTo','marketSize','close','source','calls','decision'].forEach(function(k){o[k]=pickOne(k)});
+  ['titles','sizes','industries','regions','triggers'].forEach(function(k){o[k]=pickMany(k)});
+  ['website','titlesOther','industriesOther','regionsNote'].forEach(function(k){o[k]=str(k,200)});o.offer=str('offer',400);o.proof=str('proof',400);
+  o.goalType=a.goalType==='revenue'?'revenue':'clients';o.revenueKind=a.revenueKind==='contract'?'contract':'mrr';
+  o.goalClients=Math.min(500,Math.max(0,Number(a.goalClients)||0));o.goalRevenue=Math.min(1e8,Math.max(0,Number(a.goalRevenue)||0));o.dealValue=Math.min(1e8,Math.max(0,Number(a.dealValue)||0));
+  return o}
+
+var rq=new URLSearchParams(location.search).get('r');
+if(rq){app.innerHTML='<div class="build"><h1>Loading this plan…</h1></div>';
+  api('plan',null,'&r='+encodeURIComponent(rq)).then(function(j){var a=clean(j.answers||{});showResults({answers:a,contact:{name:String(j.name||'').slice(0,80),company:String(j.company||'').slice(0,120)},results:calc(a),token:rq,ref:/^c_[a-f0-9]{24}$/.test(j.ref||'')?j.ref:'',sample:j.sample,live:false})})
+    .catch(function(){app.innerHTML='<div class="stop"><h1>We couldn\'t find that plan.</h1><p>The link may be cut off. <a href="/plan.html">Build a new plan</a> in about three minutes.</p></div>'})}
+else if(S.token&&S.i>=Q.length&&S.answers.dealValue){showResults({answers:A,contact:CT,results:calc(A),token:S.token,ref:S.ref,live:true})}
+else{if(S.i>0&&S.i<Q.length){render(S.i)}else{S.i=0;render(0,false)}}
+window.__cr={calc:calc,Q:Q};
+})();
+</script>
+</body>
+</html>

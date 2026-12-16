@@ -3,9 +3,68 @@
     "api/claude.js": {
       "memory": 256,
       "maxDuration": 30
+    },
+    "api/crm.js": {
+      "memory": 256,
+      "maxDuration": 30
     }
   },
   "redirects": [
+    {
+      "source": "/checkout.html",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/checkout",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/strategy.html",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/strategy",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/services.html",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/services",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/audit.html",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/audit",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/intake-audit.html",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/intake-audit",
+      "destination": "/plan.html",
+      "permanent": false
+    },
+    {
+      "source": "/plan",
+      "destination": "/plan.html",
+      "permanent": false
+    },
     {
       "source": "/method.html",
       "destination": "/#how",
@@ -18,22 +77,12 @@
     },
     {
       "source": "/case-studies.html",
-      "destination": "/#results",
+      "destination": "/",
       "permanent": false
     },
     {
       "source": "/case-studies",
-      "destination": "/#results",
-      "permanent": false
-    },
-    {
-      "source": "/services.html",
-      "destination": "/#pricing",
-      "permanent": false
-    },
-    {
-      "source": "/services",
-      "destination": "/#pricing",
+      "destination": "/",
       "permanent": false
     },
     {
@@ -47,33 +96,23 @@
       "permanent": false
     },
     {
-      "source": "/audit.html",
-      "destination": "/#pricing",
+      "source": "/leads.html",
+      "destination": "/crm.html",
       "permanent": false
     },
     {
-      "source": "/audit",
-      "destination": "/#pricing",
+      "source": "/leads",
+      "destination": "/crm.html",
       "permanent": false
     },
     {
-      "source": "/intake-audit.html",
-      "destination": "/#pricing",
+      "source": "/carousel.html",
+      "destination": "/",
       "permanent": false
     },
     {
-      "source": "/intake-audit",
-      "destination": "/#pricing",
-      "permanent": false
-    },
-    {
-      "source": "/strategy.html",
-      "destination": "/#pricing",
-      "permanent": false
-    },
-    {
-      "source": "/strategy",
-      "destination": "/#pricing",
+      "source": "/carousel",
+      "destination": "/",
       "permanent": false
     }
   ]

@@ -6,58 +6,64 @@
 <title>Welcome to clientReady | Onboarding</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#05070b;--bg2:#0a0e15;--panel:#0e131c;--panel2:#121927;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);--text:#e9eef6;--muted:#8a95a8;--dim:#5d677a;--a1:#4fd1ff;--a2:#5271ff;--ok:#3ee6a8;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root{color-scheme:dark;--ink:#EAF0F8;--ink-2:#A3AEC2;--ink-3:#7E8AA0;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);--surface:rgba(255,255,255,.03);--primary:#5271FF;--a1:#4FD1FF;--grad:linear-gradient(90deg,#4FD1FF,#5271FF);--primary-soft:rgba(82,113,255,.12);--good:#3EE6A8;--good-soft:rgba(62,230,168,.1);--sans:"Geist",ui-sans-serif,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(900px 500px at 80% -10%,rgba(82,113,255,.18),transparent 70%),radial-gradient(700px 500px at 0% 30%,rgba(79,209,255,.10),transparent 70%),var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:inherit}
+[hidden]{display:none!important}
+::selection{background:rgba(82,113,255,.45);color:#fff}
+body{background:#05070B;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 90% -10%,rgba(82,113,255,.16),transparent 70%),radial-gradient(700px 500px at -10% 110%,rgba(79,209,255,.08),transparent 70%);pointer-events:none}
+a{color:var(--a1);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--a1);outline-offset:2px;border-radius:8px}
 .wrap{max-width:880px;margin:0 auto;padding:0 24px}
-header{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
-.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;color:#04060a;font-weight:800;font-size:14px}
-.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a1)}
-h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.03em;line-height:1.08;margin:14px 0 14px}
-.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{color:var(--muted);font-size:18px;max-width:660px}
-.paid{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid rgba(62,230,168,.35);background:rgba(62,230,168,.08);color:var(--ok);font-size:14px;margin-top:40px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:34px 0 46px}
-.st{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;color:var(--muted)}
-.st b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
-.st.on{border-color:rgba(79,209,255,.45);background:linear-gradient(180deg,rgba(79,209,255,.08),var(--panel))}
-.st .n{font-family:var(--mono);font-size:11px;color:var(--a1)}
-form{background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:34px;margin-bottom:60px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:44px}
+h1{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.034em;line-height:1.08;margin:18px 0 12px;font-weight:800;text-wrap:balance}
+.lead{color:var(--ink-2);font-size:18.5px;max-width:64ch}
+.paid{display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px 14px;border-radius:999px;background:var(--good-soft);border:1px solid rgba(62,230,168,.3);color:var(--good);font-size:14px;font-weight:600}
+.prefill{margin-top:18px;padding:12px 16px;border-radius:12px;background:rgba(79,209,255,.07);border:1px solid rgba(79,209,255,.25);color:#BFEFFF;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0 40px;border:1px solid var(--line-2);border-radius:18px;overflow:hidden;background:#0C111B}
+.st{padding:16px;border-right:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.st:last-child{border-right:0}
+.st b{display:block;color:var(--ink);font-size:15px;margin:2px 0}
+.st.on{background:linear-gradient(180deg,rgba(79,209,255,.1),rgba(82,113,255,.06))}
+.st .n{font-family:var(--mono);font-size:12px;color:var(--a1);font-weight:500}
+form{border:1px solid var(--line-2);border-radius:20px;padding:32px;margin-bottom:60px;background:linear-gradient(180deg,rgba(17,24,39,.85),rgba(9,13,21,.85))}
 fieldset{border:0;margin-bottom:28px}
-legend{font-weight:700;font-size:19px;margin-bottom:14px}
+legend{font-weight:600;font-size:20px;margin-bottom:14px;letter-spacing:-.01em}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-size:14px;color:var(--muted);margin-bottom:14px}
-label span{display:block;margin-bottom:6px;color:var(--text);font-weight:500}
-input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line2);background:#0a0f17;color:var(--text);font:inherit;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus,textarea:focus{border-color:var(--a1);box-shadow:0 0 0 4px rgba(79,209,255,.12)}
-textarea{min-height:96px;resize:vertical}
-.hint{font-size:13px;color:var(--dim);margin-top:4px}
-button{width:100%;padding:17px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));color:#04060a;font-weight:700;font-size:16.5px;cursor:pointer;box-shadow:0 10px 30px -10px rgba(79,209,255,.6)}
-button:hover{filter:brightness(1.05)}
-.done{display:none;text-align:center;padding:60px 30px;background:var(--panel);border:1px solid rgba(62,230,168,.35);border-radius:22px;margin-bottom:60px}
-.done .ck{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#04060a;display:grid;place-items:center;font-size:30px;font-weight:800;margin:0 auto 18px}
-footer{color:var(--dim);font-size:13px;padding:0 0 40px}
-@media(max-width:700px){.row,.steps{grid-template-columns:1fr 1fr}form{padding:24px}}
-@media(max-width:460px){.row,.steps{grid-template-columns:1fr}}
+label{display:block;font-size:14px;color:var(--ink-3);margin-bottom:14px}
+label span{display:block;margin-bottom:6px;color:var(--ink);font-weight:600}
+input,select,textarea{width:100%;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+select option{background:#0C111B;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#5D6880}
+textarea{height:auto;min-height:100px;padding:12px 14px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--a1);box-shadow:0 0 0 3px rgba(79,209,255,.18)}
+.hint{font-size:13.5px;color:var(--ink-3);margin-top:4px}
+button{width:100%;height:58px;border:0;border-radius:999px;background:var(--grad);color:#04060A;font-weight:600;font-size:17px;cursor:pointer;font-family:inherit;box-shadow:0 10px 30px -10px rgba(79,209,255,.6);transition:transform .25s,box-shadow .25s}
+button:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(82,113,255,.75)}
+.done{display:none;text-align:center;padding:56px 30px;border:1px solid var(--line-2);border-radius:20px;margin-bottom:60px;background:#0C111B}
+.done .ck{width:60px;height:60px;border-radius:50%;background:var(--grad);color:#04060A;display:grid;place-items:center;font-size:28px;font-weight:700;margin:0 auto 18px;box-shadow:0 0 30px rgba(79,209,255,.5)}
+footer{color:var(--ink-3);font-size:13.5px;padding:0 0 40px}
+footer a{color:var(--ink-3)}
+@media(max-width:700px){.row{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--line)}form{padding:22px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><a class="logo" href="/" aria-label="clientReady home"><img src="logo.png" alt="clientReady" width="225" height="22" style="height:22px;width:auto;display:block"></a><span style="color:var(--muted);font-size:14px">Onboarding</span></header>
+  <header><a href="/" aria-label="clientReady home"><img src="logo.png" alt="clientReady" width="205" height="20" style="height:20px;width:auto;display:block"></a><span style="color:var(--ink-3);font-size:14px">Onboarding</span></header>
 
-  <div class="paid" id="paid">✓ Payment received<span id="planTag"></span></div>
-    <h1>Welcome to clientReady. <span class="grad">Let's build your system.</span></h1>
+  <div class="paid" id="paid">Payment received<span id="planTag"></span></div>
+    <h1>Welcome to clientReady. Let's build your system.</h1>
+  <div class="prefill" id="prefill" hidden>We filled in what you already told us in your outbound plan. Check it, fix anything that changed, and add what's missing.</div>
   <p class="lead">This form takes about 10 minutes and tells us exactly who you want on your calendar and how you want to sound. The moment you send it, we get to work. Within 2 business days you get a private client portal with your target list and sample emails to approve.</p>
 
   <div class="steps">
-    <div class="st on"><span class="n">01 · NOW</span><b>Onboarding form</b>About 10 minutes</div>
-    <div class="st"><span class="n">02 · 2 DAYS</span><b>Approve your targets</b>In your client portal</div>
-    <div class="st"><span class="n">03 · WEEKS 1 TO 3</span><b>We build</b>List, emails, sending network</div>
-    <div class="st"><span class="n">04 · WEEK 4</span><b>Sending starts</b>Meetings get booked</div>
+    <div class="st on"><span class="n">Now</span><b>Onboarding form</b>About 10 minutes</div>
+    <div class="st"><span class="n">Within 2 days</span><b>Approve your targets</b>In your client portal</div>
+    <div class="st"><span class="n">Weeks 1 to 3</span><b>We build</b>List, emails, sending network</div>
+    <div class="st"><span class="n">Week 3 to 4</span><b>Sending starts</b>Meetings get booked</div>
   </div>
 
   <form id="onb" action="https://formsubmit.co/richard@clientready.agency" method="POST">
@@ -134,7 +140,7 @@ footer{color:var(--dim);font-size:13px;padding:0 0 40px}
   </form>
 
   <div class="done" id="done">
-    <div class="ck">✓</div>
+    <div class="ck" aria-hidden="true">&#10003;</div>
     <h1 style="font-size:36px">Got it. We're on it.</h1>
     <p class="lead" style="margin:0 auto">Your onboarding details are with us. Within 2 business days you'll get an email with your private client portal, where you approve your target list and sample emails. Building starts right after.</p>
   </div>
@@ -150,6 +156,20 @@ footer{color:var(--dim);font-size:13px;padding:0 0 40px}
     document.getElementById('subj').value='New clientReady client: '+names[plan]}
   if(!plan)document.getElementById('paid').style.display='none';
   if(q.get('session_id'))document.getElementById('sess').value=q.get('session_id');
+  // Prefill from the outbound plan answers saved on this device
+  try{var saved=JSON.parse(localStorage.getItem('cr_plan_v1')||'null');
+    if(saved&&saved.answers){var a=saved.answers,c=saved.contact||{},filled=0;
+      var L=function(k,v){var el=document.querySelector('[name="'+k+'"]');if(el&&v&&!el.value){el.value=v;filled++}};
+      var lab=function(arr,map){return (arr||[]).map(function(x){return map[x]}).filter(Boolean).join(', ')};
+      L('Name',c.name);L('Email',c.email);L('Company',c.company);L('Website',a.website);L('Phone',c.phone);L('Offer',a.offer);L('Results and case studies',a.proof);
+      L('Target industries',lab(a.industries,{professional:'Professional services',healthcare:'Healthcare and dental',legal:'Legal',accounting:'Accounting and finance',construction:'Construction and trades',realestate:'Real estate',manufacturing:'Manufacturing',logistics:'Logistics and transport',software:'Software and SaaS',it:'IT and managed services',agencies:'Marketing and agencies',ecommerce:'E-commerce and retail brands',hospitality:'Hospitality'})+(a.industriesOther?(a.industries&&a.industries.length?', ':'')+a.industriesOther:''));
+      L('Target company size',(a.sizes||[]).join(', ').replace(/-/g,' to ')+(a.sizes&&a.sizes.length?' people':''));
+      L('Target locations',lab(a.regions,{us:'United States',ca:'Canada',uk:'United Kingdom',eu:'European Union',other:'Other'})+(a.regionsNote?' ('+a.regionsNote+')':''));
+      L('Target job titles',lab(a.titles,{owner:'Owner or founder',ceo:'CEO or president',csuite:'Other C-suite',vp:'VP',director:'Director',manager:'Manager'})+(a.titlesOther?', '+a.titlesOther:''));
+      if(a.close&&a.close!=='unsure')L('Close rate',a.close+' out of 10');
+      var dv=Number(a.dealValue);var ds=document.querySelector('[name="Average deal size"]');
+      if(ds&&dv&&!ds.value){ds.value=dv<2000?'Under $2,000':dv<5000?'$2,000 to $5,000':dv<15000?'$5,000 to $15,000':dv<50000?'$15,000 to $50,000':'$50,000+';filled++}
+      if(filled)document.getElementById('prefill').hidden=false}}catch(x){}
   if(q.get('done')){document.getElementById('onb').style.display='none';document.getElementById('done').style.display='block';document.querySelector('.steps').style.display='none'}
   var sent=false;
   document.getElementById('onb').addEventListener('submit',function(e){

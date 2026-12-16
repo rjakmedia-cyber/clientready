@@ -3,1135 +3,545 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>clientReady | AI-personalized outbound email for B2B companies</title>
-<meta name="description" content="clientReady writes and sends 20,000 AI-personalized emails a month for B2B companies and books qualified sales meetings on your calendar. Your main domain is never touched.">
-<meta property="og:title" content="clientReady | 50 qualified meetings a month, done for you">
-<meta property="og:description" content="Done-for-you AI-personalized outbound for B2B. We find your buyers, write to each one about their business, send at scale from our own system, and book the meetings.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://clientready.agency/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="canonical" href="https://clientready.agency/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"clientReady","url":"https://clientready.agency","email":"richard@clientready.agency","description":"Done-for-you AI-personalized outbound email for B2B companies. We write and send personalized emails at scale from our own sending system and book qualified meetings on your calendar."}
-</script>
-<script>document.documentElement.classList.add("js")</script>
+<title>clientReady | Done-for-you AI outbound for B2B companies</title>
+<meta name="description" content="clientReady's AI research agents study every decision maker in your market and write each one a personal email. We send thousands a month from a separate network and book the interested ones onto your calendar. B2B only.">
+<meta property="og:title" content="clientReady | Done-for-you AI outbound for B2B companies">
+<meta property="og:description" content="Every prospect researched by AI, every email written for one person, every interested reply booked onto your calendar.">
+<meta name="theme-color" content="#05070B">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{
-  --bg:#05070b; --bg2:#0a0e15; --panel:#0e131c; --panel2:#121927;
-  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
-  --text:#e9eef6; --muted:#8a95a8; --dim:#5d677a;
-  --a1:#4fd1ff; --a2:#5271ff; --ok:#3ee6a8; --warn:#ffb547;
-  --r:18px; --max:1180px; --ease:cubic-bezier(.16,1,.3,1);
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
+:root{color-scheme:dark;
+--bg:#05070B;--bg2:#080B12;--panel:#0C111B;--panel2:#111827;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.13);
+--text:#EAF0F8;--muted:#9AA6BA;--dim:#7A869C;--a1:#4FD1FF;--a2:#5271FF;--ok:#3EE6A8;--warn:#FFB547;--bad:#FF7A7A;
+--grad:linear-gradient(90deg,#4FD1FF,#5271FF);--r:18px;--ease:cubic-bezier(.16,1,.3,1);
+--sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img,svg{display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.mono{font-family:var(--mono)}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(82,113,255,.45);color:#fff}
+a{color:var(--a1);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--a1);display:inline-flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:18px;height:1px;background:var(--a1);opacity:.7}
-h1,h2,h3{letter-spacing:-.025em;line-height:1.08;font-weight:700}
+h1,h2,h3{letter-spacing:-.028em;line-height:1.06;font-weight:700;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,52px);margin:16px 0 18px}
-h3{font-size:20px;letter-spacing:-.01em;line-height:1.25}
-.lead{color:var(--muted);font-size:clamp(17px,1.6vw,19.5px);max-width:680px}
-section,header{position:relative;padding:120px 0;scroll-margin-top:72px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:15.5px;transition:transform .25s ease,box-shadow .25s ease,background .25s}
-.btn-primary{background:linear-gradient(90deg,var(--a1),var(--a2));color:#04060a;box-shadow:0 8px 30px -8px rgba(79,209,255,.55)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -10px rgba(82,113,255,.7)}
-.btn-ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
-.btn-ghost:hover{background:rgba(255,255,255,.06)}
-.btn .arr{transition:transform .25s}
-.btn:hover .arr{transform:translateX(3px)}
+h3{font-size:20px;letter-spacing:-.012em;line-height:1.3;font-weight:600}
+.lead{color:var(--muted);font-size:clamp(17px,1.6vw,19.5px);max-width:660px}
+section{position:relative;padding:128px 0;scroll-margin-top:72px}
 
-/* reveal */
-html.js [data-reveal]{opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:transform .25s var(--ease),box-shadow .25s,background .25s,border-color .25s}
+.btn-primary{background:var(--grad);color:#04060A;box-shadow:0 10px 34px -10px rgba(79,209,255,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 44px -10px rgba(82,113,255,.75),inset 0 1px 0 rgba(255,255,255,.35);color:#04060A}
+.btn-ghost{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07);color:#fff}
+.btn-lg{height:58px;padding:0 30px;font-size:17px}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+
+html.js [data-reveal]{opacity:0;transform:translateY(16px);filter:blur(8px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
 html.js [data-reveal].in{opacity:1;transform:none;filter:none}
-html.js [data-reveal][data-d="1"]{transition-delay:.06s}html.js [data-reveal][data-d="2"]{transition-delay:.12s}html.js [data-reveal][data-d="3"]{transition-delay:.18s}html.js [data-reveal][data-d="4"]{transition-delay:.24s}html.js [data-reveal][data-d="5"]{transition-delay:.3s}
+html.js [data-d="1"]{transition-delay:.08s}html.js [data-d="2"]{transition-delay:.16s}html.js [data-d="3"]{transition-delay:.24s}html.js [data-d="4"]{transition-delay:.32s}
 
-/* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
-nav.scrolled{background:rgba(5,7,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em}
-.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;color:#04060a;font-weight:800;font-size:14px}
-.nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{padding:10px 18px;font-size:14px}
-.burger{display:none;background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
-.mnav{display:none}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.nav.scrolled{background:rgba(5,7,11,.74);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:30px;height:74px}
+.nav img{height:20px;width:auto;display:block}
+.nav .links{display:flex;gap:28px;margin-left:auto}
+.nav .links a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500;transition:color .2s}
+.nav .links a:hover{color:#fff}
+.nav .btn{height:42px;padding:0 20px;font-size:14.5px}
 
-/* hero */
-.hero{padding:150px 0 90px;min-height:100vh;display:flex;align-items:center;overflow:hidden}
-#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 75% 40%,rgba(82,113,255,.16),transparent 70%),radial-gradient(700px 500px at 15% 70%,rgba(79,209,255,.10),transparent 70%);pointer-events:none}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.02)}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(62,230,168,.6);animation:pulse 2s infinite}
+.hero{position:relative;min-height:100vh;padding:148px 0 96px;overflow:hidden;display:flex;align-items:center}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.6}
+.hero .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(820px 520px at 78% 38%,rgba(82,113,255,.20),transparent 70%),radial-gradient(700px 520px at 12% 72%,rgba(79,209,255,.11),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:var(--muted);background:rgba(255,255,255,.03)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(62,230,168,.55)}70%{box-shadow:0 0 0 10px rgba(62,230,168,0)}100%{box-shadow:0 0 0 0 rgba(62,230,168,0)}}
-.hero h1{font-size:clamp(42px,5.4vw,66px);margin:22px 0 22px;font-weight:800}
-.hero .lead{font-size:clamp(17px,1.7vw,20px)}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.hero-facts{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
-.hero-facts div{font-size:13.5px;color:var(--muted)}
-.hero-facts b{display:block;font-size:26px;color:var(--text);letter-spacing:-.02em}
+.hero h1{font-size:clamp(42px,5.3vw,68px);margin:24px 0 24px;font-weight:800;letter-spacing:-.035em}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.hero-note{font-size:14px;color:var(--dim);margin-top:14px;max-width:52ch}
+.stats{display:flex;gap:36px;margin-top:44px;flex-wrap:wrap}
+.stats div{font-size:13.5px;color:var(--muted);max-width:15ch;line-height:1.4}
+.stats b{display:block;font-family:var(--mono);font-size:28px;color:var(--text);letter-spacing:-.03em;font-weight:600;margin-bottom:4px}
 
-/* hero console */
-.console{position:relative;background:linear-gradient(180deg,rgba(18,25,39,.92),rgba(10,14,21,.92));border:1px solid var(--line2);border-radius:22px;padding:18px;box-shadow:0 40px 120px -40px rgba(79,209,255,.35),inset 0 1px 0 rgba(255,255,255,.05);animation:float 7s ease-in-out infinite}
+.stage-wrap{position:relative}
+.console{position:relative;background:linear-gradient(180deg,rgba(17,24,39,.94),rgba(9,13,21,.94));border:1px solid var(--line2);border-radius:22px;padding:16px;box-shadow:0 40px 120px -40px rgba(79,209,255,.38),inset 0 1px 0 rgba(255,255,255,.05);animation:float 8s ease-in-out infinite}
+.console::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(140deg,rgba(79,209,255,.5),transparent 35%,transparent 65%,rgba(82,113,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.c-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#2a3242}
-.c-title{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.c-top{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 12px;border-bottom:1px solid var(--line);margin-bottom:12px;gap:10px}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#2A3242}
+.c-title{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.c-ctl{display:flex;align-items:center;gap:10px}
 .c-live{font-family:var(--mono);font-size:11.5px;color:var(--ok);display:flex;align-items:center;gap:6px}
-.c-live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.c-live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.pause{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:7px;padding:3px 9px;cursor:pointer}
+.pause:hover{color:#fff}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.phase{font-family:var(--mono);font-size:11px;color:var(--dim);padding:7px 8px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;gap:7px;transition:color .3s,border-color .3s,background .3s}
+.phase i{flex:none;width:6px;height:6px;border-radius:50%;background:#2A3242;transition:background .3s,box-shadow .3s}
+.phase.on{color:var(--text);border-color:rgba(79,209,255,.35);background:rgba(79,209,255,.06)}
+.phase.on i{background:var(--a1);box-shadow:0 0 10px var(--a1)}
+.phase.done{color:var(--muted)}.phase.done i{background:var(--ok)}
 .c-row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:12px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--line);margin-bottom:10px}
-.av{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#04060a;background:linear-gradient(135deg,var(--a1),var(--a2))}
-.c-meta{font-size:12.5px;color:var(--muted)}
+.av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#04060A;background:var(--grad)}
+.c-meta{font-size:13px;color:var(--muted);line-height:1.45}
 .c-meta b{color:var(--text);font-weight:600}
-.signals{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sig{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(79,209,255,.08);color:var(--a1);border:1px solid rgba(79,209,255,.18);opacity:0;transform:translateY(4px);transition:all .4s}
+.signals{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;min-height:22px}
+.sig{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:6px;background:rgba(79,209,255,.08);color:var(--a1);border:1px solid rgba(79,209,255,.2);opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
 .sig.on{opacity:1;transform:none}
-.email{padding:14px;border-radius:14px;background:#0b1019;border:1px solid var(--line);min-height:150px}
-.email .subj{font-size:13px;color:var(--muted);margin-bottom:8px}
-.email .subj b{color:var(--text)}
-.typed{font-size:14.5px;line-height:1.55;color:#dfe6f1}
-.typed .hl{background:linear-gradient(90deg,rgba(79,209,255,.18),rgba(82,113,255,.18));border-radius:4px;padding:0 2px}
-.caret{display:inline-block;width:8px;height:16px;background:var(--a1);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+.email{padding:14px;border-radius:14px;background:#0A0F18;border:1px solid var(--line)}
+.email .subj{font-size:13px;color:var(--dim);margin-bottom:8px}
+.email .subj b{color:var(--text);font-weight:600}
+.typed{font-size:14.5px;line-height:1.6;color:#DCE4F0;min-height:116px}
+.typed .hl{background:linear-gradient(90deg,rgba(79,209,255,.16),rgba(82,113,255,.16));border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px;color:#fff}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--a1);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.c-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.bar{flex:1;height:4px;background:var(--line);border-radius:4px;margin:0 12px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .3s linear}
-.toast{position:absolute;right:-18px;bottom:-22px;background:#0f1a17;border:1px solid rgba(62,230,168,.35);color:var(--text);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 50px -20px rgba(62,230,168,.5);opacity:0;transform:translateY(14px) scale(.97);transition:all .5s cubic-bezier(.2,.8,.2,1)}
-.toast.show{opacity:1;transform:none}
-.toast .ck{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#04060a;display:grid;place-items:center;font-weight:800}
-.toast small{display:block;color:var(--muted);font-size:12px}
+.sent{font-family:var(--mono);font-size:11.5px;color:var(--ok);margin-top:10px;display:flex;align-items:center;gap:6px;opacity:0;transition:opacity .4s}
+.sent.on{opacity:1}
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:10px;margin-top:10px}
+.reply{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.reply small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:3px}
+.reply.on{opacity:1;transform:none}
+.cal{padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.cal-h{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:7px}
+.cal-h b{color:var(--ok);font-weight:500}
+.cal-g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cal-g span{height:14px;border-radius:4px;background:rgba(255,255,255,.04);transition:background .4s,box-shadow .4s}
+.cal-g span.busy{background:rgba(255,255,255,.1)}
+.cal-g span.fill{background:var(--grad);box-shadow:0 0 14px rgba(79,209,255,.55)}
+.toast{position:absolute;right:-14px;bottom:-22px;padding:12px 14px;border-radius:14px;background:rgba(14,19,28,.96);border:1px solid rgba(62,230,168,.35);box-shadow:0 20px 50px -20px rgba(62,230,168,.45);font-size:13px;display:flex;gap:10px;align-items:center;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .45s var(--ease),transform .45s var(--ease);z-index:3}
+.toast.on{opacity:1;transform:none}
+.toast .ck{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(62,230,168,.14);color:var(--ok)}
+.toast b{display:block;font-size:13px}
+.toast span{color:var(--muted);font-size:12px}
+.c-foot{font-size:11.5px;color:var(--dim);margin-top:12px;padding:0 4px;line-height:1.45}
 
-/* marquee */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;position:relative;background:var(--bg2)}
-.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;overflow:hidden;position:relative;background:var(--bg2)}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:140px;z-index:2;pointer-events:none}
 .marquee::before{left:0;background:linear-gradient(90deg,var(--bg2),transparent)}
 .marquee::after{right:0;background:linear-gradient(270deg,var(--bg2),transparent)}
-.track{display:flex;gap:56px;width:max-content;animation:scroll 38s linear infinite}
-.track span{font-family:var(--mono);font-size:13.5px;color:var(--muted);white-space:nowrap;letter-spacing:.06em;text-transform:uppercase}
-.track span::before{content:"◆";color:var(--a2);margin-right:14px;font-size:9px;vertical-align:2px}
+.track{display:flex;gap:56px;width:max-content;animation:scroll 42s linear infinite}
+.track span{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap;letter-spacing:.08em;text-transform:uppercase}
+.track span::before{content:"";display:inline-block;width:6px;height:6px;transform:rotate(45deg);background:var(--a2);margin-right:14px;vertical-align:2px}
+.track .lbl{color:var(--a1)}.track .lbl::before{display:none}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
-/* cards */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
-.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:border-color .3s,transform .3s}
+.card{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:border-color .3s,transform .35s var(--ease);overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(79,209,255,.09),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{border-color:var(--line2);transform:translateY(-4px)}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(79,209,255,.08);border:1px solid rgba(79,209,255,.2);color:var(--a1);margin-bottom:20px}
+.card:hover::after{opacity:1}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(79,209,255,.08);border:1px solid rgba(79,209,255,.22);color:var(--a1);margin-bottom:20px}
 .card p{color:var(--muted);font-size:15.5px;margin-top:10px}
-.center{text-align:center}.center .lead{margin:0 auto}
+.card .stat{font-family:var(--mono);font-size:30px;font-weight:600;letter-spacing:-.03em;margin-top:18px;line-height:1.1;display:inline-block}
+.card .src{font-size:12.5px;color:var(--dim);margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
 
-/* engine */
-.engine{margin-top:70px;position:relative}
-.rail{position:absolute;left:4%;right:4%;top:34px;height:2px;background:var(--line2);overflow:hidden;border-radius:2px}
-.rail i{position:absolute;top:0;left:-20%;width:20%;height:100%;background:linear-gradient(90deg,transparent,var(--a1),var(--a2),transparent);animation:run 3.6s linear infinite}
-@keyframes run{to{left:100%}}
-.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;position:relative}
-.step{text-align:center;padding:0 6px}
-.node{width:70px;height:70px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line2);position:relative;transition:all .4s}
-.node svg{color:var(--muted);transition:color .4s}
-.step.lit .node{border-color:rgba(79,209,255,.6);box-shadow:0 0 0 6px rgba(79,209,255,.07),0 0 30px rgba(79,209,255,.35)}
-.step.lit .node svg{color:var(--a1)}
-.step .n{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.step h3{font-size:17px;margin:4px 0 8px}
-.step p{font-size:14px;color:var(--muted)}
+.how-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 50% 0%,rgba(82,113,255,.12),transparent 70%);pointer-events:none}
+.rail{position:relative;margin-top:64px;height:2px;background:var(--line2);border-radius:2px;overflow:hidden}
+.rail::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,var(--a1),var(--a2),transparent);animation:beam 4.5s var(--ease) infinite}
+@keyframes beam{to{left:100%}}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step{position:relative;padding-top:34px}
+.step .node{position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--a1);box-shadow:0 0 16px rgba(79,209,255,.6)}
+.step .num{font-family:var(--mono);font-size:12.5px;color:var(--a1);letter-spacing:.12em}
+.step h3{margin-top:10px}
+.step p{color:var(--muted);font-size:15.5px;margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:4px 9px;border-radius:7px;border:1px solid var(--line2);background:rgba(255,255,255,.02)}
 
-/* compare emails */
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
-.mail{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);padding:26px;position:relative}
-.mail .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:6px;display:inline-block;margin-bottom:18px}
-.mail.bad .tag{background:rgba(255,94,94,.1);color:#ff7b7b;border:1px solid rgba(255,94,94,.25)}
-.mail.good{border-color:rgba(79,209,255,.3);box-shadow:0 30px 80px -40px rgba(79,209,255,.4)}
-.mail.good .tag{background:rgba(62,230,168,.1);color:var(--ok);border:1px solid rgba(62,230,168,.25)}
-.mail .from{font-size:13px;color:var(--dim);margin-bottom:4px}
-.mail .s{font-weight:600;margin-bottom:14px}
-.mail .b{font-size:15.5px;color:#cfd7e3;line-height:1.65}
-.mail.bad .b{color:var(--muted)}
-.mail .b mark{background:rgba(79,209,255,.14);color:var(--text);border-radius:4px;padding:0 3px;box-shadow:inset 0 -2px 0 rgba(79,209,255,.5)}
-.mail.bad .b code{font-family:var(--mono);font-size:13.5px;color:#ff9a9a;background:rgba(255,94,94,.08);padding:1px 5px;border-radius:4px}
-.verdict{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center}
-.verdict b{color:var(--text)}
-.note{font-size:13px;color:var(--dim);margin-top:16px;text-align:center}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.mail{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.mail.bad{opacity:.85}
+.mail.good{border-color:rgba(79,209,255,.32);box-shadow:0 30px 80px -40px rgba(79,209,255,.45)}
+.mail-top{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--dim)}
+.mail-top b{font-size:14px;color:var(--text);font-weight:600}
+.tag{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.tag.bad{background:rgba(255,122,122,.1);color:var(--bad);border:1px solid rgba(255,122,122,.25)}
+.tag.good{background:rgba(62,230,168,.1);color:var(--ok);border:1px solid rgba(62,230,168,.25)}
+.mail-body{padding:20px;font-size:15.5px;line-height:1.7;white-space:pre-line;color:#D7DEEA}
+.mail-body mark{background:rgba(255,122,122,.14);color:#FFC2C2;border-radius:4px;padding:0 3px}
+.mail.good .mail-body mark{background:linear-gradient(90deg,rgba(79,209,255,.16),rgba(82,113,255,.16));color:#fff}
+.mail-notes{list-style:none;padding:0 20px 20px;display:grid;gap:7px;font-size:13.5px;color:var(--dim)}
+.mail-notes li{display:flex;gap:9px;align-items:baseline}
+.mail-notes li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;transform:translateY(-1px)}
+.mail.good .mail-notes li::before{background:var(--ok)}
+.fine{font-size:13px;color:var(--dim);margin-top:16px}
 
-/* volume */
-.vol{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.big{font-size:clamp(64px,9vw,120px);font-weight:800;letter-spacing:-.05em;line-height:1}
-.vstats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
-.vstat{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
-.vstat b{font-size:28px;letter-spacing:-.02em;display:block}
-.vstat span{font-size:14px;color:var(--muted)}
-.shield-wrap{position:relative;aspect-ratio:1/1;max-width:520px;margin-left:auto;width:100%}
-.shield-wrap svg{width:100%;height:100%}
-.flow{stroke-dasharray:6 10;animation:dash 1.4s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-32}}
-.orbit{transform-origin:260px 260px;animation:spin 40s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.tblwrap{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);text-align:left;font-weight:500;padding:14px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.tbl td{padding:15px 20px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{color:var(--text);font-weight:600;width:34%}
 
-/* diy */
-.diy{margin-top:56px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.diy-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1px solid var(--line)}
-.diy-row:last-child{border-bottom:0}
-.diy-row>div{padding:20px 24px;font-size:15.5px}
-.diy-row.head>div{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--bg2)}
-.diy-row .k{font-weight:600}
-.diy-row .you{color:var(--muted)}
-.diy-row .us{color:var(--text);background:rgba(79,209,255,.035)}
-.diy-row .us::before{content:"✓";color:var(--ok);font-weight:700;margin-right:10px}
-.diy-row.head .us::before{content:""}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.wide{grid-column:span 3;display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:center}
+.checks{list-style:none;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--muted);font-size:15.5px}
+.checks svg{color:var(--ok);margin-top:5px}
 
-/* timeline */
-.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
-.tl .card{position:relative;overflow:hidden}
-.tl .when{font-family:var(--mono);font-size:12px;color:var(--a1);letter-spacing:.1em;text-transform:uppercase}
-.tl h3{margin:10px 0 6px;font-size:22px}
-.meter{height:8px;background:var(--line);border-radius:8px;margin-top:22px;overflow:hidden}
-.meter i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
-.meter-l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+.fit .card h3{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.fit ul{list-style:none;display:grid;gap:12px;margin-top:14px}
+.fit li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--muted);font-size:16px}
+.fit .yes svg{color:var(--ok);margin-top:5px}.fit .no svg{color:var(--bad);margin-top:5px}
 
-/* funnel */
-.funnel{margin-top:56px;display:grid;gap:14px}
-.f-row{display:grid;grid-template-columns:220px 1fr 110px;gap:20px;align-items:center}
-.f-row .lab{color:var(--muted);font-size:15px}
-.f-row .lab b{color:var(--text);display:block;font-size:16px}
-.f-bar{height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
-.f-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(79,209,255,.85),rgba(82,113,255,.85));border-radius:12px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
-.f-row .val{font-family:var(--mono);font-size:20px;text-align:right}
-.f-row.last .f-bar i{background:linear-gradient(90deg,var(--ok),#2bc48e)}
+.planbox{position:relative;border-radius:28px;padding:56px;background:radial-gradient(700px 360px at 85% 0%,rgba(82,113,255,.22),transparent 70%),radial-gradient(600px 360px at 0% 100%,rgba(79,209,255,.12),transparent 70%),var(--panel);border:1px solid var(--line2);display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;overflow:hidden}
+.planbox::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:linear-gradient(140deg,rgba(79,209,255,.55),transparent 40%,transparent 60%,rgba(82,113,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.planbox .ctas{margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.planbox .ctas small{color:var(--dim);font-size:14px}
+.gets{list-style:none;border:1px solid var(--line);border-radius:18px;background:rgba(5,7,11,.6);overflow:hidden}
+.gets li{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.gets li:last-child{border-bottom:0}
+.gets .n{font-family:var(--mono);font-size:12px;color:var(--a1);margin-top:4px}
+.gets b{display:block;font-size:15.5px;font-weight:600}
+.gets li > span > span{color:var(--muted);font-size:14px}
 
-/* targets */
-.guar{border-radius:28px;padding:64px;background:radial-gradient(600px 300px at 80% 0%,rgba(82,113,255,.25),transparent 70%),radial-gradient(600px 300px at 0% 100%,rgba(79,209,255,.18),transparent 70%),var(--panel);border:1px solid var(--line2);display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
-.guar h2{margin-top:12px}
-.glist{display:grid;gap:12px}
-.glist div{padding:16px 18px;border-radius:14px;background:rgba(5,7,11,.5);border:1px solid var(--line);font-size:15px;color:var(--muted)}
-.glist b{color:var(--text)}
+.faq{margin-top:44px;max-width:860px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:24px 0;font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center;transition:color .2s}
+.faq summary:hover{color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;color:var(--a1);font-weight:400;font-size:18px;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 24px;max-width:72ch}
 
-/* fit */
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
-.fit ul{list-style:none;display:grid;gap:14px;margin-top:18px}
-.fit li{display:flex;gap:12px;color:var(--muted);font-size:15.5px}
-.fit li::before{content:"✓";color:var(--ok);font-weight:700}
-.fit .no li::before{content:"✕";color:#ff7b7b}
-.needs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
-.need{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
-.need b{display:block;font-size:15px;margin-bottom:4px}
-.need span{font-size:13.5px;color:var(--muted)}
+.closer{text-align:center;padding:150px 0 160px;overflow:hidden}
+.closer::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:520px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(82,113,255,.22),transparent);pointer-events:none}
+.closer h2{font-size:clamp(36px,5.4vw,64px);max-width:17ch;margin:18px auto 0;position:relative}
+.closer .lead{margin:20px auto 0;position:relative}
+.closer .ctas{margin-top:36px;display:flex;gap:16px;justify-content:center;align-items:center;flex-wrap:wrap;position:relative}
+.closer small{color:var(--dim);font-size:14.5px}
 
-/* pricing */
-.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
-.tier{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--panel);display:flex;flex-direction:column}
-.tier.hot{border-color:rgba(79,209,255,.45);background:linear-gradient(180deg,rgba(79,209,255,.07),var(--panel));box-shadow:0 30px 80px -40px rgba(79,209,255,.5)}
-.tier .badge{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--a1);text-transform:uppercase;min-height:16px}
-.tier h3{font-size:22px;margin:8px 0 4px}
-.tier .target{font-size:15px;color:var(--muted);min-height:48px}
-.tier .target b{color:var(--text);font-size:30px;display:block;letter-spacing:-.02em}
-.tier .price{margin:18px 0;padding:12px 14px;border-radius:12px;border:1px dashed var(--line2);font-size:14px;color:var(--muted)}
-.tier ul{list-style:none;display:grid;gap:10px;font-size:14.5px;color:var(--muted);margin-bottom:24px;flex:1}
+footer{border-top:1px solid var(--line);padding:40px 0;font-size:14px;color:var(--dim);background:var(--bg2)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot img{height:17px;width:auto;display:block}
+.foot nav{display:flex;gap:22px}
+.foot a{color:var(--muted);text-decoration:none}
+.foot a:hover{color:#fff}
 
-.tier .btn{justify-content:center}
-
-/* faq */
-.faq{max-width:860px;margin:56px auto 0}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:24px 0;font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:20px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary .pl{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:transform .3s;color:var(--a1)}
-details[open] summary .pl{transform:rotate(45deg)}
-details p{color:var(--muted);padding:0 0 24px;max-width:760px}
-
-/* cta */
-.final{text-align:center;padding:140px 0;overflow:hidden}
-.final h2{font-size:clamp(38px,5.6vw,72px);max-width:900px;margin:18px auto}
-.final .hero-cta{justify-content:center}
-.ring{position:absolute;left:50%;top:50%;border:1px solid rgba(79,209,255,.12);border-radius:50%;transform:translate(-50%,-50%);animation:ringp 6s ease-out infinite}
-@keyframes ringp{0%{width:200px;height:200px;opacity:.9}100%{width:1400px;height:1400px;opacity:0}}
-
-footer{border-top:1px solid var(--line);padding:50px 0;color:var(--muted);font-size:14px}
-.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
-.foot nav{position:static;display:flex;gap:24px;border:0}
-
-
-/* buy / calculator */
-.calc{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line2);border-radius:24px;overflow:hidden;background:var(--panel)}
-.calc-l{padding:36px;border-right:1px solid var(--line)}
-.calc-r{padding:36px;background:radial-gradient(500px 260px at 100% 0%,rgba(82,113,255,.18),transparent 70%),var(--panel2)}
-.calc label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.calc .vol-now{font-size:clamp(44px,5vw,64px);font-weight:800;letter-spacing:-.04em;margin:10px 0 4px}
-.calc .vol-now small{font-size:18px;color:var(--muted);font-weight:500;letter-spacing:0}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--a1),var(--a2));outline:none;margin:26px 0 12px;opacity:.9}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--a2);cursor:pointer;box-shadow:0 0 0 6px rgba(82,113,255,.2)}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--a2);cursor:pointer}
-.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--dim)}
-.ticks span{cursor:pointer}.ticks span.on{color:var(--a1)}
-.calc-plan{margin-top:26px;font-size:15px;color:var(--muted)}
-.calc-plan b{color:var(--text)}
-.price-big{font-size:clamp(48px,5.4vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.price-big small{font-size:18px;color:var(--muted);font-weight:500;letter-spacing:0}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
-.kv div{padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(5,7,11,.4)}
-.kv b{display:block;font-size:20px;letter-spacing:-.01em}
-.kv span{font-size:13px;color:var(--muted)}
-.calc-r .btn{width:100%;justify-content:center;font-size:16.5px;padding:17px}
-.secure{font-size:13px;color:var(--dim);margin-top:12px;text-align:center}
-.tier .price{border:0;padding:0;margin:14px 0 4px;font-size:15px;color:var(--muted)}
-.tier .price b{font-size:34px;color:var(--text);letter-spacing:-.03em}
-.tier .emails{font-family:var(--mono);font-size:13px;color:var(--a1);margin-top:4px}
-.tier .res{margin:14px 0 18px;padding:14px;border-radius:12px;background:rgba(5,7,11,.45);border:1px solid var(--line);font-size:13.5px;color:var(--muted);display:grid;gap:6px}
-.tier .res b{color:var(--text)}
-.tier .ic{--icbg:#0d131d;width:60px;height:60px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;color:var(--a1);background:var(--icbg);border:1px solid var(--line2);transition:border-color .3s var(--ease),color .3s var(--ease)}
-.tier:hover .ic,.tier.sel .ic{border-color:rgba(79,209,255,.5)}
-.why3{margin-top:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
-.why3 .card p{margin-top:12px}
-.months{display:grid;gap:12px;margin-top:20px}
-.months div{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:start;font-size:14.5px;color:var(--muted)}
-.months b{font-family:var(--mono);font-size:12px;color:var(--a1);letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
-.after{counter-reset:a;display:grid;gap:14px;margin-top:20px;list-style:none}
-.after li{counter-increment:a;display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:14.5px;color:var(--muted)}
-.after li::before{content:counter(a);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(79,209,255,.1);border:1px solid rgba(79,209,255,.3);color:var(--a1);font-family:var(--mono);font-size:12px}
-.after li b{color:var(--text)}
-.truth{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
-.truth .card h3{display:flex;gap:10px;align-items:center}
-.truth .card h3 i{font-style:normal;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:rgba(255,181,71,.1);color:var(--warn);border:1px solid rgba(255,181,71,.3)}
-@media (max-width:1020px){.calc,.why3{grid-template-columns:1fr}.calc-l{border-right:0;border-bottom:1px solid var(--line)}}
-@media (max-width:760px){.truth{grid-template-columns:1fr}.kv{grid-template-columns:1fr 1fr}}
-
-
-/* browser surfaces */
-::selection{background:rgba(79,209,255,.32);color:#fff}
-html{scrollbar-color:#2a3242 #05070b}
-::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#05070b}::-webkit-scrollbar-thumb{background:#232a38;border-radius:10px;border:2px solid #05070b}::-webkit-scrollbar-thumb:hover{background:#323b4e}
-input,select,textarea{caret-color:var(--a1)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:8px}
-.btn:active{transform:translateY(0) scale(.98);transition-duration:.1s}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
-input[type=range]::-webkit-slider-thumb{transition:transform .15s var(--ease)}
-.logo-img{height:22px;width:auto;display:block}
-
-/* hero engine: scan, send, book */
-.c-row{position:relative;overflow:hidden}
-.c-row::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:40%;background:linear-gradient(90deg,transparent,rgba(79,209,255,.16),transparent);opacity:0;pointer-events:none}
-.c-row.scan::after{animation:scan 1.3s var(--ease) forwards}
-@keyframes scan{0%{left:-40%;opacity:1}100%{left:110%;opacity:0}}
-.email{transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
-.email.sent{transform:scale(.985);border-color:rgba(79,209,255,.45);box-shadow:0 0 0 1px rgba(79,209,255,.15),0 18px 40px -24px rgba(79,209,255,.6)}
-.cal{margin-top:12px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-.cal-h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-bottom:10px}
-.cal-h b{color:var(--ok);font-weight:600;font-variant-numeric:tabular-nums}
-.cal-g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.cal-d{display:grid;gap:5px}
-.cal-d span{font-size:10.5px;color:var(--dim);text-align:center;letter-spacing:.04em}
-.slot{height:14px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid var(--line);position:relative;overflow:hidden}
-.slot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ok),#2bc48e);clip-path:inset(0 100% 0 0);transition:clip-path .6s var(--ease)}
-.slot.fill::after{clip-path:inset(0 0 0 0)}
-.slot.fill{border-color:rgba(62,230,168,.5);box-shadow:0 0 14px -4px rgba(62,230,168,.7)}
-.fly{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--a1);box-shadow:0 0 18px 4px rgba(79,209,255,.6);pointer-events:none;z-index:5;left:0;top:0}
-
-/* audit gate */
-.gate{margin-top:46px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:24px;overflow:hidden;background:var(--panel)}
-.gate form{padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
-.gate label{display:block;font-size:13.5px;color:var(--muted)}
-.gate label span{display:block;color:var(--text);font-weight:500;margin-bottom:6px;font-size:14px}
-.gate .full{grid-column:1/-1}
-.gate input,.gate select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#0a0f17;color:var(--text);font:inherit;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
-.gate input:focus,.gate select:focus{border-color:var(--a1);box-shadow:0 0 0 4px rgba(79,209,255,.12)}
-.gate .btn{width:100%;justify-content:center;border:0;cursor:pointer;font-family:inherit}
-.gate-side{padding:34px;background:radial-gradient(500px 260px at 100% 0%,rgba(82,113,255,.18),transparent 70%),var(--panel2);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.gate-side h3{font-size:22px}
-.gate-side p{color:var(--muted);font-size:15px}
-.gate-list{list-style:none;display:grid;gap:12px;margin-top:6px}
-.gate-list li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14.5px;color:var(--muted)}
-.gate-list li svg{color:var(--a1);margin-top:3px}
-.result{display:none}
-.gate.done .gate-intro{display:none}.gate.done .result{display:flex;flex-direction:column;gap:12px}
-.check{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(5,7,11,.45);font-size:14.5px;color:var(--muted);opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.check.on{opacity:1;transform:none}
-.check b{color:var(--text)}
-.check i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px}
-.check i.g{background:rgba(62,230,168,.15);color:var(--ok)}.check i.w{background:rgba(255,181,71,.15);color:var(--warn)}.check i.r{background:rgba(255,94,94,.15);color:#ff7b7b}
-.verdict-big{font-size:28px;font-weight:800;letter-spacing:-.02em}
-.err{color:#ff8f8f;font-size:13.5px;min-height:18px}
-.priced[hidden]{display:none}
-.priced.reveal{animation:wipe .9s var(--ease) both}
-@keyframes wipe{from{clip-path:inset(0 0 100% 0);opacity:.2;filter:blur(8px)}to{clip-path:inset(0 0 0 0);opacity:1;filter:none}}
-.tier{transition:border-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}
-.tier.sel{border-color:rgba(79,209,255,.7);box-shadow:0 0 0 1px rgba(79,209,255,.25),0 30px 70px -40px rgba(79,209,255,.7);transform:translateY(-4px)}
-.welcome-back{font-size:14px;color:var(--muted);text-align:center;margin-top:18px}
-.welcome-back a{color:var(--a1);cursor:pointer}
-@media (max-width:1020px){.gate{grid-template-columns:1fr}.gate-side{border-left:0;border-top:1px solid var(--line)}}
-@media (max-width:600px){.gate form{grid-template-columns:1fr}}
-
-
-/* results */
-.results{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
-.res-card{padding:28px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg2));display:flex;flex-direction:column;gap:14px}
-.res-num{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
-.res-what{color:var(--muted);font-size:15px}
-.res-quote{color:#cfd7e3;font-size:15.5px;line-height:1.6}
-.res-who{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.res-who b{color:var(--text);display:block}
-.res-empty{grid-column:1/-1;padding:34px;border-radius:20px;border:1px dashed var(--line2);color:var(--muted);text-align:center}
-.res-empty b{color:var(--text)}
-@media (max-width:1020px){.results{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.results{grid-template-columns:1fr}}
-
-
-/* included */
-.cincl{margin:6px 0 22px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(5,7,11,.4)}
-.cincl-h{display:block;font-size:13px;color:var(--text);font-weight:600;margin-bottom:10px}
-.cincl ul{list-style:none;display:grid;gap:8px;font-size:14px;color:var(--muted)}
-.cincl li{display:grid;grid-template-columns:18px 1fr;gap:8px}
-.cincl li::before,.tier li::before{content:"";width:9px;height:5px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg);margin:6px 0 0 3px}
-.tier li{display:grid;grid-template-columns:18px 1fr;gap:6px}
-.cincl-more{display:inline-block;margin-top:12px;font-size:13.5px;color:var(--a1);text-decoration:underline;text-underline-offset:3px}
-.incl-wrap{margin-top:56px}
-.incl-title{font-size:24px;margin-bottom:18px}
-.incl-scroll{overflow-x:auto;border:1px solid var(--line2);border-radius:20px;background:var(--panel)}
-table.incl{width:100%;border-collapse:collapse;min-width:760px;font-size:14.5px}
-.incl thead th{position:sticky;top:0;background:var(--panel2);text-align:center;padding:16px 12px;font-size:15px;color:var(--text);border-bottom:1px solid var(--line2)}
-.incl thead th small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px;font-variant-numeric:tabular-nums}
-.incl thead th.hotc{color:var(--a1)}
-.incl th[scope=row]{text-align:left;font-weight:500;color:#cfd7e3;padding:13px 18px;width:38%}
-.incl td{text-align:center;color:var(--text);padding:13px 10px;font-variant-numeric:tabular-nums;border-left:1px solid var(--line)}
-.incl tbody tr{border-top:1px solid var(--line)}
-.incl tr.grp th{text-align:left;padding:18px 18px 8px;font-size:12.5px;font-weight:700;color:var(--a1);background:rgba(79,209,255,.03)}
-.incl td:nth-child(4){background:rgba(79,209,255,.04)}
-.incl .yes{display:inline-block;width:11px;height:6px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg) translateY(-2px)}
-.incl .no{display:inline-block;width:12px;height:2px;background:var(--dim);font-size:0;vertical-align:middle}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* responsive */
-@media (max-width:1020px){
-  .hero-grid,.vol,.guar{grid-template-columns:1fr}
-  .console{max-width:560px}
-  .steps{grid-template-columns:repeat(3,1fr);row-gap:40px}.rail{display:none}
-  .tiers{grid-template-columns:1fr 1fr}
-  .needs{grid-template-columns:1fr 1fr}
-  .shield-wrap{margin:0 auto}
-}
-@media (max-width:760px){
-  section{padding:84px 0}
-  .nav-links,.nav-cta{display:none}.burger{display:block}
-  .mnav.open{display:flex;flex-direction:column;gap:18px;padding:20px 24px 28px;background:rgba(5,7,11,.96);border-bottom:1px solid var(--line)}
-  .grid3,.cmp,.tl,.fit,.tiers{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .diy-row{grid-template-columns:1fr}
-  .diy-row.head{display:none}
-  .diy-row .you::before{content:"On your own: ";color:var(--dim)}
-  .f-row{grid-template-columns:1fr 80px;gap:10px}.f-row .lab{grid-column:1/-1}
-  .guar{padding:36px 26px}
-  .toast{right:8px}
-  .vstats{grid-template-columns:1fr 1fr}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .check{opacity:1;transform:none}
-  html.js [data-reveal]{opacity:1;transform:none;filter:none}
-}
+@media(max-width:1020px){.hero{min-height:0;padding:128px 0 88px}.hero-grid{grid-template-columns:1fr;gap:64px}.toast{right:8px}.steps{grid-template-columns:1fr 1fr;row-gap:40px}.rail{display:none}.step{padding-top:0}.step .node{display:none}.split,.planbox{grid-template-columns:1fr;gap:40px}.planbox{padding:40px}.grid3{grid-template-columns:1fr 1fr}.wide{grid-column:span 2;grid-template-columns:1fr}}
+@media(max-width:720px){.nav .links{display:none}.nav .btn{margin-left:auto}.nav img{height:17px}.hero{padding:108px 0 64px}section{padding:88px 0}.wrap{padding:0 20px}.grid2,.cmp,.fit,.steps,.grid3{grid-template-columns:1fr}.wide{grid-column:auto}.stats{gap:22px}.stats b{font-size:24px}.planbox{padding:28px 22px;border-radius:22px}.book{grid-template-columns:1fr}.tbl td,.tbl th{padding:13px 14px}.card{padding:24px}.toast{position:relative;right:auto;bottom:auto;margin-top:12px}.console{animation:none}.hero-cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js [data-reveal]{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
-
-<nav id="nav">
+<header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="logo" aria-label="clientReady home"><img class="logo-img" src="logo.png" alt="clientReady" width="225" height="22"></a>
-    <div class="nav-links">
-      <a href="#how">How it works</a>
-      <a href="#emails">The emails</a>
-      <a href="#safe">Your domain</a>
-      <a href="#pricing">Free audit</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <a href="#pricing" class="btn btn-primary nav-cta">Get your free audit</a>
-    <button class="burger" id="burger" aria-label="Open menu">☰</button>
-  </div>
-  <div class="mnav" id="mnav">
-    <a href="#how">How it works</a><a href="#emails">The emails</a><a href="#safe">Your domain</a><a href="#pricing">Free audit</a><a href="#faq">FAQ</a>
-    <a href="#pricing" class="btn btn-primary">Get your free audit</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero" id="top">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="pill" data-reveal><span class="pulse"></span>Done-for-you outbound, built only for B2B</span>
-      <h1 data-reveal data-d="1">We write the emails.<br>You take the <span class="grad">meetings.</span></h1>
-      <p class="lead" data-reveal data-d="2">clientReady finds the decision makers you want to sell to, writes every one of them a personal email about their business, sends thousands of them a month from our own system, and puts qualified sales calls on your calendar. You never touch a single email.</p>
-      <div class="hero-cta" data-reveal data-d="3">
-        <a href="#pricing" class="btn btn-primary">Get your free audit <span class="arr">→</span></a>
-        <a href="#how" class="btn btn-ghost">See how it works</a>
-      </div>
-      <div class="hero-facts" data-reveal data-d="4">
-        <div><b>5K to 40K</b>personal emails a month</div>
-        <div><b>Free</b>outbound audit before you buy</div>
-        <div><b>0</b>risk to your main domain</div>
-      </div>
-    </div>
-
-    <div data-reveal data-d="2" style="position:relative">
-      <div class="console" aria-label="Example of the clientReady system writing a personalized email">
-        <div class="c-top">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <div class="c-title">clientready / writing</div>
-          <div class="c-live">LIVE</div>
-        </div>
-        <div class="c-row">
-          <div class="av" id="pAv">HM</div>
-          <div>
-            <div class="c-meta"><b id="pName">Dana Whitfield</b> · <span id="pRole">Managing Partner, Halden &amp; Marsh CPA</span></div>
-            <div class="signals" id="pSig"></div>
-          </div>
-        </div>
-        <div class="email">
-          <div class="subj">Subject: <b id="pSubj">second office in Conshohocken</b></div>
-          <div class="typed" id="typed"></div>
-        </div>
-        <div class="c-foot"><span id="cnt">#00001</span><div class="bar"><i id="prog"></i></div><span>this month</span></div>
-        <div class="cal" aria-hidden="true"><div class="cal-h"><span>Your calendar this week</span><b id="calN">0 booked</b></div><div class="cal-g" id="calG"></div></div>
-      </div>
-      <div class="toast" id="toast"><span class="ck">✓</span><div><b>Meeting booked</b><small id="tWhen">Thursday 10:30am · added to your calendar</small></div></div>
-    </div>
+    <a href="/" aria-label="clientReady home"><img src="logo.png" alt="clientReady" width="205" height="20"></a>
+    <nav class="links" aria-label="Main"><a href="#why">Why it works</a><a href="#how">The engine</a><a href="#emails">The emails</a><a href="#control">Your control</a><a href="#faq">Questions</a></nav>
+    <a class="btn btn-primary" href="/plan.html">Build my plan</a>
   </div>
 </header>
 
-<div class="marquee" aria-label="Industries we work with">
+<main>
+<section class="hero" id="top" aria-labelledby="h1">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="gridbg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill" data-reveal><span class="pulse" aria-hidden="true"></span>AI outbound engine, built only for B2B</span>
+      <h1 id="h1" data-reveal data-d="1">Your next clients are out there. We write to <span class="grad">every one</span> of them personally.</h1>
+      <p class="lead" data-reveal data-d="2">clientReady is done-for-you outbound. Our AI research agents study each decision maker in your market and write them a one-to-one email. We send thousands a month from a separate network built just for you, answer every reply, and book the interested ones straight onto your calendar.</p>
+      <div class="hero-cta" data-reveal data-d="3">
+        <a class="btn btn-primary btn-lg" href="/plan.html">Build my outbound plan <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#how">See the engine</a>
+      </div>
+      <p class="hero-note" data-reveal data-d="3">About 3 minutes. See how many emails your goal takes, a sample email our AI writes for your buyers, and the plan that fits.</p>
+      <div class="stats" data-reveal data-d="4">
+        <div><b>1:1</b>every email written for one person</div>
+        <div><b>0</b>cold emails from your main domain</div>
+        <div><b>100%</b>approved by you before anything sends</div>
+      </div>
+    </div>
+
+    <div class="stage-wrap" data-reveal data-d="2">
+      <div class="console" id="console" role="img" aria-label="Illustration: a prospect is researched, gets a personal email, replies, and a meeting lands on the calendar">
+        <div class="c-top"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><span class="c-title">clientready / engine</span><span class="c-ctl"><span class="c-live">LIVE</span><button type="button" class="pause" id="cPause" aria-pressed="false">Pause</button></span></div>
+        <div class="phases" aria-hidden="true"><div class="phase" id="ph1"><i></i>research</div><div class="phase" id="ph2"><i></i>write + send</div><div class="phase" id="ph3"><i></i>reply + book</div></div>
+        <div class="c-row"><div class="av" id="pAv">PS</div><div class="c-meta"><b id="pName">Priya Shah</b> · <span id="pRole">Owner, Smile Studio Dental</span><div class="signals" id="pSig"></div></div></div>
+        <div class="email"><div class="subj">Subject: <b id="pSubj">month-end at two offices</b></div><div class="typed" id="typed"></div><div class="sent" id="sent"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>sent from a warmed inbox, not your domain</div></div>
+        <div class="book"><div class="reply" id="reply"><small>reply · 2 hours later</small><span id="replyT"></span></div><div class="cal"><div class="cal-h"><span>your calendar</span><b id="calN"></b></div><div class="cal-g" id="calG"></div></div></div>
+        <p class="c-foot">Illustration. People and companies shown are made up. Real campaigns use verified people and real signals, with your approval.</p>
+      </div>
+      <div class="toast" id="toast" aria-hidden="true"><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b id="tWhen">Thu 10:00 · intro call</b><span>added to your calendar</span></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Who we write for">
   <div class="track">
-    <span>B2B SaaS</span><span>Marketing agencies</span><span>IT services</span><span>Accounting firms</span><span>Law firms</span><span>Consulting</span><span>Recruiting firms</span><span>Commercial services</span><span>Software development</span><span>Manufacturing suppliers</span>
-    <span>B2B SaaS</span><span>Marketing agencies</span><span>IT services</span><span>Accounting firms</span><span>Law firms</span><span>Consulting</span><span>Recruiting firms</span><span>Commercial services</span><span>Software development</span><span>Manufacturing suppliers</span>
+    <span class="lbl">Built for B2B teams in</span><span>IT services</span><span>Accounting firms</span><span>Marketing agencies</span><span>B2B SaaS</span><span>Consulting</span><span>Recruiting firms</span><span>Commercial services</span><span>Software development</span><span>Manufacturing suppliers</span>
+    <span class="lbl" aria-hidden="true">Built for B2B teams in</span><span aria-hidden="true">IT services</span><span aria-hidden="true">Accounting firms</span><span aria-hidden="true">Marketing agencies</span><span aria-hidden="true">B2B SaaS</span><span aria-hidden="true">Consulting</span><span aria-hidden="true">Recruiting firms</span><span aria-hidden="true">Commercial services</span><span aria-hidden="true">Software development</span><span aria-hidden="true">Manufacturing suppliers</span>
   </div>
 </div>
 
-<!-- PROBLEM -->
-<section>
-  <div class="wrap">
-    <h2 data-reveal data-d="1">Your best months shouldn't<br>depend on who refers you.</h2>
-    <p class="lead" data-reveal data-d="2">Most B2B companies grow on referrals and hope. It works until it doesn't, and there is no dial to turn it up when you want to grow. The usual fixes cost more than they bring in.</p>
-    <div class="grid3">
-      <div class="card" data-reveal data-d="1">
-        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>Referrals can't be scheduled</h3>
-        <p>Great clients come from them, but you can't predict next month or plan hiring around them.</p>
-      </div>
-      <div class="card" data-reveal data-d="2">
-        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h3>Hiring a sales rep is slow</h3>
-        <p>Months to find, months to ramp, a big salary either way, and you start over the day they leave.</p>
-      </div>
-      <div class="card" data-reveal data-d="3">
-        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 20V9"/></svg></div>
-        <h3>Generic cold email gets ignored</h3>
-        <p>Your buyers get the same template ten times a day. They can spot it in one line and delete it.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW -->
-<section id="how" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap center">
-    <h2 data-reveal data-d="1">One system. Six jobs.<br><span class="grad">All of them ours.</span></h2>
-    <p class="lead" data-reveal data-d="2">You approve who we target and how we sound. Everything else runs inside the clientReady system, every day, without you.</p>
-    <div class="engine" data-reveal data-d="3">
-      <div class="rail"><i></i></div>
-      <div class="steps" id="steps">
-        <div class="step"><div class="node"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><div class="n">01</div><h3>Find</h3><p>The exact decision makers who match your ideal client. Verified, not bought.</p></div>
-        <div class="step"><div class="node"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><div class="n">02</div><h3>Research</h3><p>Our system studies each company for the details that make an email worth answering.</p></div>
-        <div class="step"><div class="node"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><div class="n">03</div><h3>Write</h3><p>AI writes a personal email to every single person, in your voice. No templates.</p></div>
-        <div class="step"><div class="node"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></div><div class="n">04</div><h3>Send</h3><p>Thousands a month from our own sending network, kept apart from your real inbox.</p></div>
-        <div class="step"><div class="node"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div class="n">05</div><h3>Book</h3><p>We answer interested replies fast and put the meeting straight on your calendar.</p></div>
-        <div class="step"><div class="node"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg></div><div class="n">06</div><h3>Show up</h3><p>Reminders and your intro video go out, so prospects arrive warm and on time.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EMAILS -->
-<section id="emails">
-  <div class="wrap">
-    <div class="center">
-      <h2 data-reveal data-d="1">Every email is about <span class="grad">their</span> business.</h2>
-      <p class="lead" data-reveal data-d="2">Your buyers can tell a mass email in one line. Ours read like you took ten minutes to look them up, because our system did, for every single person.</p>
-    </div>
-    <div class="cmp">
-      <div class="mail bad" data-reveal data-d="1">
-        <span class="tag">What everyone else sends</span>
-        <div class="from">To: managing.partner@firm.com</div>
-        <div class="s">Quick question, <code>{first_name}</code></div>
-        <div class="b">Hi <code>{first_name}</code>, I hope this email finds you well. We help companies like <code>{company}</code> grow their revenue with proven solutions. Do you have 15 minutes this week for a quick call?</div>
-        <div class="verdict">✕ <span>Same email to 5,000 people. <b>Deleted in two seconds.</b></span></div>
-      </div>
-      <div class="mail good" data-reveal data-d="2">
-        <span class="tag">What clientReady sends</span>
-        <div class="from">To: Dana Whitfield, Halden &amp; Marsh CPA</div>
-        <div class="s">second office in Conshohocken</div>
-        <div class="b">Hi Dana, saw <mark>Halden &amp; Marsh just opened a second office in Conshohocken</mark>. Usually when a firm adds a location, <mark>the partners end up doing new-client intake themselves</mark> right when they have the least time for it. We take that whole part off a partner's plate. Worth a short look before tax season?</div>
-        <div class="verdict">✓ <span>Written for one person, about one firm. <b>That's why people reply.</b></span></div>
-      </div>
-    </div>
-    <p class="note" data-reveal>Example for illustration. Names and companies are made up.</p>
-  </div>
-</section>
-
-<!-- RESULTS -->
-<section id="results">
-  <div class="wrap">
-    <h2 data-reveal>Results from our clients.</h2>
-    <p class="lead" data-reveal data-d="1">Real companies, real numbers, shared with their permission.</p>
-    <div class="results" id="resultsGrid"></div>
-  </div>
-</section>
-
-<!-- VOLUME + SAFE -->
-<section id="safe" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap vol">
-    <div>
-      <div class="big grad" data-reveal data-d="1">Up to <span data-count="40000">0</span></div>
-      <h2 data-reveal data-d="2" style="font-size:clamp(28px,3.4vw,40px)">personal emails a month.<br>None from your main domain.</h2>
-      <p class="lead" data-reveal data-d="3">We send at a volume one person could never write by hand, from a separate sending network we build and look after for you. Your real email address, your website and your reputation stay completely out of it.</p>
-      <div class="vstats">
-        <div class="vstat" data-reveal data-d="1"><b><span data-count="13300">0</span></b><span>new decision makers a month on our biggest plan</span></div>
-        <div class="vstat" data-reveal data-d="2"><b>Weeks</b><span>of warm-up before a single cold email goes out</span></div>
-        <div class="vstat" data-reveal data-d="3"><b>Daily</b><span>health checks so emails land in the inbox</span></div>
-        <div class="vstat" data-reveal data-d="4"><b>Every</b><span>email includes a clear way to opt out</span></div>
-      </div>
-    </div>
-    <div class="shield-wrap" data-reveal data-d="2" aria-label="Diagram: your main domain is kept separate from the clientReady sending network">
-      <svg viewBox="0 0 520 520" fill="none">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fd1ff"/><stop offset="1" stop-color="#8a7dff"/></linearGradient>
-          <radialGradient id="glow"><stop offset="0" stop-color="#4fd1ff" stop-opacity=".35"/><stop offset="1" stop-color="#4fd1ff" stop-opacity="0"/></radialGradient>
-        </defs>
-        <circle cx="260" cy="260" r="200" fill="url(#glow)"/>
-        <g class="orbit">
-          <circle cx="260" cy="260" r="210" stroke="rgba(255,255,255,.06)" stroke-dasharray="2 8"/>
-          <circle cx="260" cy="50" r="5" fill="#8a7dff"/><circle cx="470" cy="260" r="4" fill="#4fd1ff"/><circle cx="110" cy="410" r="4" fill="#4fd1ff"/>
-        </g>
-        <!-- sending network hub -->
-        <circle cx="260" cy="260" r="62" fill="#0e131c" stroke="url(#g1)" stroke-width="2"/>
-        <text x="260" y="254" text-anchor="middle" fill="#e9eef6" font-family="Inter,Arial" font-size="15" font-weight="700">clientReady</text>
-        <text x="260" y="274" text-anchor="middle" fill="#8a95a8" font-family="Inter,Arial" font-size="12">sending network</text>
-        <!-- flows out to inboxes -->
-        <g stroke="url(#g1)" stroke-width="1.6">
-          <path class="flow" d="M316 232 L430 150"/><path class="flow" d="M322 262 L452 262"/><path class="flow" d="M316 292 L430 372"/>
-          <path class="flow" d="M260 198 L260 92"/><path class="flow" d="M260 322 L260 430"/>
-        </g>
-        <g font-family="Inter,Arial" font-size="11" fill="#8a95a8">
-          <rect x="420" y="126" width="74" height="40" rx="10" fill="#121927" stroke="rgba(255,255,255,.1)"/><text x="457" y="151" text-anchor="middle">✉ buyer</text>
-          <rect x="446" y="242" width="66" height="40" rx="10" fill="#121927" stroke="rgba(255,255,255,.1)"/><text x="479" y="267" text-anchor="middle">✉ buyer</text>
-          <rect x="420" y="356" width="74" height="40" rx="10" fill="#121927" stroke="rgba(255,255,255,.1)"/><text x="457" y="381" text-anchor="middle">✉ buyer</text>
-          <rect x="223" y="56" width="74" height="40" rx="10" fill="#121927" stroke="rgba(255,255,255,.1)"/><text x="260" y="81" text-anchor="middle">✉ buyer</text>
-          <rect x="223" y="426" width="74" height="40" rx="10" fill="#121927" stroke="rgba(255,255,255,.1)"/><text x="260" y="451" text-anchor="middle">✉ buyer</text>
-        </g>
-        <!-- your main domain, separated -->
-        <line x1="150" y1="120" x2="150" y2="400" stroke="rgba(62,230,168,.35)" stroke-width="2" stroke-dasharray="4 6"/>
-        <rect x="18" y="214" width="118" height="92" rx="16" fill="#0f1a17" stroke="rgba(62,230,168,.5)"/>
-        <path d="M77 232 l18 7 v12 c0 11-8 18-18 22 c-10-4-18-11-18-22 v-12 z" fill="none" stroke="#3ee6a8" stroke-width="2"/>
-        <path d="M70 250 l5 5 l10-10" stroke="#3ee6a8" stroke-width="2"/>
-        <text x="77" y="290" text-anchor="middle" fill="#e9eef6" font-family="Inter,Arial" font-size="12" font-weight="600">your main domain</text>
-        <text x="150" y="112" text-anchor="middle" fill="#3ee6a8" font-family="Inter,Arial" font-size="11">never touched</text>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- WHY US vs DIY -->
 <section id="why">
   <div class="wrap">
-    <h2 data-reveal data-d="1">You could try this yourself.<br>Here's what that really takes.</h2>
-    <p class="lead" data-reveal data-d="2">Sending a few emails is easy. Sending thousands of personal ones every month that land in the inbox, get replies and turn into meetings is a full-time system with a lot of moving parts. We already built it.</p>
-    <div class="diy" data-reveal data-d="3">
-      <div class="diy-row head"><div>The job</div><div class="you">On your own</div><div class="us">With clientReady</div></div>
-      <div class="diy-row"><div class="k">Finding the right buyers</div><div class="you">Buy lists, clean them, hope the emails are real</div><div class="us">Verified decision makers who match your ideal client</div></div>
-      <div class="diy-row"><div class="k">Personalizing every email</div><div class="you">Hours of research per person, or templates nobody reads</div><div class="us">Every email written about that one business, at scale</div></div>
-      <div class="diy-row"><div class="k">Sending thousands safely</div><div class="you">Learn the technical setup, risk landing in spam or burning your domain</div><div class="us">Our sending network, set up, warmed and watched daily</div></div>
-      <div class="diy-row"><div class="k">Handling replies</div><div class="you">Someone checking inboxes all day so hot leads don't go cold</div><div class="us">Fast replies and meetings booked for you</div></div>
-      <div class="diy-row"><div class="k">Getting people to show up</div><div class="you">Chasing no-shows and rescheduling by hand</div><div class="us">Reminders and your intro video, sent automatically</div></div>
-      <div class="diy-row"><div class="k">Getting better every week</div><div class="you">Guessing what's working</div><div class="us">We test, measure and improve it, and report the numbers to you</div></div>
-      <div class="diy-row"><div class="k">Time to working results</div><div class="you">Months of trial and error, plus tools and data bills</div><div class="us">Live in about 3 weeks, full speed by month 3</div></div>
+    <span class="eyebrow" data-reveal>Why cold email fails</span>
+    <h2 data-reveal data-d="1">Most outbound breaks in<br>four <span class="grad">fixable</span> places.</h2>
+    <p class="lead" data-reveal data-d="2">Every part of the clientReady engine exists to fix one of them.</p>
+    <div class="grid2">
+      <div class="card" data-reveal data-d="1"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>The same email to five thousand people</h3><p>Buyers spot a template in one line, and they hold it against you.</p><div class="stat grad">73%</div><p class="src">of B2B buyers actively avoid suppliers who send irrelevant outreach. Gartner, 2025 B2B buyer survey.</p></div>
+      <div class="card" data-reveal data-d="2"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Sent from your real domain</h3><p>One bad week of spam complaints and your everyday email, the invoices and the proposals, starts landing in junk. Google, Yahoo and Microsoft now enforce their sender rules hard.</p></div>
+      <div class="card" data-reveal data-d="1"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 8h5"/></svg></div><h3>Lists full of people who left</h3><p>Every bounce chips away at your sender reputation and wastes a send.</p><div class="stat grad">22 to 30%</div><p class="src">of business contact data goes stale every year.</p></div>
+      <div class="card" data-reveal data-d="2"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Replies that sit for a day</h3><p>An interested prospect is interested right now. Answer tomorrow and the meeting goes to whoever answered first, or to nobody.</p></div>
     </div>
   </div>
 </section>
 
-<!-- TIMELINE -->
-<section id="timeline" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="how" class="how-bg">
   <div class="wrap">
-    <h2 data-reveal data-d="1">Honest timing.<br>No overnight promises.</h2>
-    <p class="lead" data-reveal data-d="2">Anyone promising a full calendar in your first week is about to burn a domain. We build it properly, then turn it up. This is the same on every plan.</p>
-    <div class="tl">
-      <div class="card" data-reveal data-d="1"><div class="when">Month 1</div><h3>Build and warm up</h3><p>We build your sending network, your buyer list and your emails, and you approve them. Sending starts in week 4.</p><div class="meter"><i data-w="15"></i></div><div class="meter-l"><span>Meetings</span><span>first handful</span></div></div>
-      <div class="card" data-reveal data-d="2"><div class="when">Month 2</div><h3>Ramp up</h3><p>Volume climbs toward your plan's full amount and we sharpen the emails based on who's replying and why.</p><div class="meter"><i data-w="60"></i></div><div class="meter-l"><span>Meetings</span><span>about half your range</span></div></div>
-      <div class="card" data-reveal data-d="3"><div class="when">Month 3 on</div><h3>Full speed</h3><p>Your full email volume and your plan's full meeting range, every month. This is where your monthly target starts.</p><div class="meter"><i data-w="100"></i></div><div class="meter-l"><span>Meetings</span><span>your full range</span></div></div>
+    <span class="eyebrow" data-reveal>The engine</span>
+    <h2 data-reveal data-d="1">Four AI systems.<br>One number: <span class="grad">shown meetings.</span></h2>
+    <p class="lead" data-reveal data-d="2">They run for you every day. You approve who we target and how we sound. We measure everything by meetings that actually happen with people who fit.</p>
+    <div class="rail" aria-hidden="true"></div>
+    <div class="steps">
+      <div class="step" data-reveal data-d="1"><span class="node" aria-hidden="true"></span><span class="num">01 / RESEARCH</span><h3>AI research agents map your market</h3><p>We build your list from verified data. Then our agents read each company's site, news and job posts to find a real reason to reach out now.</p><div class="tags"><span>multi-source enrichment</span><span>email verification</span><span>buying-signal detection</span></div></div>
+      <div class="step" data-reveal data-d="2"><span class="node" aria-hidden="true"></span><span class="num">02 / WRITE</span><h3>Every email written for one person</h3><p>Our language models draft a first line about that person's business, in your voice, using only true proof you gave us. A person reviews it. You approve the style first.</p><div class="tags"><span>1:1 first lines</span><span>segment angles</span><span>human review</span></div></div>
+      <div class="step" data-reveal data-d="3"><span class="node" aria-hidden="true"></span><span class="num">03 / SEND</span><h3>A separate network, warmed and watched</h3><p>Dedicated domains and inboxes, fully authenticated, warmed for weeks and monitored daily. Your main domain never sends a single cold email.</p><div class="tags"><span>SPF · DKIM · DMARC</span><span>inbox rotation</span><span>daily health checks</span></div></div>
+      <div class="step" data-reveal data-d="4"><span class="node" aria-hidden="true"></span><span class="num">04 / BOOK</span><h3>Replies answered, meetings booked</h3><p>Interested replies get a fast, human answer and a time on your calendar, with reminders so they show. Every number lives in your client portal.</p><div class="tags"><span>fast reply handling</span><span>booking + reminders</span><span>weekly numbers</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- MATH -->
-<section id="math">
+<section id="emails">
   <div class="wrap">
-    <h2 data-reveal data-d="1">Here's exactly how 20,000 emails<br>turn into <span class="grad">20 to 50 meetings.</span></h2>
-    <p class="lead" data-reveal data-d="2">This is the Scale plan at full speed. The low number is a slower month or a harder market. The high number is a strong offer landing well. Every other plan scales the same way.</p>
-    <div class="funnel" id="funnel">
-      <div class="f-row" data-reveal><div class="lab"><b>Emails sent</b>personal, one by one</div><div class="f-bar"><i data-w="100"></i></div><div class="val">20,000</div></div>
-      <div class="f-row" data-reveal data-d="1"><div class="lab"><b>Decision makers reached</b>3 emails each</div><div class="f-bar"><i data-w="58"></i></div><div class="val">6,700</div></div>
-      <div class="f-row" data-reveal data-d="2"><div class="lab"><b>Say they're interested</b>1 in 150 to 1 in 60</div><div class="f-bar"><i data-w="24"></i></div><div class="val">45 to 110</div></div>
-      <div class="f-row" data-reveal data-d="3"><div class="lab"><b>Meetings booked</b>we reply fast</div><div class="f-bar"><i data-w="17"></i></div><div class="val">27 to 67</div></div>
-      <div class="f-row last" data-reveal data-d="4"><div class="lab"><b>Meetings that show up</b>thanks to reminders</div><div class="f-bar"><i data-w="13"></i></div><div class="val">20 to 50</div></div>
+    <span class="eyebrow" data-reveal>The emails</span>
+    <h2 data-reveal data-d="1">What one-to-one<br>actually looks like.</h2>
+    <p class="lead" data-reveal data-d="2">The difference is the first line. One is about you. The other is about them, and it's true.</p>
+    <div class="cmp">
+      <div class="mail bad" data-reveal data-d="1"><div class="mail-top"><b>The template everyone sends</b><span class="tag bad">ignored</span></div>
+        <div class="mail-body">Hi <mark>{first_name}</mark>,
+
+I hope this email finds you well. We help companies like <mark>{company}</mark> grow revenue with proven, cutting-edge solutions.
+
+Do you have 15 minutes this week for a quick call?</div>
+        <ul class="mail-notes"><li>Could be sent to anyone, so it reads like it was</li><li>Asks for time before giving a reason</li><li>Usually sent from the company's own domain</li></ul></div>
+      <div class="mail good" data-reveal data-d="2"><div class="mail-top"><b>What our AI writes, you approve</b><span class="tag good">built to get replies</span></div>
+        <div class="mail-body">Hi Marcus,
+
+<mark>Saw Brightway is hiring a second office manager after the Media expansion. That usually means billing is already stretched across two front desks.</mark>
+
+We set up billing for multi-location dental groups. One 3-office group cut claim denials by a third in two months.
+
+Worth a look before the new hire starts?</div>
+        <ul class="mail-notes"><li>First line found by AI research, true and specific</li><li>One real result, no buzzwords, under 90 words</li><li>Sent from your warmed network, not your domain</li></ul></div>
+    </div>
+    <p class="fine">Both emails are illustrations. Your emails are written from your offer, your proof and your buyers.</p>
+  </div>
+</section>
+
+<section id="inhouse" style="padding-top:24px">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow" data-reveal>In-house vs. clientReady</span>
+      <h2 data-reveal data-d="1">Why not just build this yourself?</h2>
+      <p class="lead" data-reveal data-d="2">You can. It's a real system with a lot of moving parts, and most teams find out the hard way which one breaks first.</p>
+      <p class="lead" style="margin-top:16px" data-reveal data-d="2">We run every part of it for you, for less than the cost of one sales development rep, and you skip the months of setup and testing.</p>
+      <div style="margin-top:30px" data-reveal data-d="3"><a class="btn btn-primary" href="/plan.html">See what your goal takes</a></div>
+    </div>
+    <div data-reveal data-d="2">
+      <div class="tblwrap"><table class="tbl">
+        <thead><tr><th scope="col">The part</th><th scope="col">What it takes to do well</th></tr></thead>
+        <tbody>
+          <tr><td>A list worth emailing</td><td>Data subscriptions, verification, catch-all handling and a monthly refresh as people change jobs.</td></tr>
+          <tr><td>Research per prospect</td><td>A few minutes each to find a real reason to write. Thousands of prospects a month.</td></tr>
+          <tr><td>Sending infrastructure</td><td>Domains, inboxes, DNS records, weeks of warm-up, and replacing domains as they wear out.</td></tr>
+          <tr><td>Emails people answer</td><td>Different angles for each segment, tested and rewritten as results come in.</td></tr>
+          <tr><td>Fast reply handling</td><td>Answering interested replies quickly, booking times and sending reminders, every business day.</td></tr>
+          <tr><td>Someone to run it</td><td>An SDR costs about $80,000 a year in on-target pay and takes about 3 months to ramp.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine">SDR figures: The Bridge Group 2025 SDR Metrics report, as reported. Sending rules: Google, Yahoo and Microsoft sender requirements.</p>
     </div>
   </div>
 </section>
 
-<!-- TRUTH -->
-<section id="truth" style="padding-top:20px">
+<section id="control" style="padding-top:64px">
   <div class="wrap">
-    <h2 data-reveal data-d="1">What we can promise,<br>and what nobody can.</h2>
-    <p class="lead" data-reveal data-d="2">You're about to spend real money, so here's the part most agencies leave out.</p>
-    <div class="truth">
-      <div class="card" data-reveal data-d="1"><h3><i>!</i>Month one is mostly building</h3><p>New sending inboxes need about three weeks of warm-up before cold email can go out safely. Expect a handful of meetings at most in your first month. That's normal, and it's why there's a 3-month minimum.</p></div>
-      <div class="card" data-reveal data-d="2"><h3><i>!</i>Your offer matters</h3><p>We can put your message in front of the right people, personally, at volume. If the offer itself isn't something buyers want, more emails won't fix that. We'll tell you on day one if we think it needs work.</p></div>
-      <div class="card" data-reveal data-d="3"><h3><i>!</i>We book meetings, you close deals</h3><p>We aim every meeting at people who match the profile you approve. We can't promise they buy. How you run the call and follow up is what turns a meeting into a client.</p></div>
-      <div class="card" data-reveal data-d="4"><h3><i>!</i>Not every meeting will be perfect</h3><p>Some people who say yes won't be ready to buy. Anyone who doesn't fit the profile you approved doesn't count toward your numbers, and you can flag them within 48 hours.</p></div>
+    <span class="eyebrow" data-reveal>Your control</span>
+    <h2 data-reveal data-d="1">AI does the heavy lifting.<br>You make the calls.</h2>
+    <p class="lead" data-reveal data-d="2">People review what matters, and you see everything.</p>
+    <div class="grid3">
+      <div class="card" data-reveal data-d="1"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><h3>You approve first</h3><p>Your target list and your sample emails come to you before a single email goes out.</p></div>
+      <div class="card" data-reveal data-d="2"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Your domain stays clean</h3><p>Everything sends from a separate network we build and manage. Your inbox works exactly like it does today.</p></div>
+      <div class="card" data-reveal data-d="3"><div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>You see every number</h3><p>A private client portal with every meeting, every approval and your weekly numbers.</p></div>
+      <div class="card wide" data-reveal data-d="2"><div><h3>Targets, not guarantees</h3><p>Your plan sets a monthly target of shown meetings from your own numbers. If a month comes in under it, we show you exactly why and what we're changing.</p></div>
+        <ul class="checks" aria-label="What counts as a shown meeting">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A real person who matches the profile you approved</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Who replied with interest and booked a time</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>And actually joined the call. Not a fit? Tell us within 48 hours.</span></li>
+        </ul></div>
     </div>
   </div>
 </section>
 
-<!-- TARGETS -->
-<section style="padding-top:20px">
+<section id="fit" style="padding-top:64px">
   <div class="wrap">
-    <div class="guar" data-reveal>
-      <div>
-        <h2>Every plan has a clear monthly target.</h2>
-        <p class="lead">From month 3, each plan works toward a set number of meetings that actually show up. You see your progress against it every week. If a month comes in under target, we tell you why and what we're changing. We only count meetings with people who match the profile you approved.</p>
-      </div>
-      <div class="glist">
-        <div><b>Launch:</b> 5 to 12 shown meetings a month</div>
-        <div><b>Growth:</b> 10 to 25 shown meetings a month</div>
-        <div><b>Scale:</b> 20 to 50 shown meetings a month</div>
-        <div><b>Dominate:</b> 40 to 100 shown meetings a month</div>
-        <div><b>Your part:</b> approvals within 2 business days, open calendar slots, and someone on every call.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FIT -->
-<section id="fit">
-  <div class="wrap">
-    <h2 data-reveal data-d="1">Built for B2B. Only B2B.</h2>
-    <p class="lead" data-reveal data-d="2">We email businesses, about business, on behalf of businesses. If that's you, here's how to tell if we're a fit.</p>
+    <span class="eyebrow" data-reveal>Fit check</span>
+    <h2 data-reveal data-d="1">Is this for you?</h2>
     <div class="fit">
-      <div class="card" data-reveal data-d="1"><h3>A great fit if you</h3><ul>
-        <li>Sell to other businesses, with a clear decision maker</li>
-        <li>Have a proven offer and at least a couple of real results</li>
-        <li>Close deals worth a few thousand dollars or more</li>
-        <li>Have someone ready to take the extra sales calls</li>
+      <div class="card yes" data-reveal data-d="1"><h3>A good fit if you</h3><ul>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sell to other businesses</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Win clients worth a few thousand dollars or more in their first year</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Close well once you're on a call with the right person</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Can take new sales calls every week</li>
       </ul></div>
       <div class="card no" data-reveal data-d="2"><h3>Not a fit if you</h3><ul>
-        <li>Sell to consumers or households</li>
-        <li>Are still figuring out what you sell or who buys it</li>
-        <li>Need customers tomorrow and can't wait for a proper build</li>
-        <li>Won't have anyone available to take the meetings</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Sell mainly to consumers</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Need meetings this week (warm-up alone takes about three)</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Want guaranteed numbers before anyone has seen your market</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Sell into a tiny market that would run out of people in weeks</li>
       </ul></div>
     </div>
-    <h3 data-reveal style="margin-top:56px">What we need from you</h3>
-    <div class="needs">
-      <div class="need" data-reveal data-d="1"><b>Your ideal client</b><span>Industry, size, location and titles</span></div>
-      <div class="need" data-reveal data-d="2"><b>Real results</b><span>2 or more we can mention</span></div>
-      <div class="need" data-reveal data-d="3"><b>Calendar space</b><span>Enough open slots for your plan</span></div>
-      <div class="need" data-reveal data-d="4"><b>About an hour</b><span>In week one, then just take the calls</span></div>
-    </div>
   </div>
 </section>
 
-<!-- PRICING -->
-<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="plan" style="padding-top:64px">
   <div class="wrap">
-    <div class="center">
-      <h2 data-reveal data-d="1" id="prHead">Get your free outbound audit first.</h2>
-      <p class="lead" data-reveal data-d="2" id="prLead">Six quick questions. We'll tell you whether outbound email will work for your business, what to realistically expect, and which plan fits. Your pricing opens right after.</p>
-    </div>
-
-    <div class="gate" id="gate" data-reveal data-d="2">
-      <form id="auditForm" novalidate>
-        <label class="full"><span>Work email</span><input type="email" name="email" autocomplete="email" required placeholder="you@company.com"></label>
-        <label class="full"><span>Company website</span><input type="text" name="website" autocomplete="url" required placeholder="yourcompany.com"></label>
-        <label><span>Who do you sell to?</span>
-          <select name="sell" required><option value="">Choose one</option><option value="services">Businesses: professional services</option><option value="agency">Businesses: agency or marketing</option><option value="saas">Businesses: SaaS or software</option><option value="it">Businesses: IT or tech services</option><option value="other">Businesses: something else</option><option value="consumer">Consumers or households</option></select></label>
-        <label><span>Average first deal size</span>
-          <select name="deal" required><option value="">Choose a range</option><option value="1">Under $2,000</option><option value="2">$2,000 to $5,000</option><option value="3">$5,000 to $15,000</option><option value="4">$15,000 to $50,000</option><option value="5">$50,000+</option></select></label>
-        <label><span>Sales meetings you take now</span>
-          <select name="now" required><option value="">Per month</option><option>0 to 5</option><option>5 to 15</option><option>15 to 30</option><option>30+</option></select></label>
-        <label><span>Meetings you want</span>
-          <select name="want" required><option value="">Per month</option><option value="0">5 to 10 more</option><option value="1">10 to 25 more</option><option value="2">25 to 50 more</option><option value="3">50+ more</option></select></label>
-        <label class="full"><span>Do you have 2 or more real client results you can share?</span>
-          <select name="proof" required><option value="">Choose one</option><option value="yes">Yes</option><option value="some">One, or results without numbers</option><option value="no">Not yet</option></select></label>
-        <div class="full err" id="auditErr" role="alert"></div>
-        <button type="submit" class="btn btn-primary full">Run my audit <span class="arr">→</span></button>
-      </form>
-      <div class="gate-side" aria-live="polite">
-        <div class="gate-intro">
-          <h3>What you'll get in 30 seconds</h3>
-          <ul class="gate-list">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>An honest yes or no on whether outbound fits your business</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>The plan that matches the meetings you want</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Realistic numbers: people reached, meetings, cost per meeting</span></li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span>Full pricing, with no sales call required</span></li>
-          </ul>
-          <p style="margin-top:auto">No spam. We use your answers to prepare your account if you buy.</p>
-        </div>
-        <div class="result" id="result">
-          <div class="verdict-big" id="vTitle">Good fit</div>
-          <div id="vChecks"></div>
-          <a href="#calcAnchor" class="btn btn-primary" id="vCta" style="justify-content:center">See your plan and price <span class="arr">→</span></a>
-        </div>
+    <div class="planbox" data-reveal>
+      <div>
+        <span class="eyebrow">Your outbound plan</span>
+        <h2>See your numbers <span class="grad">before</span> you see a price.</h2>
+        <p class="lead">Answer a few questions about your goal, your buyers and your numbers. Our model works backwards from your goal to the emails it takes, checks your market and your calendar, and shows the plan that fits.</p>
+        <p class="lead" style="margin-top:14px;font-size:16px">Prices live inside your plan because the right one depends on your goal. No sales call needed.</p>
+        <div class="ctas"><a class="btn btn-primary btn-lg" href="/plan.html">Build my outbound plan <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>About 3 minutes</small></div>
       </div>
-    </div>
-
-    <div class="priced" id="priced" hidden>
-    <div id="calcAnchor" style="scroll-margin-top:90px"></div>
-
-    <div class="calc">
-      <div class="calc-l">
-        <label for="vol">Emails we send for you each month</label>
-        <div class="vol-now"><span id="cVol">20,000</span> <small>emails / month</small></div>
-        <input type="range" id="vol" min="0" max="3" step="1" value="2" aria-label="Emails per month">
-        <div class="ticks" id="ticks"><span data-i="0">5K</span><span data-i="1">10K</span><span data-i="2">20K</span><span data-i="3">40K</span></div>
-        <div class="calc-plan">Plan: <b id="cName">Scale</b>. Every email is written for one person, about their business, and sent to a verified decision maker. Not a list blast.</div>
-      </div>
-      <div class="calc-r">
-        <label>Your price</label>
-        <div class="price-big">$<span id="cPrice">3,297</span> <small>/ month</small></div>
-        <div class="kv">
-          <div><b id="cReach">6,700</b><span>decision makers reached a month</span></div>
-          <div><b id="cRange">20 to 50</b><span>shown meetings a month, from month 3</span></div>
-          <div><b>Week 4</b><span>first emails go out, after warm-up</span></div>
-          <div><b id="cCpm">$66 to $165</b><span>per meeting that shows up</span></div>
-        </div>
-        <div class="cincl"><span class="cincl-h">What we do for you every month</span><ul id="cIncl"></ul><a href="#included" class="cincl-more">See everything included, by plan</a></div>
-        <a href="/checkout.html?plan=scale" class="btn btn-primary buy" id="cBuy" data-plan="scale">Buy the Scale plan <span class="arr">→</span></a>
-        <div class="secure">Secure checkout by Stripe · 3-month minimum, then cancel with 30 days' notice</div>
-      </div>
-    </div>
-
-    <div class="tiers">
-      <div class="tier">
-        <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" width="42" height="42" fill="var(--icbg)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="7" y="9.5" width="18" height="13" rx="2.5"/><path d="M9 12 L16 17 L23 12"/></svg></span>
-        <div class="badge">Start here</div><h3>Launch</h3>
-        <div class="emails">5,000 personal emails / month</div>
-        <div class="price"><b>$1,097</b> / month</div>
-        <div class="res"><span><b>~1,650</b> decision makers reached a month</span><span>Monthly target: <b>5 to 12</b> shown meetings</span><span><b>$91 to $219</b> per shown meeting at target</span></div>
-        <ul><li>Verified decision-maker list, refreshed monthly</li><li>AI research and a personal email for every prospect</li><li>Your own sending network: 10 warmed inboxes</li><li>Replies handled and meetings booked for you</li><li>Weekly results report</li></ul>
-        <a href="/checkout.html?plan=launch" class="btn btn-ghost buy" data-plan="launch">Buy Launch</a>
-      </div>
-      <div class="tier">
-        <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" width="42" height="42" fill="var(--icbg)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="8.5" y="8" width="18" height="13" rx="2.5" stroke-opacity="0.75"/><rect x="5.5" y="11" width="18" height="13" rx="2.5"/><path d="M7.5 13.5 L14.5 18.5 L21.5 13.5"/></svg></span>
-        <div class="badge"></div><h3>Growth</h3>
-        <div class="emails">10,000 personal emails / month</div>
-        <div class="price"><b>$1,977</b> / month</div>
-        <div class="res"><span><b>~3,300</b> decision makers reached a month</span><span>Monthly target: <b>10 to 25</b> shown meetings</span><span><b>$79 to $198</b> per shown meeting at target</span></div>
-        <ul><li>Everything in Launch</li><li>Bigger sending network: 20 warmed inboxes</li><li>Show-up reminders before every call</li><li>A/B testing to raise your reply rate</li><li>Monthly strategy review</li></ul>
-        <a href="/checkout.html?plan=growth" class="btn btn-ghost buy" data-plan="growth">Buy Growth</a>
-      </div>
-      <div class="tier hot">
-        <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" width="42" height="42" fill="var(--icbg)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="6.5" width="18" height="13" rx="2.5" stroke-opacity="0.55"/><rect x="7" y="9.5" width="18" height="13" rx="2.5" stroke-opacity="0.75"/><rect x="4" y="12.5" width="18" height="13" rx="2.5"/><path d="M6 15 L13 20 L20 15"/></svg></span>
-        <div class="badge">Most popular</div><h3>Scale</h3>
-        <div class="emails">20,000 personal emails / month</div>
-        <div class="price"><b>$3,297</b> / month</div>
-        <div class="res"><span><b>~6,700</b> decision makers reached a month</span><span>Monthly target: <b>20 to 50</b> shown meetings</span><span><b>$66 to $165</b> per shown meeting at target</span></div>
-        <ul><li>Everything in Growth</li><li>Sending network: 40 warmed inboxes</li><li>LinkedIn follow-up to engaged prospects</li><li>Your intro video sent before calls</li><li>Client intake when they say yes</li><li>Strategy call every 2 weeks</li></ul>
-        <a href="/checkout.html?plan=scale" class="btn btn-primary buy" data-plan="scale">Buy Scale</a>
-      </div>
-      <div class="tier">
-        <span class="ic" aria-hidden="true"><svg viewBox="0 0 32 32" width="42" height="42" fill="var(--icbg)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="11.5" y="5" width="18" height="13" rx="2.5" stroke-opacity="0.35"/><rect x="8.5" y="8" width="18" height="13" rx="2.5" stroke-opacity="0.55"/><rect x="5.5" y="11" width="18" height="13" rx="2.5" stroke-opacity="0.75"/><rect x="2.5" y="14" width="18" height="13" rx="2.5"/><path d="M4.5 16.5 L11.5 21.5 L18.5 16.5"/></svg></span>
-        <div class="badge">Most volume</div><h3>Dominate</h3>
-        <div class="emails">40,000 personal emails / month</div>
-        <div class="price"><b>$5,497</b> / month</div>
-        <div class="res"><span><b>~13,300</b> decision makers reached a month</span><span>Monthly target: <b>40 to 100</b> shown meetings</span><span><b>$55 to $137</b> per shown meeting at target</span></div>
-        <ul><li>Everything in Scale</li><li>Sending network: 80 warmed inboxes</li><li>Two offers or two markets at once</li><li>Weekly strategy call with the founder</li><li>Priority support with a direct line</li></ul>
-        <a href="/checkout.html?plan=dominate" class="btn btn-ghost buy" data-plan="dominate">Buy Dominate</a>
-      </div>
-    </div>
-
-    <div class="incl-wrap" id="included">
-      <h3 class="incl-title">Everything you get, by plan</h3>
-      <div class="incl-scroll"><table class="incl">
-        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Launch<small>$1,097/mo</small></th><th scope="col">Growth<small>$1,977/mo</small></th><th scope="col" class="hotc">Scale<small>$3,297/mo</small></th><th scope="col">Dominate<small>$5,497/mo</small></th></tr></thead>
-        <tbody><tr class="grp"><th colspan="5" scope="colgroup">Finding your buyers</th></tr><tr><th scope="row">Ideal client profile built with you on a kickoff call</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Verified decision makers found for you each month</th><td>~1,650</td><td>~3,300</td><td>~6,700</td><td>~13,300</td></tr><tr><th scope="row">List refreshed monthly, your do-not-contact list respected</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr class="grp"><th colspan="5" scope="colgroup">Writing the emails</th></tr><tr><th scope="row">AI research on every prospect: news, hires, website, posts</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">A personal email written for each person, 3-email sequence</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">You approve the messaging before anything sends</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Ongoing A/B testing of subject lines and openers</th><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr class="grp"><th colspan="5" scope="colgroup">Sending safely</th></tr><tr><th scope="row">Personal emails sent each month</th><td>5,000</td><td>10,000</td><td>20,000</td><td>40,000</td></tr><tr><th scope="row">Your own sending network, separate from your main domain</th><td>10 inboxes</td><td>20 inboxes</td><td>40 inboxes</td><td>80 inboxes</td></tr><tr><th scope="row">3-week warm-up and daily inbox health checks</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Clear opt-out in every email, CAN-SPAM compliant</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr class="grp"><th colspan="5" scope="colgroup">Booking the meetings</th></tr><tr><th scope="row">Interested replies answered within 1 business hour</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Meetings booked straight onto your calendar</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Show-up reminders 24 hours and 1 hour before</th><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">LinkedIn follow-up to prospects who engage</th><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Your pre-call intro video, scripted by us</th><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Client intake when a prospect says yes</th><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Two offers or two markets running at once</th><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="no" aria-label="Not included">Not included</span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr class="grp"><th colspan="5" scope="colgroup">Reporting and support</th></tr><tr><th scope="row">Weekly report: sent, replies, booked and shown meetings</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Progress against your monthly meeting target</th><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td><td><span class="yes" aria-label="Included"></span></td></tr><tr><th scope="row">Strategy reviews with us</th><td>Kickoff call</td><td>Monthly</td><td>Every 2 weeks</td><td>Weekly, with the founder</td></tr><tr><th scope="row">Support</th><td>Email</td><td>Email</td><td>Priority</td><td>Priority, direct line</td></tr></tbody>
-      </table></div>
-    </div>
-
-    <div class="why3">
-      <div class="card">
-        <h3 style="margin-top:12px;font-size:24px">Because month one is the foundation, not the result.</h3>
-        <p>We could let you cancel after 30 days, but you'd be judging an engine that's still warming up. Sending inboxes need weeks to build trust before they can send cold email safely, and the emails get sharper every week from real replies. Three months is the shortest time where you actually see what the system does at full speed.</p>
-        <div class="months">
-          <div><b>Month 1</b><span>Build your list, your emails and your sending network. Warm it up. First sends in week 4.</span></div>
-          <div><b>Month 2</b><span>Volume climbs to your plan's full amount. Meetings start landing on your calendar.</span></div>
-          <div><b>Month 3</b><span>Full speed. Your plan's full monthly meeting target starts here.</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:12px;font-size:24px">Here's what happens next.</h3>
-        <ol class="after">
-          <li><span><b>Checkout.</b> Pay securely through Stripe. You get a receipt right away.</span></li>
-          <li><span><b>Onboarding form.</b> About 10 minutes: your offer, your ideal client and your calendar link.</span></li>
-          <li><span><b>Approve your targets within 2 business days.</b> We post your target list and sample emails in your private client portal. Approve them or ask for changes right there.</span></li>
-          <li><span><b>We build.</b> List, emails and sending network, with your approval before anything goes out.</span></li>
-          <li><span><b>Week 4: sending starts.</b> Interested replies get booked straight onto your calendar.</span></li>
-        </ol>
-      </div>
-    </div>
-    <p class="note">Not sure which plan fits? Email <a href="mailto:richard@clientready.agency" style="color:var(--a1)">richard@clientready.agency</a> and we'll tell you straight.</p>
-    <p class="welcome-back" id="retake" hidden>Audit saved on this device. <a id="retakeLink">Retake the audit</a></p>
+      <ul class="gets" aria-label="What your plan includes">
+        <li><span class="n">01</span><span><b>Your math, backwards from your goal</b><span>New clients to shown meetings to replies to emails a month.</span></span></li>
+        <li><span class="n">02</span><span><b>Your targeting score</b><span>How your buyers' size, title and industry move reply rates.</span></span></li>
+        <li><span class="n">03</span><span><b>Market and calendar checks</b><span>How long your market lasts, and whether your calendar keeps up.</span></span></li>
+        <li><span class="n">04</span><span><b>A sample email our AI writes for your buyers</b><span>From your answers and your website, in seconds.</span></span></li>
+        <li><span class="n">05</span><span><b>Your plan, your price, your first 90 days</b><span>With real dates, and a one-click start through Stripe.</span></span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq">
+<section id="faq" style="padding-top:64px">
   <div class="wrap">
-    <div class="center">
-      <h2 data-reveal data-d="1">Questions we get every day.</h2>
-    </div>
-    <div class="faq">
-      <details data-reveal><summary>Will this hurt my company's email or domain?<span class="pl">+</span></summary><p>No. We never send from your main domain or your real inbox. We build a separate sending network for your campaigns, warm it up for weeks before any cold email goes out, and watch its health every day. Your everyday email keeps working exactly the way it does now.</p></details>
-      <details data-reveal><summary>Are the emails really personal, or just my name swapped in?<span class="pl">+</span></summary><p>Really personal. Our system researches each company and writes an email around something true and specific about that business, then sends it to a verified decision maker there. You approve the style and the messaging before anything sends, so every email sounds like you.</p></details>
-      <details data-reveal><summary>Who do the emails go to?<span class="pl">+</span></summary><p>Decision makers at companies that match the ideal client you approve: the right industry, size, location and job titles. Owners, partners, founders and department heads. Not random lists, and never consumers.</p></details>
-      <details data-reveal><summary>Why is there a 3-month minimum?<span class="pl">+</span></summary><p>Month one is building and warming up your sending network, so it can't show you real results yet. Month two ramps up, and month three is the first month at full speed. Three months is the shortest honest test of what the system does. After that it's month to month with 30 days' notice.</p></details>
-      <details data-reveal><summary>What happens right after I pay?<span class="pl">+</span></summary><p>You get a Stripe receipt and land on our onboarding page. Fill in the 10-minute form. Within 2 business days you get your private client portal with your target list and sample emails to approve. Building starts right after, and sending starts in week 4.</p></details>
-      <details data-reveal><summary>How will I know what's happening after I buy?<span class="pl">+</span></summary><p>You get a private client portal that always shows which stage you're in: onboarding, building, warming up, live, or full speed. Once emails are sending, it shows your weekly numbers (emails sent, replies, interested replies, meetings booked and meetings that showed up) against your plan's target, and we email you a weekly summary. Need a change? Ask in the portal and it comes straight to us.</p></details>
-      <details data-reveal><summary>How fast will I see meetings?<span class="pl">+</span></summary><p>Expect a handful at most in month one while everything warms up, around half of your plan's range in month two, and your full range from month three.</p></details>
-      <details data-reveal><summary>What if a month comes in under target?<span class="pl">+</span></summary><p>Every plan has a monthly meeting target from month 3, and you can see your progress against it at any time. If a month comes in under target, we show you exactly why and what we're changing, whether that's the list, the emails or the volume. We only count meetings with people who fit the profile you approved and who actually join the call.</p></details>
-      <details data-reveal><summary>Can I change plans later?<span class="pl">+</span></summary><p>Yes. Move up anytime and the new volume starts at your next billing date. Moving down is available once your first 3 months are done.</p></details>
-      <details data-reveal><summary>What do I actually have to do?<span class="pl">+</span></summary><p>About an hour in week one to approve your ideal client and your emails. After that, keep calendar space open and show up to the meetings. We handle the rest.</p></details>
-      <details data-reveal><summary>Is cold email legal?<span class="pl">+</span></summary><p>For business-to-business outreach, yes, when it follows the rules. Every email we send has accurate sender details, an honest subject line and a working opt-out, and we only email business addresses about business topics. If your industry has its own advertising rules, tell us in your onboarding form and we'll write within them.</p></details>
-      <details data-reveal><summary>Do you work with consumer businesses?<span class="pl">+</span></summary><p>No. clientReady is built only for companies that sell to other businesses.</p></details>
+    <span class="eyebrow" data-reveal>Questions</span>
+    <h2 data-reveal data-d="1">Questions we get every day</h2>
+    <div class="faq" data-reveal data-d="2">
+      <details><summary>Will this hurt my company's email or domain?</summary><p>No. We never send from your main domain or your real inbox. We build a separate sending network for your campaigns, warm it up for weeks before any cold email goes out, and watch its health every day. Your everyday email keeps working exactly the way it does now.</p></details>
+      <details><summary>Is it really personal, or just my name swapped in?</summary><p>Really personal. Our AI research agents read each prospect's company, role and recent signals, then write a first line about something true and specific to them. You approve the style and the messaging before anything sends, so every email sounds like you.</p></details>
+      <details><summary>Who do the emails go to?</summary><p>Decision makers at companies that match the profile you approve: the right industry, size, location and titles. Owners, partners, founders and department heads. Verified business addresses only, never consumers.</p></details>
+      <details><summary>How fast will I see meetings?</summary><p>Week one is setup and your approvals. New inboxes warm up for about three weeks, so first emails go out around week three or four. Volume ramps through month two, and month three is full speed. Your plan shows the dates.</p></details>
+      <details><summary>Is there a minimum commitment?</summary><p>Yes, three months. Month one is building and warming up, month two ramps, and month three is the first month at full speed. Three months is the shortest honest test. After that it's month to month with 30 days' notice.</p></details>
+      <details><summary>Do you guarantee meetings?</summary><p>No, and be careful with anyone who does before seeing your market. Your plan sets a monthly target from your own numbers and public benchmarks, and we report against it every week. If a month comes in under target, we show you why and what we're changing.</p></details>
+      <details><summary>What do I actually have to do?</summary><p>About an hour in week one to approve your target list and emails. After that, keep calendar space open and show up to the meetings. We handle the rest.</p></details>
+      <details><summary>Is cold email legal?</summary><p>For business-to-business email in the US, yes, when it follows CAN-SPAM: accurate sender details, honest subject lines, a real postal address and a working opt-out, honored fast. Canada, the UK and the EU have stricter rules, and we check your markets before we send.</p></details>
+      <details><summary>Where's the pricing?</summary><p>Inside your plan. The right plan depends on your goal, your market size and how many calls you can take, so we show you the math first and the price right after. It takes about three minutes and there's no sales call.</p></details>
     </div>
   </div>
 </section>
 
-<!-- FINAL CTA -->
-<section class="final">
-  <span class="ring"></span><span class="ring" style="animation-delay:2s"></span><span class="ring" style="animation-delay:4s"></span>
-  <div class="wrap" style="position:relative">
-    <h2 data-reveal data-d="1">Pick your volume. <span class="grad">We'll fill your calendar.</span></h2>
-    <p class="lead" data-reveal data-d="2" style="margin:0 auto">Take the 2-minute audit, see your plan and price, buy, and we start building the same week.</p>
-    <div class="hero-cta" data-reveal data-d="3">
-      <a href="#pricing" class="btn btn-primary">Start with a free audit <span class="arr">→</span></a>
-      <a href="mailto:richard@clientready.agency" class="btn btn-ghost">Ask a question</a>
-    </div>
+<section class="closer">
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>Ready when you are</span>
+    <h2 data-reveal data-d="1">See what it would take to <span class="grad">fill your calendar.</span></h2>
+    <p class="lead" data-reveal data-d="2">Three minutes, a few questions, and a plan built from your numbers.</p>
+    <div class="ctas" data-reveal data-d="3"><a class="btn btn-primary btn-lg" href="/plan.html">Build my outbound plan <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><small>No sales call</small></div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot">
-    <a href="#top" class="logo" aria-label="clientReady home"><img class="logo-img" src="logo.png" alt="clientReady" width="225" height="22"></a>
-    <div>AI-personalized outbound for B2B companies · <a href="mailto:richard@clientready.agency">richard@clientready.agency</a></div>
-    <nav><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+    <a href="/" aria-label="clientReady home"><img src="logo.png" alt="clientReady" width="174" height="17"></a>
+    <span>Done-for-you AI outbound for B2B companies · <a href="mailto:richard@clientready.agency">richard@clientready.agency</a></span>
+    <nav aria-label="Footer"><a href="/plan.html">Build my plan</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
   </div>
-  <div class="wrap" style="margin-top:20px;color:var(--dim);font-size:13px">© 2026 clientReady. All rights reserved.</div>
 </footer>
 
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // nav
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nav=document.getElementById('nav');
-  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>20)},{passive:true});
-  document.getElementById('burger').onclick=function(){document.getElementById('mnav').classList.toggle('open')};
-  document.querySelectorAll('#mnav a').forEach(function(a){a.onclick=function(){document.getElementById('mnav').classList.remove('open')}});
+  function onScroll(){nav.classList.toggle('scrolled',scrollY>10)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  // reveal + counters + bars
-  function countUp(el){var to=+el.dataset.count,s=performance.now(),d=1600;
-    (function f(t){var p=Math.min((t-s)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString();if(p<1)requestAnimationFrame(f)})(s)}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');
-    el.querySelectorAll('[data-count]').forEach(countUp);
-    el.querySelectorAll('[data-w]').forEach(function(b){b.style.width=b.dataset.w+'%'});
-    io.unobserve(el)})},{threshold:.18});
-  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});
-  if(reduce){document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=(+el.dataset.count).toLocaleString()})}
+  var rv=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  if(reduce||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});rv.forEach(function(e){io.observe(e)})}
 
-  // engine steps light up in sequence
-  var steps=document.querySelectorAll('#steps .step'),si=0;
-  if(!reduce){setInterval(function(){steps.forEach(function(s,i){s.classList.toggle('lit',i<=si)});si=(si+1)%(steps.length+1)},600)}
-  else steps.forEach(function(s){s.classList.add('lit')});
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
 
-
-  // ===== CLIENT RESULTS =====
-  // Add real, client-approved results here. The section shows them automatically.
-  // Example shape: {num:"34", what:"shown meetings in month 3", quote:"Short quote in their words.", name:"Full Name", role:"Title, Company", industry:"IT services"}
-  var RESULTS = [];
-  var rg=document.getElementById('resultsGrid');
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-  if(RESULTS.length){
-    rg.innerHTML=RESULTS.map(function(r,i){return '<div class="res-card" data-reveal data-d="'+(i%3+1)+'"><div class="res-num">'+esc(r.num)+'</div><div class="res-what">'+esc(r.what)+'</div>'+(r.quote?'<div class="res-quote">"'+esc(r.quote)+'"</div>':'')+'<div class="res-who"><b>'+esc(r.name)+'</b>'+esc(r.role)+(r.industry?' · '+esc(r.industry):'')+'</div></div>'}).join('');
-  } else {
-    rg.innerHTML='<div class="res-empty" data-reveal><b>Our first clients are being onboarded now.</b><br>Every result posted here will be real, with the client\'s name and numbers shared with their permission.</div>';
-  }
-  rg.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)});
-
-  // ===== PLANS + CHECKOUT =====
-  // Buy buttons open /checkout.html. Stripe Payment Links are set at the top of checkout.html.
-  var PLANS=[
-    {key:"launch",  name:"Launch",  emails:5000,  price:1097, reach:1650,  lo:5,  hi:12},
-    {key:"growth",  name:"Growth",  emails:10000, price:1977, reach:3300,  lo:10, hi:25},
-    {key:"scale",   name:"Scale",   emails:20000, price:3297, reach:6700,  lo:20, hi:50},
-    {key:"dominate",name:"Dominate",emails:40000, price:5497, reach:13300, lo:40, hi:100}
-  ];
-  var INCL={
-    launch:["Find ~1,650 verified decision makers who match your ideal client","Research every one and write each a personal email","Send 5,000 emails from your own network of 10 warmed inboxes","Answer interested replies and book meetings on your calendar","Weekly report on sent, replies, booked and shown meetings"],
-    growth:["Find ~3,300 verified decision makers who match your ideal client","Research every one and write each a personal email","Send 10,000 emails from 20 warmed inboxes, with A/B testing","Book meetings and send show-up reminders before each call","Weekly report plus a monthly strategy review"],
-    scale:["Find ~6,700 verified decision makers who match your ideal client","Research every one and write each a personal email","Send 20,000 emails from 40 warmed inboxes, plus LinkedIn follow-up","Book meetings, send reminders and your intro video","Client intake when they say yes, and a strategy call every 2 weeks"],
-    dominate:["Find ~13,300 verified decision makers across two offers or markets","Research every one and write each a personal email","Send 40,000 emails from 80 warmed inboxes, plus LinkedIn follow-up","Book meetings, send reminders, your intro video and client intake","Weekly strategy call with the founder and priority support"]
-  };
-  function fmt(n){return Math.round(n).toLocaleString('en-US')}
-  function go(key){location.href='/checkout.html?plan='+key}
-  document.querySelectorAll('.buy').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();go(b.dataset.plan)})});
-  var tierEls={};document.querySelectorAll('.tier').forEach(function(t){var b=t.querySelector('.buy');if(b)tierEls[b.dataset.plan]=t});
-  var vol=document.getElementById('vol'),ticks=document.querySelectorAll('#ticks span'),cur=null;
-  function tween(el,from,to){if(reduce||from===to||from==null){el.textContent=fmt(to);return}
-    var st=performance.now(),d=380;(function f(t){var q=Math.min((t-st)/d,1),e=1-Math.pow(1-q,4);el.textContent=fmt(from+(to-from)*e);if(q<1)requestAnimationFrame(f)})(st)}
-  function setPlan(i){var p=PLANS[i];vol.value=i;
-    tween(document.getElementById('cPrice'),cur&&cur.price,p.price);
-    tween(document.getElementById('cReach'),cur&&cur.reach,p.reach);
-    tween(document.getElementById('cVol'),cur&&cur.emails,p.emails);
-    document.getElementById('cName').textContent=p.name;
-    document.getElementById('cRange').textContent=p.lo+' to '+p.hi;
-    document.getElementById('cCpm').textContent='$'+fmt(p.price/p.hi)+' to $'+fmt(p.price/p.lo);
-    var bb=document.getElementById('cBuy');bb.dataset.plan=p.key;bb.href='/checkout.html?plan='+p.key;bb.innerHTML='Buy the '+p.name+' plan <span class="arr">→</span>';
-    ticks.forEach(function(t,j){t.classList.toggle('on',j==i)});
-    Object.keys(tierEls).forEach(function(k){tierEls[k].classList.toggle('sel',k===p.key)});
-    document.getElementById('cIncl').innerHTML=INCL[p.key].map(function(t){return '<li>'+t+'</li>'}).join('');
-    cur=p}
-  vol.addEventListener('input',function(){setPlan(+vol.value)});
-  ticks.forEach(function(t){t.addEventListener('click',function(){setPlan(+t.dataset.i)})});
-
-  // ===== AUDIT GATE (pricing opens after the audit) =====
-  var form=document.getElementById('auditForm'),gate=document.getElementById('gate'),priced=document.getElementById('priced'),err=document.getElementById('auditErr'),
-      head=document.getElementById('prHead'),lead=document.getElementById('prLead'),retake=document.getElementById('retake'),vCta=document.getElementById('vCta');
-  var HEAD0=head.textContent,LEAD0=lead.textContent;
-  function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
-  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
-  function unlock(idx,animate){priced.hidden=false;priced.classList.remove('reveal');if(animate&&!reduce){void priced.offsetWidth;priced.classList.add('reveal')}
-    head.textContent="Pick how many emails. That's your price.";
-    lead.textContent="Every plan is the full system: finding your buyers, writing a personal email to each one, sending from our own network, handling replies and booking meetings. You pay monthly. No setup fee. 3-month minimum, then month to month.";
-    cur=null;setPlan(idx);retake.hidden=false}
-  var DEAL=['','Under $2,000','$2,000 to $5,000','$5,000 to $15,000','$15,000 to $50,000','$50,000+'];
-  var WANT=['5 to 10 more','10 to 25 more','25 to 50 more','50+ more'];
-  var SELL={services:'Professional services',agency:'Agency or marketing',saas:'SaaS or software',it:'IT or tech services',other:'Other B2B',consumer:'Consumers'};
-  form.addEventListener('submit',function(e){e.preventDefault();err.textContent='';
-    var f={};new FormData(form).forEach(function(v,k){f[k]=String(v).trim()});
-    var bad=null;['email','website','sell','deal','now','want','proof'].some(function(k){if(!f[k]){bad=k;return true}});
-    if(!bad&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))bad='email';
-    if(bad){err.textContent=bad==='email'&&f.email?'That email looks off. Check it and try again.':'Answer every question so your audit is accurate.';form.elements[bad].focus();return}
-    var deal=+f.deal,want=+f.want,checks=[],fit=true,title;
-    if(f.sell==='consumer'){fit=false;title='Not a fit right now';
-      checks.push(['r','<b>We only work with B2B companies.</b> Our system emails decision makers at businesses, so it isn\'t built for selling to consumers.'])}
-    else{
-      var idx=want; if(deal===1&&idx>1)idx=1; var p=PLANS[idx];
-      checks.push(deal>=3?['g','<b>Deal size: strong.</b> At '+DEAL[deal]+' per client, a couple of new clients a month pays for the whole system.']:
-        deal===2?['g','<b>Deal size: good fit.</b> At '+DEAL[deal]+' per client, a few new clients a month covers the system comfortably.']:
-        ['w','<b>Deal size: tight.</b> Under $2,000 per client, you need several wins a month for outbound to pay. Start with a smaller plan and grow from results.']);
-      checks.push(f.proof==='yes'?['g','<b>Proof: ready.</b> Real client results are what turn a cold email into a reply. We\'ll build your emails around them.']:
-        f.proof==='some'?['w','<b>Proof: thin.</b> We\'ll help you turn what you have into clear results we can mention before anything sends.']:
-        ['w','<b>Proof: missing.</b> Emails land better with real results. Expect the lower end of your target at first while you collect a few.']);
-      checks.push(['g','<b>Recommended plan: '+p.name+'.</b> '+fmt(p.emails)+' personal emails a month to about '+fmt(p.reach)+' decision makers, with a target of '+p.lo+' to '+p.hi+' shown meetings a month from month 3.']);
-      checks.push(['g','<b>Where you are now:</b> '+f.now+' sales meetings a month. You want '+WANT[want]+'. Sending starts in week 4, and you reach full speed in month 3.']);
-      title=(deal>=2&&f.proof==='yes')?'Strong fit':(deal===1&&f.proof==='no')?'Possible, with work':'Good fit';
-    }
-    document.getElementById('vTitle').textContent=title;
-    var vc=document.getElementById('vChecks');
-    vc.innerHTML=checks.map(function(c){return '<div class="check"><i class="'+c[0]+'">'+(c[0]==='r'?'✕':c[0]==='w'?'!':'✓')+'</i><span>'+c[1]+'</span></div>'}).join('');
-    gate.classList.add('done');vCta.style.display=fit?'':'none';
-    var rs=document.getElementById('result');setTimeout(function(){var r=rs.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)rs.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})},60);
-    vc.querySelectorAll('.check').forEach(function(el,i){setTimeout(function(){el.classList.add('on')},reduce?0:120+i*160)});
-    // send the audit to you
-    var plan=fit?PLANS[idx].name:'none';
-    var payload={source:'audit',email:f.email,domain:f.website,industry:SELL[f.sell],acv:DEAL[deal],meetings:f.now,
-      notes:'Wants '+WANT[want]+' meetings/mo. Proof: '+f.proof+'. Recommended: '+plan,grade:title};
-    try{fetch('/api/crm?action=intake',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({type:'audit',email:f.email,website:f.website,plan:fit?PLANS[idx].key:'',data:{Website:f.website,'Sells to':SELL[f.sell],'Deal size':DEAL[deal],'Meetings now':f.now,'Meetings wanted':WANT[want],'Client results':f.proof,Verdict:title,'Recommended plan':plan}})}).catch(function(){})}catch(x){}
-    try{fetch('/api/lead-capture',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){})}catch(x){}
-    try{fetch('https://formsubmit.co/ajax/richard@clientready.agency',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:'New audit: '+f.website+' ('+title+')',_template:'table',Email:f.email,Website:f.website,'Sells to':SELL[f.sell],'Deal size':DEAL[deal],'Meetings now':f.now,'Meetings wanted':WANT[want],'Client results':f.proof,Verdict:title,'Recommended plan':plan})}).catch(function(){})}catch(x){}
-    if(fit){store('cr_audit',String(idx));unlock(idx,true)}
-  });
-  retake.querySelector('a').addEventListener('click',function(){store('cr_audit',null);priced.hidden=true;retake.hidden=true;gate.style.display='';gate.classList.remove('done');form.reset();
-    head.textContent=HEAD0;lead.textContent=LEAD0;gate.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
-  var saved=load('cr_audit');
-  if(saved!==null&&PLANS[+saved]){gate.style.display='none';unlock(+saved,false)}
-
-  // ===== HERO: network canvas (pauses offscreen) =====
-  var heroEl=document.querySelector('.hero'),heroVis=true,raf=0;
-  var c=document.getElementById('net'),x=c.getContext('2d'),P=[],W,H,mx=0,my=0;
-  function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;
-    P=[];var n=Math.min(70,Math.floor(c.offsetWidth/18));for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*devicePixelRatio,vy:(Math.random()-.5)*.25*devicePixelRatio})}
-  size();addEventListener('resize',size);
-  addEventListener('mousemove',function(e){mx=(e.clientX/innerWidth-.5)*20;my=(e.clientY/innerHeight-.5)*20},{passive:true});
-  function draw(){raf=0;x.clearRect(0,0,W,H);var R=140*devicePixelRatio;
+  // Hero network canvas, paused when offscreen
+  var hero=document.querySelector('.hero'),heroVis=true,raf=0;
+  var cv=document.getElementById('net'),x=cv.getContext('2d'),P=[],W,H,mx=0,my=0,dpr=Math.min(2,window.devicePixelRatio||1);
+  function size(){W=cv.width=cv.offsetWidth*dpr;H=cv.height=cv.offsetHeight*dpr;P=[];var n=Math.min(72,Math.floor(cv.offsetWidth/18));
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.26*dpr,vy:(Math.random()-.5)*.26*dpr})}
+  size();addEventListener('resize',function(){size();if(!raf)draw()});
+  addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5)*22*dpr;my=(e.clientY/innerHeight-.5)*22*dpr},{passive:true});
+  function draw(){raf=0;x.clearRect(0,0,W,H);var R=140*dpr;
     for(var i=0;i<P.length;i++){var p=P[i];if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
       for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<R){x.strokeStyle='rgba(79,209,255,'+(1-d/R)*.18+')';x.lineWidth=devicePixelRatio;x.beginPath();x.moveTo(p.x+mx,p.y+my);x.lineTo(q.x+mx,q.y+my);x.stroke()}}
-      x.fillStyle='rgba(82,113,255,.75)';x.beginPath();x.arc(p.x+mx,p.y+my,1.6*devicePixelRatio,0,7);x.fill()}
+        if(d<R){x.strokeStyle='rgba(79,209,255,'+((1-d/R)*.2)+')';x.lineWidth=dpr;x.beginPath();x.moveTo(p.x+mx,p.y+my);x.lineTo(q.x+mx,q.y+my);x.stroke()}}
+      x.fillStyle='rgba(82,113,255,.8)';x.beginPath();x.arc(p.x+mx,p.y+my,1.6*dpr,0,7);x.fill()}
     if(!reduce&&heroVis&&!document.hidden)raf=requestAnimationFrame(draw)}
-  new IntersectionObserver(function(es){heroVis=es[0].isIntersecting;if(heroVis&&!raf&&!reduce)draw()}).observe(heroEl);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroVis=es[0].isIntersecting;if(heroVis&&!raf&&!reduce)draw()}).observe(hero);
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&heroVis&&!raf&&!reduce)draw()});
   draw();
 
-  // ===== HERO: research -> write -> send -> booked (fictional prospects) =====
+  // Hero console: research, write, send, reply, booked. Made-up prospects.
   var people=[
-    {av:"HM",name:"Dana Whitfield",role:"Managing Partner, Halden & Marsh CPA",subj:"second office in Conshohocken",sig:["opened 2nd office","hiring 3 staff accountants","tax season in 9 weeks"],
-     pre:"Hi Dana, saw ",hl:"Halden & Marsh just opened a second office in Conshohocken",post:". When a firm adds a location, the partners usually end up doing new-client intake themselves. We take that off your plate. Worth a short look?",when:"Thursday 10:30am"},
-    {av:"NS",name:"Marcus Ortega",role:"Founder, Northshore IT Group",subj:"the new healthcare clients",sig:["launched healthcare page","2 new job posts","case study published"],
-     pre:"Hi Marcus, noticed ",hl:"Northshore just launched a page for healthcare practices",post:". Clinics are hard to reach cold, and that's exactly where we help IT firms book conversations with practice owners. Open to seeing how?",when:"Tuesday 2:00pm"},
-    {av:"BR",name:"Priya Natarajan",role:"CEO, Brightline Recruiting",subj:"your Series B clients",sig:["placed 40 roles in Q3","new tech practice","podcast guest"],
-     pre:"Hi Priya, heard you on the ",hl:"podcast talking about Brightline's new tech practice",post:". Most recruiting firms struggle to get in front of heads of talent before a funding round hits. That's the gap we fill. Worth 15 minutes?",when:"Monday 11:00am"}
+    {av:'PS',name:'Priya Shah',role:'Owner, Smile Studio Dental',subj:'month-end at two offices',sig:['opened 2nd location','hiring office manager','email verified'],
+     pre:'Hi Priya, saw ',hl:'Smile Studio opened a Cherry Hill office this spring',post:'. Second locations usually double month-end for the owner. We handle bookkeeping for dental groups. Worth a quick look for both offices?',
+     reply:'Yes, the second office has been a mess. Thursday morning?',when:'Thu 10:00 · intro call',cell:8},
+    {av:'DO',name:'Daniel Ortiz',role:'COO, Ridgeline Logistics',subj:'first 90 days and a TMS switch',sig:['new COO in March','moving to a new TMS','C-suite match'],
+     pre:'Hi Daniel, congrats on the COO role. ',hl:'A TMS switch in your first quarter is a brave first project',post:'. We migrate carrier data for mid-size 3PLs without two weeks of manual cleanup. Want the checklist we use?',
+     reply:'Send it over. Can we talk Tuesday?',when:'Tue 14:30 · intro call',cell:6},
+    {av:'MC',name:'Maya Chen',role:'Founder, Northpoint IT',subj:'the new healthcare page',sig:['launched healthcare page','2 new job posts','owner-level match'],
+     pre:'Hi Maya, noticed ',hl:'Northpoint just launched a page for healthcare practices',post:'. Clinics are hard to reach cold, and that is exactly where we book conversations with practice owners. Open to seeing how?',
+     reply:'Timing is good. Monday works.',when:'Mon 11:00 · intro call',cell:0}
   ];
-  var typed=document.getElementById('typed'),sig=document.getElementById('pSig'),toast=document.getElementById('toast'),prog=document.getElementById('prog'),cnt=document.getElementById('cnt'),
-      consoleEl=document.querySelector('.console'),row=consoleEl.querySelector('.c-row'),mail=consoleEl.querySelector('.email'),stage=consoleEl.parentElement,
-      calG=document.getElementById('calG'),calN=document.getElementById('calN'),k=0,n=1,booked=0;
-  ['Mon','Tue','Wed','Thu','Fri'].forEach(function(d){calG.insertAdjacentHTML('beforeend','<div class="cal-d"><span>'+d+'</span><i class="slot"></i><i class="slot"></i><i class="slot"></i></div>')});
-  var slots=[].slice.call(calG.querySelectorAll('.slot'));
-  function nextSlot(){var free=slots.filter(function(s){return !s.classList.contains('fill')});
-    if(!free.length){slots.forEach(function(s){s.classList.remove('fill')});booked=0;free=slots.slice()}
-    return free[Math.floor(Math.random()*free.length)]}
-  function book(slot){slot.classList.add('fill');booked++;calN.textContent=booked+' booked';toast.classList.add('show')}
-  function fly(slot,done){var sr=stage.getBoundingClientRect(),a=mail.getBoundingClientRect(),b=slot.getBoundingClientRect();
-    var dot=document.createElement('span');dot.className='fly';stage.appendChild(dot);
-    var x0=a.left-sr.left+a.width/2-5,y0=a.top-sr.top+a.height/2-5,x1=b.left-sr.left+b.width/2-5,y1=b.top-sr.top+b.height/2-5;
-    var an=dot.animate([{transform:'translate('+x0+'px,'+y0+'px) scale(.6)',opacity:0},{transform:'translate('+x0+'px,'+y0+'px) scale(1)',opacity:1,offset:.15},{transform:'translate('+x1+'px,'+y1+'px) scale(.7)',opacity:1}],{duration:750,easing:'cubic-bezier(.16,1,.3,1)'});
-    an.onfinish=function(){dot.remove();done()}}
-  function whenVisible(fn){(function w(){if(heroVis&&!document.hidden)fn();else setTimeout(w,500)})()}
-  function run(){var p=people[k%people.length];
-    document.getElementById('pAv').textContent=p.av;document.getElementById('pName').textContent=p.name;document.getElementById('pRole').textContent=p.role;
-    document.getElementById('pSubj').textContent=p.subj;document.getElementById('tWhen').textContent=p.when+' · added to your calendar';
-    sig.innerHTML=p.sig.map(function(s){return '<span class="sig">'+esc(s)+'</span>'}).join('');
-    toast.classList.remove('show');typed.innerHTML='';prog.style.width='0';mail.classList.remove('sent');
-    cnt.textContent='#'+String(n).padStart(5,'0');n+=137;
-    row.classList.remove('scan');void row.offsetWidth;row.classList.add('scan');
-    sig.querySelectorAll('.sig').forEach(function(ch,i){setTimeout(function(){ch.classList.add('on')},300+i*300)});
-    var full=p.pre.length+p.hl.length+p.post.length,i=0;
-    setTimeout(function tick(){i+=2;var a=Math.min(i,p.pre.length),b=Math.max(0,Math.min(i-p.pre.length,p.hl.length)),c2=Math.max(0,i-p.pre.length-p.hl.length);
-      typed.innerHTML=esc(p.pre.slice(0,a))+(b?'<span class="hl">'+esc(p.hl.slice(0,b))+'</span>':'')+esc(p.post.slice(0,c2))+'<span class="caret"></span>';
-      prog.style.width=Math.min(100,i/full*100)+'%';
-      if(i<full){setTimeout(tick,22);return}
-      typed.innerHTML=esc(p.pre)+'<span class="hl">'+esc(p.hl)+'</span>'+esc(p.post);
-      setTimeout(function(){mail.classList.add('sent');var sl=nextSlot();
-        setTimeout(function(){fly(sl,function(){book(sl);setTimeout(function(){k++;whenVisible(run)},3200)})},300)},500)},1400)}
-  if(reduce){var p0=people[0];typed.innerHTML=esc(p0.pre)+'<span class="hl">'+esc(p0.hl)+'</span>'+esc(p0.post);[0,4,8].forEach(function(i){book(slots[i])});
-    sig.innerHTML=p0.sig.map(function(s){return '<span class="sig on">'+esc(s)+'</span>'}).join('')}
-  else run();
+  function $(id){return document.getElementById(id)}
+  var con=$('console'),typed=$('typed'),sigEl=$('pSig'),sent=$('sent'),reply=$('reply'),toast=$('toast'),calG=$('calG'),calN=$('calN'),pb=$('cPause');
+  for(var i=0;i<15;i++){var s=document.createElement('span');if([2,4,7,11,13].indexOf(i)>=0)s.className='busy';calG.appendChild(s)}
+  var cells=[].slice.call(calG.children),booked=0,k=0,timers=[],running=false,paused=false;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function at(ms,fn){timers.push(setTimeout(function(){if(running)fn()},ms))}
+  function clear(){timers.forEach(clearTimeout);timers=[]}
+  function phase(n){['ph1','ph2','ph3'].forEach(function(id,i){var el=$(id);el.classList.toggle('on',i===n);el.classList.toggle('done',i<n)})}
+  function fill(p,full){$('pAv').textContent=p.av;$('pName').textContent=p.name;$('pRole').textContent=p.role;$('pSubj').textContent=p.subj;$('replyT').textContent=p.reply;$('tWhen').textContent=p.when;
+    sigEl.innerHTML=p.sig.map(function(s){return '<span class="sig'+(full?' on':'')+'">'+esc(s)+'</span>'}).join('');
+    if(full)typed.innerHTML=esc(p.pre)+'<span class="hl">'+esc(p.hl)+'</span>'+esc(p.post)}
+  function staticView(){var p=people[0];fill(p,true);sent.classList.add('on');reply.classList.add('on');cells.forEach(function(c){c.classList.remove('fill')});cells[p.cell].classList.add('fill');calN.textContent='1 booked';phase(3);toast.classList.add('on')}
+  function typeAll(p,done){var parts=[[p.pre,0],[p.hl,1],[p.post,0]],pi=0,ci=0,html='';
+    (function t(){if(!running)return;var seg=parts[pi];ci++;var cur=seg[0].slice(0,ci);
+      typed.innerHTML=html+(seg[1]?'<span class="hl">'+esc(cur)+'</span>':esc(cur))+'<span class="caret"></span>';
+      if(ci>=seg[0].length){html+=seg[1]?'<span class="hl">'+esc(seg[0])+'</span>':esc(seg[0]);pi++;ci=0;if(pi>=parts.length){typed.innerHTML=html;done();return}}
+      timers.push(setTimeout(t,seg[1]?26:17))})()}
+  function play(){var p=people[k%people.length];k++;clear();
+    toast.classList.remove('on');sent.classList.remove('on');reply.classList.remove('on');typed.innerHTML='';fill(p,false);phase(0);
+    if(booked>=4||booked===0){cells.forEach(function(c){c.classList.remove('fill')});booked=0}
+    calN.textContent=booked?booked+' booked':'';
+    [].slice.call(sigEl.children).forEach(function(s,i){at(500+i*550,function(){s.classList.add('on')})});
+    at(2400,function(){phase(1);typeAll(p,function(){at(400,function(){sent.classList.add('on')});
+      at(1500,function(){phase(2);reply.classList.add('on')});
+      at(2500,function(){var c=cells[p.cell];if(c.classList.contains('fill')||c.classList.contains('busy')){c=cells.filter(function(z){return !z.classList.contains('fill')&&!z.classList.contains('busy')})[0]||c}c.classList.add('fill');booked++;calN.textContent=booked+' booked';toast.classList.add('on');phase(3)});
+      at(6200,play)})});
+  }
+  function start(){if(running||paused||reduce)return;running=true;play()}
+  function stop(){running=false;clear()}
+  if(reduce){staticView();pb.hidden=true}
+  else{
+    staticView();
+    pb.addEventListener('click',function(){paused=!paused;pb.setAttribute('aria-pressed',paused);pb.textContent=paused?'Play':'Pause';if(paused){stop();staticView()}else{start()}});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else stop()})},{threshold:.25}).observe(con)}else start();
+    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else{var r=con.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)start()}});
+  }
 })();
 </script>
 </body>
